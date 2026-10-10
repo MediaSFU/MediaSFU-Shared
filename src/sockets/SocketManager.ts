@@ -2,6 +2,13 @@
 // Socket manager for media socket.
 import { MeetingRoomParams, RecordingParams } from '../types/types';
 import io, { Socket } from 'socket.io-client'; // Importing socket type
+import {
+  MediaSocketConnectError,
+  MediaSocketConnectPhase,
+  MediaConnectionRejectionReason,
+  currentOnlineState,
+  normalizeRejectionReason,
+} from './mediaSocketErrors';
 
 /**
  * Validates the provided API key or token.
@@ -62,6 +69,10 @@ export type ConnectLocalSocketType = (options: ConnectLocalSocketOptions) => Pro
  * @param {string} options.link - The socket link.
  *
  * @returns {Promise<Socket>} A promise that resolves to the connected socket.
+ * @throws {MediaSocketConnectError} When the connection fails. `phase` says where (`before-open`, `after-open`,
+ *   `rejected`, `timeout`), `reason`/`stage` carry the server's `connection-rejected` verdict, `elapsedMs` and `online`
+ *   help tell a device/network problem from a refusal, and `retryable` is false for rejections that cannot succeed
+ *   with the same credentials. `describeMediaSocketError(error)` turns it into a user-facing sentence.
  *
  * @example
  * ```typescript
@@ -135,16 +146,32 @@ async function connectSocket(
       });
     }
 
-    // Dispose failed handshakes immediately. Otherwise Socket.IO continues
-    // reconnecting a client that was never handed to the room lifecycle.
+    // Every path below runs at most once, clears handshake listeners/timers,
+    // and closes failed clients so Socket.IO cannot keep reconnecting an
+    // orphan that the room lifecycle never received.
     let settled = false;
     let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
+    const startedAt = Date.now();
+    let transportOpened = false;
+    let rejection: { reason: MediaConnectionRejectionReason; stage?: string } | null = null;
     const cleanupHandshake = () => {
       if (timeoutHandle) clearTimeout(timeoutHandle);
       socket.off('connection-success', handleConnectionSuccess);
       socket.off('connect_error', handleConnectError);
       socket.off('disconnect', handleDisconnectBeforeReady);
+      socket.off('connect', handleTransportOpen);
+      socket.off('connection-rejected', handleConnectionRejected);
     };
+    const failure = (phase: MediaSocketConnectPhase, transportError?: string) =>
+      new MediaSocketConnectError({
+        phase: rejection ? 'rejected' : phase,
+        reason: rejection?.reason,
+        stage: rejection?.stage,
+        elapsedMs: Date.now() - startedAt,
+        online: currentOnlineState(),
+        transportError,
+        link,
+      });
     const settle = (action: () => void) => {
       if (settled) return;
       settled = true;
@@ -152,6 +179,7 @@ async function connectSocket(
       action();
     };
 
+    // Handle socket connection events
     const handleConnectionSuccess = ({ socketId }: { socketId: string }) => {
       //check if link contains mediasfu.com and contains more than one c
       let conn = 'media';
@@ -170,24 +198,47 @@ async function connectSocket(
     const handleConnectError = (error: Error) => {
       settle(() => {
         socket.disconnect();
-        reject(new Error('Error connecting to media socket: ' + error.message));
+        reject(failure(transportOpened ? 'after-open' : 'before-open', error?.message));
       });
     };
 
+    const handleTransportOpen = () => {
+      transportOpened = true;
+    };
+
+    // Media admission v2: the node says why before it closes the handshake. Socket.IO's own reconnection never
+    // retries a server-side close, and settling here stops this attempt from being retried as a network error.
+    const handleConnectionRejected = (payload?: { reason?: string; stage?: string }) => {
+      rejection = {
+        reason: normalizeRejectionReason(payload?.reason),
+        stage: typeof payload?.stage === 'string' ? payload.stage : undefined,
+      };
+      settle(() => {
+        try {
+          socket.disconnect();
+        } catch {
+          // Already closing.
+        }
+        reject(failure('rejected'));
+      });
+    };
+
+    // The transport can connect and then be dropped by the server before it
+    // ever sends `connection-success` — a rejected room, an expired token, a
+    // bad handshake. Without this the promise stayed pending forever, so the
+    // caller's loading modal never came down and no error was ever surfaced.
     const handleDisconnectBeforeReady = (reason: string) => {
-      settle(() =>
-        reject(
-          new Error(
-            'Media socket closed before the room was ready (' + reason + ').'
-          )
-        )
-      );
+      settle(() => reject(failure('after-open', reason)));
     };
 
     socket.on('connection-success', handleConnectionSuccess);
     socket.on('connect_error', handleConnectError);
     socket.on('disconnect', handleDisconnectBeforeReady);
+    socket.on('connect', handleTransportOpen);
+    socket.on('connection-rejected', handleConnectionRejected);
 
+    // Last resort, for the case where the socket neither connects, errors nor
+    // disconnects. Nothing above guarantees a settle on its own.
     timeoutHandle = setTimeout(() => {
       settle(() => {
         try {
@@ -195,7 +246,7 @@ async function connectSocket(
         } catch {
           // Nothing useful to do here.
         }
-        reject(new Error('Timed out connecting to media socket.'));
+        reject(failure('timeout'));
       });
     }, CONNECT_TIMEOUT_MS);
   });
@@ -237,6 +288,11 @@ async function connectLocalSocket({ link }: ConnectLocalSocketOptions): Promise<
     socket = io(`${link}/media`, {
       transports: ['websocket'],
     });
+    const startedAt = Date.now();
+    let transportOpened = false;
+    socket.on('connect', () => {
+      transportOpened = true;
+    });
 
 
     // Handle socket connection events
@@ -245,7 +301,15 @@ async function connectLocalSocket({ link }: ConnectLocalSocketOptions): Promise<
     });
 
     socket.on('connect_error', (error: Error) => {
-      reject(new Error('Error connecting to media socket: ' + error.message));
+      reject(
+        new MediaSocketConnectError({
+          phase: transportOpened ? 'after-open' : 'before-open',
+          elapsedMs: Date.now() - startedAt,
+          online: currentOnlineState(),
+          transportError: error?.message,
+          link,
+        })
+      );
     });
   });
 }

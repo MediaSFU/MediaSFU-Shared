@@ -1,4 +1,9 @@
 import type { Socket } from 'socket.io-client';
+import {
+  describeMediaSocketError,
+  isMediaSocketConnectError,
+  isNetworkOnlyMediaSocketError,
+} from '../../sockets/mediaSocketErrors';
 import Cookies from 'universal-cookie';
 import type { PreJoinPageParameters } from '../../types/types';
 
@@ -183,16 +188,20 @@ export async function handleWelcomeRequest({
         });
       }
     }
-  } catch {
+  } catch (error) {
     showAlert?.({
-      message: 'Unable to connect. Check your credentials and try again.',
+      message: describeMediaSocketError(error),
       type: 'danger',
-      duration: 3000,
+      duration: isMediaSocketConnectError(error) ? 6000 : 3000,
     });
 
-    unsuccessfulAttempts += 1;
-    cookies.set('unsuccessfulAttempts', unsuccessfulAttempts.toString());
-    cookies.set('lastRequestTimestamp', Date.now().toString());
+    // Only a refusal or an unknown failure counts toward the attempt limit; a device/network problem is not a
+    // credential guess.
+    if (!isNetworkOnlyMediaSocketError(error)) {
+      unsuccessfulAttempts += 1;
+      cookies.set('unsuccessfulAttempts', unsuccessfulAttempts.toString());
+      cookies.set('lastRequestTimestamp', Date.now().toString());
+    }
     updateIsLoadingModalVisible(false);
   }
 }

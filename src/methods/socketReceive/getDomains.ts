@@ -3,6 +3,7 @@ import type {
   AltDomains,
   ConsumeSocket,
 } from '../../types/types';
+import { rememberConsumerBackups } from "../../consumers/consumerBackupPreference";
 
 export interface ConnectIpsLikeOptions<
   TParameters = unknown,
@@ -87,6 +88,9 @@ export const getDomains = async <
 }: GetDomainsOptions<TParameters, TConsumeSocket, TRtpCapabilities>): Promise<void> => {
   let { roomRecvIPs, consume_sockets, connectIps } = parameters;
   const ipsToConnect: string[] = [];
+
+  // Busy node -> backup map: new streams are preferred from the backup (consumer-backup-v1).
+  rememberConsumerBackups(alt_domains);
 
   try {
     consume_sockets = parameters.getUpdatedAllParams().consume_sockets;

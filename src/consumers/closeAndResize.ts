@@ -8,6 +8,8 @@ import {
 
 export interface CloseAndResizeParameters extends ReorderStreamsParameters, PrepopulateUserMediaParameters, RePortParameters {
   allAudioStreams: (Stream | Participant)[];
+  /** Rendered audio-only players (React elements, Vue/Angular component descriptors). */
+  audioOnlyStreams?: any[];
   allVideoStreams: (Stream | Participant)[];
   activeNames: string[];
   participants: Participant[];
@@ -32,6 +34,7 @@ export interface CloseAndResizeParameters extends ReorderStreamsParameters, Prep
   updateMainWindow: boolean;
   updateActiveNames: (activeNames: string[]) => void;
   updateAllAudioStreams: (allAudioStreams: (Stream | Participant)[]) => void;
+  updateAudioOnlyStreams?: (audioOnlyStreams: any[]) => void;
   updateShareScreenStarted: (shareScreenStarted: boolean) => void;
   updateUpdateMainWindow: (updateMainWindow: boolean) => void;
   updateNewLimitedStreams: (newLimitedStreams: (Stream | Participant)[]) => void;
@@ -176,6 +179,7 @@ export const closeAndResize = async ({ producerId, kind, parameters }: CloseAndR
 
   let {
     allAudioStreams,
+    audioOnlyStreams = [],
     allVideoStreams,
     activeNames,
     participants,
@@ -201,6 +205,7 @@ export const closeAndResize = async ({ producerId, kind, parameters }: CloseAndR
     updateMainWindow,
     updateActiveNames,
     updateAllAudioStreams,
+    updateAudioOnlyStreams,
     updateAllVideoStreams,
 
     updateShareScreenStarted,
@@ -234,6 +239,15 @@ export const closeAndResize = async ({ producerId, kind, parameters }: CloseAndR
     });
 
     updateAllAudioStreams(allAudioStreams);
+
+    // Audio-only players (mic and screen audio) are stored separately from allAudioStreams. Leaving one mounted after
+    // its producer closes means a rejoin adds a second player, heard as echo or duplicate speech.
+    const playerProducerId = (element: any): string =>
+      String(element?.props?.remoteProducerId ?? element?.inputs?.remoteProducerId ?? element?.key ?? '');
+    if (audioOnlyStreams.some((element: any) => playerProducerId(element) === producerId)) {
+      audioOnlyStreams = audioOnlyStreams.filter((element: any) => playerProducerId(element) !== producerId);
+      updateAudioOnlyStreams?.(audioOnlyStreams);
+    }
 
     if (recordingDisplayType == "video" && recordingVideoOptimized == true) {
       // optimize the video display

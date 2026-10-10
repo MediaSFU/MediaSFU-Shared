@@ -1,4 +1,9 @@
 import { PreJoinPageParameters } from "../../types/types";
+import {
+  describeMediaSocketError,
+  isMediaSocketConnectError,
+  isNetworkOnlyMediaSocketError,
+} from "../../sockets/mediaSocketErrors";
 import type { Socket } from "socket.io-client";
 import Cookies from "universal-cookie";
 
@@ -148,15 +153,19 @@ export const checkLimitsAndMakeRequestWithStorage: CheckLimitsAndMakeRequestWith
   } catch (error) {
     console.error('Error connecting to socket:', error);
     parameters.showAlert?.({
-      message: 'Unable to connect. Check your credentials and try again.',
+      message: describeMediaSocketError(error),
       type: 'danger',
-      duration: 3000,
+      duration: isMediaSocketConnectError(error) ? 6000 : 3000,
     });
 
-    let unsuccessfulAttempts = await readStoredNumber(storageAdapter, 'unsuccessfulAttempts');
-    unsuccessfulAttempts += 1;
-    await writeStoredNumber(storageAdapter, 'unsuccessfulAttempts', unsuccessfulAttempts);
-    await writeStoredNumber(storageAdapter, 'lastRequestTimestamp', Date.now());
+    // Only a refusal or an unknown failure counts toward the attempt limit; a device/network problem is not a
+    // credential guess.
+    if (!isNetworkOnlyMediaSocketError(error)) {
+      let unsuccessfulAttempts = await readStoredNumber(storageAdapter, 'unsuccessfulAttempts');
+      unsuccessfulAttempts += 1;
+      await writeStoredNumber(storageAdapter, 'unsuccessfulAttempts', unsuccessfulAttempts);
+      await writeStoredNumber(storageAdapter, 'lastRequestTimestamp', Date.now());
+    }
     parameters.updateIsLoadingModalVisible(false);
   }
 };
@@ -244,14 +253,18 @@ export const checkLimitsAndMakeRequest = async ({
           duration: 3000,
         });
       }
-    } catch {
+    } catch (error) {
       parameters.showAlert?.({
-        message: "Unable to connect. Check your credentials and try again.",
+        message: describeMediaSocketError(error),
         type: "danger",
-        duration: 3000,
+        duration: isMediaSocketConnectError(error) ? 6000 : 3000,
       });
-      unsuccessfulAttempts += 1;
-      cookies.set("unsuccessfulAttempts", unsuccessfulAttempts.toString());
+      // Only a refusal or an unknown failure counts toward the attempt limit; a device/network problem is not a
+      // credential guess.
+      if (!isNetworkOnlyMediaSocketError(error)) {
+        unsuccessfulAttempts += 1;
+        cookies.set("unsuccessfulAttempts", unsuccessfulAttempts.toString());
+      }
       parameters.updateIsLoadingModalVisible(false);
     }
   };

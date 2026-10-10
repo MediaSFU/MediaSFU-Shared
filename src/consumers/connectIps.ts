@@ -1,8 +1,11 @@
  
-import { connectSocket } from "../../src/sockets/SocketManager";
+import { connectSocket } from "../sockets/SocketManager";
 import { newPipeProducer } from "./socketReceiveMethods/newPipeProducer";
 import { producerClosed } from "./socketReceiveMethods/producerClosed";
 import { joinConsumeRoom } from "./socketReceiveMethods/joinConsumeRoom";
+import { markScreenAudioProducer } from "./screenAudio";
+import { consumerBackupPreferDelay } from "./consumerBackupPreference";
+import { isMediaSocketConnectError } from "../sockets/mediaSocketErrors";
 import type { Device } from 'mediasoup-client/types';
 import {
   ReorderStreamsParameters, ReorderStreamsType, NewPipeProducerParameters, NewPipeProducerType, ProducerClosedType,
@@ -36,9 +39,9 @@ export interface ConnectIpsOptions {
 // Export the type definition for the function
 export type ConnectIpsType = (options: ConnectIpsOptions) => Promise<[Record<string, any>[], string[]]>;
 
-// Keep the reservation local to one room engine's socket collection. Separate
-// rooms may legitimately consume from the same endpoint and must not share a
-// socket, while overlapping updates for one room must serialize that endpoint.
+// Scope pending connections to the caller's socket collection. This prevents
+// overlapping room/domain updates from opening the same consume endpoint more
+// than once without sharing sockets between independent room engines.
 const pendingConsumeConnections = new WeakMap<
   object,
   Map<string, Promise<boolean>>
@@ -46,6 +49,28 @@ const pendingConsumeConnections = new WeakMap<
 
 const normalizeConsumeEndpoint = (ip: string): string =>
   ip.trim().toLowerCase().replace(/\.$/, "");
+
+/**
+ * Consume endpoints that refused these credentials (`connection-rejected` with a permanent reason). Domain updates call
+ * connectIps again and again; without this every update would retry the same refusal. Keyed by the caller's socket
+ * collection so another room (new credentials) starts clean.
+ */
+export const CONSUME_REJECTION_COOLDOWN_MS = 60000;
+const rejectedConsumeEndpoints = new WeakMap<object, Map<string, number>>();
+
+const consumeEndpointRecentlyRejected = (owner: object, endpoint: string): boolean => {
+  const at = rejectedConsumeEndpoints.get(owner)?.get(endpoint);
+  return at !== undefined && Date.now() - at < CONSUME_REJECTION_COOLDOWN_MS;
+};
+
+const rememberConsumeEndpointRejection = (owner: object, endpoint: string): void => {
+  let byEndpoint = rejectedConsumeEndpoints.get(owner);
+  if (!byEndpoint) {
+    byEndpoint = new Map<string, number>();
+    rejectedConsumeEndpoints.set(owner, byEndpoint);
+  }
+  byEndpoint.set(endpoint, Date.now());
+};
 
 const hasConsumeEndpoint = (
   consumeSockets: ConsumeSocket[],
@@ -59,6 +84,7 @@ const hasConsumeEndpoint = (
     const socket = socketObj[ip];
     if (socket?.connected && socket.id) return true;
 
+    // A dead entry must not suppress the next room's connection attempt.
     socket?.removeAllListeners?.();
     socket?.disconnect?.();
     consumeSockets.splice(index, 1);
@@ -176,7 +202,9 @@ export const connectIps = async ({
       return [consume_sockets, roomRecvIPs];
     }
 
+    const rejectionOwner: object = parameters?.socket || consume_sockets;
     for (const ip of remIP) {
+      if (consumeEndpointRecentlyRejected(rejectionOwner, normalizeConsumeEndpoint(ip))) continue;
       const releaseReservation = await reserveConsumeEndpoint(
         consume_sockets,
         ip,
@@ -191,6 +219,20 @@ export const connectIps = async ({
         remote_sock = await connectSocket({ apiUserName, apiKey, apiToken, link: `https://${ip}.mediasfu.com` });
 
         if (remote_sock.id) {
+          let consumeRoomReady = false;
+          const pendingProducers: Array<{
+            producerId: string;
+            islevel: string;
+            isTranslation?: boolean;
+            translationMeta?: {
+              speakerId: string;
+              speakerName: string;
+              language: string;
+              originalProducerId?: string;
+              isSpeakerControlled?: boolean;
+            };
+          }> = [];
+
           // Check if the IP is in the roomRecvIPs, if not, add it
           if (!roomRecvIPs.includes(ip)) {
             roomRecvIPs.push(ip);
@@ -198,7 +240,21 @@ export const connectIps = async ({
           }
 
           // Handle new pipe producer event
-          remote_sock.on("new-pipe-producer", async ({ producerId, islevel, isTranslation, translationMeta }: { producerId: string; islevel: string; isTranslation?: boolean; translationMeta?: { speakerId: string; speakerName: string; language: string; originalProducerId?: string; isSpeakerControlled?: boolean } }) => {
+          const consumeProducer = async ({ producerId, islevel, isTranslation, translationMeta, mediaTag }: { producerId: string; islevel: string; isTranslation?: boolean; translationMeta?: { speakerId: string; speakerName: string; language: string; originalProducerId?: string; isSpeakerControlled?: boolean }; mediaTag?: string }) => {
+            // Screen-share audio is tagged by the server; remember it before the consumer resumes.
+            markScreenAudioProducer(producerId, mediaTag);
+            if (!consumeRoomReady) {
+              pendingProducers.push({ producerId, islevel, isTranslation, translationMeta });
+              return;
+            }
+            // A busy node with a connected backup: give the backup's announcement a moment to win (same producer id).
+            const preferDelay = isTranslation ? 0 : consumerBackupPreferDelay(
+              ip,
+              (parameters.getUpdatedAllParams?.() as any)?.consume_sockets as any
+            );
+            if (preferDelay > 0) {
+              await new Promise((resolve) => setTimeout(resolve, preferDelay));
+            }
             if (newProducerMethod) {
               await newProducerMethod({
                 producerId,
@@ -209,7 +265,8 @@ export const connectIps = async ({
                 translationMeta,
               });
             }
-          });
+          };
+          remote_sock.on("new-pipe-producer", consumeProducer);
 
           // Handle producer closed event
           remote_sock.on("producer-closed", async ({ remoteProducerId }: { remoteProducerId: string }) => {
@@ -229,6 +286,18 @@ export const connectIps = async ({
             if (!data.rtpCapabilities) {
               throw new Error(`Consume room ${ip} did not return RTP capabilities.`);
             }
+          }
+
+          // Events can arrive after the socket connects but before it has
+          // joined the consuming room. Emitting transport requests during that
+          // window receives no acknowledgement and poisons global de-duplication.
+          // The join's producer sweep covers current producers; flushing the
+          // queue closes the event/sweep gap, and signal-level de-duplication
+          // makes overlap harmless.
+          const queuedProducers = pendingProducers.splice(0);
+          consumeRoomReady = true;
+          for (const producer of queuedProducers) {
+            await consumeProducer(producer);
           }
 
           // Add the remote socket to the consume_sockets array
@@ -256,8 +325,12 @@ export const connectIps = async ({
           });
         }
       } catch (error) {
-        // Handle the error
-        console.log("connectIps error", error);
+        if (isMediaSocketConnectError(error) && !error.retryable) {
+          rememberConsumeEndpointRejection(rejectionOwner, normalizeConsumeEndpoint(ip));
+          console.warn(`connectIps: ${ip} refused this room (${error.reason}); not retrying for ${CONSUME_REJECTION_COOLDOWN_MS / 1000} s.`, error.message);
+        } else {
+          console.log("connectIps error", error);
+        }
       } finally {
         if (!connected && remote_sock) {
           remote_sock.removeAllListeners?.();

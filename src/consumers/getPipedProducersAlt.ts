@@ -1,5 +1,6 @@
 import { Socket } from "socket.io-client";
 import { SignalNewConsumerTransportParameters, SignalNewConsumerTransportType } from '../types/types';
+import { markScreenAudioProducer } from './screenAudio';
 
 interface TranslationMeta {
   speakerId: string;
@@ -12,6 +13,8 @@ interface TranslationMeta {
 interface ProducerInfo {
   id: string;
   translationMeta?: TranslationMeta | null;
+  /** "screen-audio" for audio shared with a screen share. */
+  mediaTag?: string;
 }
 
 export interface GetPipedProducersAltParameters extends Omit<SignalNewConsumerTransportParameters, 'getUpdatedAllParams'> {
@@ -151,6 +154,7 @@ export const getPipedProducersAlt = async ({
             } else {
               producerId = producer.id;
               translationMeta = producer.translationMeta || null;
+              markScreenAudioProducer(producerId, producer.mediaTag);
             }
 
             if (translationMeta) {

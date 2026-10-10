@@ -17,6 +17,9 @@ export * from './consumers/connectSendTransport';
 export * from './consumers/connectSendTransportAudio';
 export * from './consumers/consumerResume';
 export * from './consumers/connectSendTransportScreen';
+export * from './consumers/connectSendTransportScreenAudio';
+export * from './consumers/screenAudio';
+export * from './consumers/consumerBackupPreference';
 export * from './consumers/connectSendTransportVideo';
 export * from './consumers/controlMedia';
 export * from './consumers/createSendTransport';
@@ -217,6 +220,7 @@ export * from './producers/producerEmits/joinLocalRoom';
 export * from './producers/producerEmits/joinRoom';
 
 export * from './sockets/SocketManager';
+export * from './sockets/mediaSocketErrors';
 
 export * from './methods/stream/clickVideo';
 
