@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.7 — 2026-09-30
+
+- Disable camera simulcast automatically for chat and capacity-two rooms, with an explicit `simulcastOff` opt-out for larger rooms and an optional `roomCapacity` hint.
+- Preserve full-resolution encoder limits in single-encoding mode and restore the original preset for later room updates.
+- Remove the recording-only 20% camera bitrate and initial-bitrate uplift; screen-sharing and audio presets are unchanged.
+
+
+## 1.2.6 — 2026-09-30
+
+- Prevent repeated room updates and resolution changes from compounding video bitrates. Each update now uses an isolated copy of the original host or participant preset, including custom encoding and codec options.
+
+## 1.2.5 — 2026-09-23
+
+- Keep virtual-background processing active in background tabs at a 200 ms scheduling interval (up to 5 frames per second, subject to browser throttling and processing time).
+
 ## 1.2.3 — 2026-09-21
 
 - Fixed consume-socket lifecycle cleanup for all dependent SDKs: failed joins are disposed, dead endpoint entries are pruned before reconnecting, disconnects remove their endpoint registration, and failed handshakes cannot leave auto-reconnecting orphan sockets.

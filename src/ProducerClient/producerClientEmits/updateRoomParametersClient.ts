@@ -1,3 +1,4 @@
+import { applyCameraEncodingPolicy, cameraSimulcastOff } from './roomVideoPolicy';
 /* eslint-disable eqeqeq */
 import { RtpCapabilities } from 'mediasoup-client/types';
 import {
@@ -25,6 +26,7 @@ import { hParams as host_Params } from '../../methods/utils/producer/hParams';
 import { vParams as video_Params } from '../../methods/utils/producer/vParams';
 import { screenParams as screen_Params } from '../../methods/utils/producer/screenParams';
 import { aParams as audio_Params } from '../../methods/utils/producer/aParams';
+import { freshRoomVideoParams } from './roomVideoParams';
 import {
   HParamsType,
   VParamsType,
@@ -68,6 +70,10 @@ export interface UpdateRoomParametersClientParameters {
   islevel: string;
   showAlert?: ShowAlert;
   data: ResponseJoinRoom;
+  /** Disable camera simulcast even in larger rooms. */
+  simulcastOff?: boolean;
+  /** Capacity hint used only when the server does not return capacity. */
+  roomCapacity?: number;
   updateRtpCapabilities: (rtpCapabilities: RtpCapabilities | null) => void;
   updateRoomRecvIPs: (roomRecvIPs: string[]) => void;
   updateMeetingRoomParams: (meetingRoomParams: MeetingRoomParams | null) => void;
@@ -117,11 +123,15 @@ export interface UpdateRoomParametersClientParameters {
 
 export type UpdateRoomParametersClientOptions = {
   parameters: UpdateRoomParametersClientParameters;
+  /** Disable camera simulcast even in larger rooms. */
+  simulcastOff?: boolean;
+  /** Capacity hint used only when the server does not return capacity. */
+  roomCapacity?: number;
 };
 
 export type UpdateRoomParametersClientType = (options: UpdateRoomParametersClientOptions) => void;
 
-export const updateRoomParametersClient = ({ parameters }: UpdateRoomParametersClientOptions): void => {
+export const updateRoomParametersClient = ({ parameters, simulcastOff = parameters.simulcastOff, roomCapacity = parameters.roomCapacity }: UpdateRoomParametersClientOptions): void => {
   try {
     const {
       screenPageLimit,
@@ -289,16 +299,8 @@ export const updateRoomParametersClient = ({ parameters }: UpdateRoomParametersC
     }
 
     let frameRateValue = frameRate || 10;
-    let vParamsValue = { ...vParams };
-    let hParamsValue = { ...hParams };
-
-    if (Object.keys(vParamsValue).length == 0) {
-      vParamsValue = { ...video_Params };
-    }
-
-    if (Object.keys(hParamsValue).length == 0) {
-      hParamsValue = { ...host_Params };
-    }
+    let vParamsValue = freshRoomVideoParams(vParams, video_Params);
+    let hParamsValue = freshRoomVideoParams(hParams, host_Params);
 
     if (targetResolution == 'hd') {
       frameRateValue = hdFrameRate;
@@ -361,26 +363,11 @@ export const updateRoomParametersClient = ({ parameters }: UpdateRoomParametersC
       });
     }
 
-    if (data.recordingParams.recordingVideoSupport) {
-      vParamsValue.encodings.forEach((encoding: Partial<VParamsType['encodings'][0]>) => {
-        if (encoding.maxBitrate) {
-          encoding.maxBitrate = Math.floor(encoding.maxBitrate * 1.2);
-        }
-      });
-
-      hParamsValue.encodings.forEach((encoding: Partial<HParamsType['encodings'][0]>) => {
-        if (encoding.maxBitrate) {
-          encoding.maxBitrate = Math.floor(encoding.maxBitrate * 1.2);
-        }
-      });
-
-      if (hParamsValue.codecOptions && hParamsValue.codecOptions.videoGoogleStartBitrate) {
-        hParamsValue.codecOptions.videoGoogleStartBitrate = Math.floor(hParamsValue.codecOptions.videoGoogleStartBitrate * 1.2);
-      }
-      if (vParamsValue.codecOptions && vParamsValue.codecOptions.videoGoogleStartBitrate) {
-        vParamsValue.codecOptions.videoGoogleStartBitrate = Math.floor(vParamsValue.codecOptions.videoGoogleStartBitrate * 1.2);
-      }
-    }
+    const singleCameraEncoding = cameraSimulcastOff(data.meetingRoomParams.type, data.capacity, {
+      simulcastOff, roomCapacity,
+    });
+    applyCameraEncodingPolicy(hParamsValue, singleCameraEncoding);
+    applyCameraEncodingPolicy(vParamsValue, singleCameraEncoding);
 
     updateVidCons(vidCons);
     updateFrameRate(frameRateValue);

@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-const joinLocalRoom = require("./joinLocalRoom-DNJ2zb8W.cjs");
+const joinLocalRoom = require("./joinLocalRoom-DwY-3ZsH.cjs");
 const updateParticipantAudioDecibels = require("./updateParticipantAudioDecibels-BJ2PxJJD.cjs");
 const joinRoomOnMediaSFU = require("./joinRoomOnMediaSFU-D2C7q1GK.cjs");
 const translationConsumerSwitch = require("./translationConsumerSwitch-BAsQUpH6.cjs");
-const getParticipantMedia = require("./getParticipantMedia-CP4hE5Rg.cjs");
+const getParticipantMedia = require("./getParticipantMedia-c2bbdT5f.cjs");
 const methods_index = require("./methods/index.cjs");
 const audioProcessing = require("./audioProcessing-BpbrdCk-.cjs");
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
@@ -2358,7 +2358,7 @@ function startVirtualBackgroundFrameLoop({ owner, processFrame, shouldContinue, 
     }
     if (document.hidden && keepProcessingWhenHidden) timeoutId = setTimeout(() => {
       void runFrame();
-    }, 1e3);
+    }, 200);
     else animationFrameId = requestAnimationFrame(() => {
       void runFrame();
     });
