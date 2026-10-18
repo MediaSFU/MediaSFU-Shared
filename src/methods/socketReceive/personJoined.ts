@@ -3,6 +3,8 @@ import type { ShowAlert } from '../../types/types';
 export interface PersonJoinedOptions {
   showAlert?: ShowAlert;
   name: string;
+  /** Readable name to show instead of the member name, when known. */
+  displayName?: string;
 }
 
 export type PersonJoinedType = (options: PersonJoinedOptions) => Promise<void>;
@@ -25,10 +27,11 @@ export type PersonJoinedType = (options: PersonJoinedOptions) => Promise<void>;
  */
 export const personJoined = async ({
   name,
+  displayName,
   showAlert,
 }: PersonJoinedOptions): Promise<void> => {
   showAlert?.({
-    message: `${name} joined the event.`,
+    message: `${displayName?.trim() || name} joined the event.`,
     type: 'success',
     duration: 3000,
   });

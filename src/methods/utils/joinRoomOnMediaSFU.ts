@@ -1,5 +1,6 @@
 import type { CreateMediaSFURoomOptions, JoinMediaSFURoomOptions } from '../../types/types';
 import { resolveMediaSFURoomApi } from './resolveMediaSFURoomApi';
+import { waitForRoomAdmission, WAITING_ROOM_DECLINED_MESSAGE } from './waitForRoomAdmission';
 
 export type CreateJoinRoomType = (options: {
   payload: CreateMediaSFURoomOptions | JoinMediaSFURoomOptions;
@@ -108,7 +109,23 @@ export const joinRoomOnMediaSFU: CreateJoinRoomType = async ({
       throw new Error(await readResponseError(response));
     }
 
-    const data = await response.json();
+    let data = await response.json();
+    // wait-room-api-v1: the room has a waiting room; wait here until the host decides, then continue the normal join.
+    const join = payload as JoinMediaSFURoomOptions;
+    if (join.action === 'join' && data?.waiting === true && data?.secret) {
+      const admission = await waitForRoomAdmission({
+        roomName: data.roomName || join.meetingID,
+        userName: data.userName || join.userName,
+        secret: data.secret,
+        apiUserName,
+        apiKey,
+        endpoint: finalLink,
+      });
+      if (admission.status !== 'admitted' || !admission.data) {
+        return { data: { error: admission.error || WAITING_ROOM_DECLINED_MESSAGE }, success: false };
+      }
+      data = { ...data, ...admission.data, waiting: false, message: 'Room joined successfully', success: true };
+    }
     return { data, success: true };
   } catch (error) {
     const errorMessage = (

@@ -126,6 +126,7 @@ export * from './methods/utils/getOverlayPosition';
 export * from './methods/utils/getModalPosition';
 export * from './methods/utils/sleep';
 export * from './methods/utils/formatNumber';
+export * from './methods/utils/participantLabel';
 export * from './methods/utils/generateRandomMessages';
 export * from './methods/utils/generateRandomParticipants';
 export * from './methods/utils/generateRandomPolls';
