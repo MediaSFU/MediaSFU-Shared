@@ -47,7 +47,8 @@
     "test:staging:smoke": "npm run build && node ./scripts/staging-room-smoke-test.cjs",
     "type-check": "tsc --noEmit",
     "test:sdk-parity": "node tests/sdkParity.test.cjs",
-    "test:audio-only-mic": "node tests/audioOnlyMic.test.cjs"
+    "test:audio-only-mic": "node tests/audioOnlyMic.test.cjs",
+    "test:relay-fallback": "node tests/relayFallback.test.cjs"
   },
   "keywords": [
     "mediasfu",
