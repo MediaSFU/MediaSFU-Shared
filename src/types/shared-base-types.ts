@@ -195,6 +195,18 @@ export interface BreakoutRoomUpdatedData {
   members?: Participant[];
   breakoutRooms?: BreakoutParticipant[][];
   status?: string;
+  /** Server deadline (epoch ms) when a timer runs; the server ends the rooms itself. */
+  endsAt?: number | null;
+  /** The server's clock when it sent this update (corrects client clock skew). */
+  serverNow?: number | null;
+  /** The timer's length in seconds, as the host set it. */
+  timerSeconds?: number | null;
+  /** On "ended": "host" (stopped by the host) or "timer" (time ran out). */
+  endReason?: string | null;
+  /** Only the timer changed (extend / set / clear). */
+  timerOnly?: boolean;
+  /** The host's current breakout room (-1: the main room). */
+  hostBreakoutRoom?: number | null;
 }
 
 export interface ConsumeSocket {
@@ -423,6 +435,11 @@ export interface ResponseJoinRoom {
   noAdmin?: boolean;
   /** The media server accepts audio shared with a screen share ("screen-audio" producers). */
   supportsScreenAudio?: boolean;
+  /** participant-rejoin-v1: a newer connection of this participant holds the room. */
+  sessionReplaced?: boolean;
+  /** participant-rejoin-v1: the controller's sequence for this connection (sent back only by automatic reconnects). */
+  sessionSeq?: number;
+  supportsSessionReplace?: boolean;
 }
 
 export interface AllMembersData {

@@ -2,19 +2,26 @@ export interface VirtualBackgroundFrameLoopOptions {
   owner: object;
   processFrame: () => Promise<unknown> | unknown;
   shouldContinue: () => boolean;
-  /** Best effort: browser background throttling still applies. */
+  /** Best effort: background tabs may still throttle timers and camera capture. */
   keepProcessingWhenHidden?: boolean;
 }
 
 const activeLoops = new WeakMap<object, () => void>();
 const activeFrames = new WeakMap<object, Promise<unknown>>();
 
-export function startVirtualBackgroundFrameLoop({ owner, processFrame, shouldContinue, keepProcessingWhenHidden = true }: VirtualBackgroundFrameLoopOptions): () => void {
+/** Run at most one segmentation frame at a time, including in hidden tabs. */
+export function startVirtualBackgroundFrameLoop({
+  owner,
+  processFrame,
+  shouldContinue,
+  keepProcessingWhenHidden = true,
+}: VirtualBackgroundFrameLoopOptions): () => void {
   activeLoops.get(owner)?.();
   let stopped = false;
   let inFlight = false;
   let animationFrameId: number | null = null;
   let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
   const cancelScheduledFrame = () => {
     if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
     if (timeoutId !== null) clearTimeout(timeoutId);
@@ -31,8 +38,11 @@ export function startVirtualBackgroundFrameLoop({ owner, processFrame, shouldCon
   const schedule = () => {
     if (stopped || inFlight) return;
     if (!shouldContinue()) { stop(); return; }
-    if (document.hidden && keepProcessingWhenHidden) timeoutId = setTimeout(() => { void runFrame(); }, 200);
-    else animationFrameId = requestAnimationFrame(() => { void runFrame(); });
+    if (document.hidden && keepProcessingWhenHidden) {
+      timeoutId = setTimeout(() => { void runFrame(); }, 200);
+    } else {
+      animationFrameId = requestAnimationFrame(() => { void runFrame(); });
+    }
   };
   const runFrame = async () => {
     animationFrameId = null;

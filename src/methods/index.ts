@@ -46,6 +46,8 @@ export * from './socketReceive/allMembersRest';
 export * from './socketReceive/banParticipant';
 export * from './socketReceive/controlMediaHost';
 export * from './socketReceive/disconnect';
+export * from './socketReceive/sessionReplaced';
+export * from './utils/rejoinCredentialStore';
 export * from './socketReceive/disconnectUserSelf';
 export * from './socketReceive/getDomains';
 export * from './socketReceive/meetingEnded';

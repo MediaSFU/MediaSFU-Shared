@@ -1,49 +1,77 @@
-import type {
-  BreakoutParticipant,
-  BreakoutRoomUpdatedData,
-  OnScreenChangesParameters,
-  OnScreenChangesType,
-  Participant,
-  RePortParameters,
-  RePortType,
-} from '../../types/types'
+import { generatePageContent } from "../../consumers/generatePageContent";
+import type { BreakoutParticipant, BreakoutRoomUpdatedData, OnScreenChangesParameters, OnScreenChangesType, Participant, RePortParameters, RePortType, ShowAlert } from "../../types/types";
+import { clearBreakoutTimer, scheduleBreakoutWarning, setBreakoutTimer } from "./breakoutTimer";
 
 export interface BreakoutRoomUpdatedParameters extends OnScreenChangesParameters, RePortParameters {
-  breakOutRoomStarted: boolean
-  breakOutRoomEnded: boolean
-  breakoutRooms: BreakoutParticipant[][]
-  hostNewRoom: number
-  islevel: string
-  participantsAll: Participant[]
-  participants: Participant[]
-  meetingDisplayType: string
-  prevMeetingDisplayType: string
-  updateBreakoutRooms: (rooms: BreakoutParticipant[][]) => void
-  updateBreakOutRoomStarted: (started: boolean) => void
-  updateBreakOutRoomEnded: (ended: boolean) => void
-  updateHostNewRoom: (room: number) => void
-  updateMeetingDisplayType: (type: string) => void
-  updateParticipantsAll: (participants: Participant[]) => void
-  updateParticipants: (participants: Participant[]) => void
-  onScreenChanges: OnScreenChangesType
-  rePort: RePortType
-  getUpdatedAllParams: () => BreakoutRoomUpdatedParameters
-  [key: string]: any
+  // Page fields read to open the participant's own room page (as in GeneratePageContentParameters).
+  member?: string;
+  mainRoomsLength?: number;
+  currentUserPage?: number;
+  paginatedStreams?: unknown[][];
+  updateCurrentUserPage?: (page: number) => void;
+
+
+  breakOutRoomStarted: boolean;
+  breakOutRoomEnded: boolean;
+  breakoutRooms: BreakoutParticipant[][];
+  hostNewRoom: number;
+  islevel: string;
+  participantsAll: Participant[];
+  participants: Participant[];
+  meetingDisplayType: string;
+  prevMeetingDisplayType: string;
+  updateBreakoutRooms: (rooms: BreakoutParticipant[][]) => void;
+  updateBreakOutRoomStarted: (started: boolean) => void;
+  updateBreakOutRoomEnded: (ended: boolean) => void;
+  updateHostNewRoom: (room: number) => void;
+  updateMeetingDisplayType: (type: string) => void;
+  updateParticipantsAll: (participants: Participant[]) => void;
+  updateParticipants: (participants: Participant[]) => void;
+  /** Keeps the display type to restore when breakouts end (state, not a local copy). */
+  updatePrevMeetingDisplayType?: (type: string) => void;
+  showAlert?: ShowAlert;
+
+  //mediasfu functions
+  onScreenChanges: OnScreenChangesType;
+  rePort: RePortType;
+
+  getUpdatedAllParams: () => BreakoutRoomUpdatedParameters;
+  [key: string]: any;
+
 }
 
 export interface BreakoutRoomUpdatedOptions {
-  data: BreakoutRoomUpdatedData
-  parameters: BreakoutRoomUpdatedParameters
+  data: BreakoutRoomUpdatedData;
+  parameters: BreakoutRoomUpdatedParameters;
 }
 
-export type BreakoutRoomUpdatedType = (options: BreakoutRoomUpdatedOptions) => Promise<void>
+// Export the type definition for the function
+export type BreakoutRoomUpdatedType = (options: BreakoutRoomUpdatedOptions) => Promise<void>;
 
 /**
  * Updates the state of breakout rooms based on the provided data and parameters.
  *
- * @param {BreakoutRoomUpdatedOptions} options - The options object.
- * @param {BreakoutRoomUpdatedData} options.data - The data object containing information about the breakout rooms.
- * @param {BreakoutRoomUpdatedParameters} options.parameters - The parameters object containing various state update functions and other parameters.
+ * @param {Object} options - The options object.
+ * @param {Object} options.data - The data object containing information about the breakout rooms.
+ * @param {Object} options.parameters - The parameters object containing various state update functions and other parameters.
+ * @param {boolean} options.parameters.breakOutRoomStarted - Indicates if the breakout room has started.
+ * @param {boolean} options.parameters.breakOutRoomEnded - Indicates if the breakout room has ended.
+ * @param {Array} options.parameters.breakoutRooms - The list of current breakout rooms.
+ * @param {number} options.parameters.hostNewRoom - The ID of the new room for the host.
+ * @param {string} options.parameters.islevel - The level of the breakout room.
+ * @param {Array} options.parameters.participantsAll - The list of all participants.
+ * @param {Array} options.parameters.participants - The list of participants who are not banned.
+ * @param {string} options.parameters.meetingDisplayType - The current display type of the meeting.
+ * @param {string} options.parameters.prevMeetingDisplayType - The previous display type of the meeting.
+ * @param {Function} options.parameters.updateBreakoutRooms - Function to update the breakout rooms.
+ * @param {Function} options.parameters.updateBreakOutRoomStarted - Function to update the breakout room started state.
+ * @param {Function} options.parameters.updateBreakOutRoomEnded - Function to update the breakout room ended state.
+ * @param {Function} options.parameters.updateHostNewRoom - Function to update the host's new room.
+ * @param {Function} options.parameters.updateMeetingDisplayType - Function to update the meeting display type.
+ * @param {Function} options.parameters.updateParticipantsAll - Function to update the list of all participants.
+ * @param {Function} options.parameters.updateParticipants - Function to update the list of participants who are not banned.
+ * @param {Function} options.parameters.onScreenChanges - Function to handle screen changes.
+ * @param {Function} options.parameters.rePort - Function to handle reporting.
  *
  * @example
  * ```typescript
@@ -54,11 +82,11 @@ export type BreakoutRoomUpdatedType = (options: BreakoutRoomUpdatedOptions) => P
  *     breakOutRoomEnded: false,
  *     breakoutRooms: [[]],
  *     hostNewRoom: 1,
- *     islevel: '2',
+ *     islevel: "2",
  *     participantsAll: allParticipants,
  *     participants: activeParticipants,
- *     meetingDisplayType: 'all',
- *     prevMeetingDisplayType: 'video',
+ *     meetingDisplayType: "all",
+ *     prevMeetingDisplayType: "video",
  *     updateBreakoutRooms: setBreakoutRooms,
  *     updateBreakOutRoomStarted: setBreakOutRoomStarted,
  *     updateBreakOutRoomEnded: setBreakOutRoomEnded,
@@ -70,12 +98,36 @@ export type BreakoutRoomUpdatedType = (options: BreakoutRoomUpdatedOptions) => P
  *     rePort: reportFunction,
  *     getUpdatedAllParams: () => breakoutOptions.parameters,
  *   },
- * }
+ * };
  *
- * await breakoutRoomUpdated(breakoutOptions)
+ * await breakoutRoomUpdated(breakoutOptions);
  * ```
  */
-export const breakoutRoomUpdated: BreakoutRoomUpdatedType = async ({ data, parameters }) => {
+
+const roomOf = (rooms: BreakoutParticipant[][], member: string | undefined): number =>
+  rooms.findIndex((room) => room.some((p) => p.name === member));
+
+/**
+ * Opens the participant's own breakout room page (main pages come first), as a tap on it would,
+ * or Home when they are in no room. Without this the participant stays on Home, the main room,
+ * while their room runs.
+ */
+const openOwnRoomPage = async (stale: BreakoutRoomUpdatedParameters, rooms: BreakoutParticipant[][]) => {
+  try {
+    const parameters = stale.getUpdatedAllParams();
+    const room = roomOf(rooms, parameters.member);
+    const page = room < 0 ? 0 : (parameters.mainRoomsLength ?? 0) + room;
+    if (page === parameters.currentUserPage || page >= (parameters.paginatedStreams?.length ?? 0)) return;
+    await generatePageContent({ page, parameters: parameters as any, breakRoom: room, inBreakRoom: room >= 0 });
+  } catch {
+    // The page stays as it was.
+  }
+};
+
+export const breakoutRoomUpdated = async ({
+  data,
+  parameters,
+}: BreakoutRoomUpdatedOptions): Promise<void> => {
   try {
     let {
       breakOutRoomStarted,
@@ -87,6 +139,7 @@ export const breakoutRoomUpdated: BreakoutRoomUpdatedType = async ({ data, param
       participants,
       meetingDisplayType,
       prevMeetingDisplayType,
+
       updateBreakoutRooms,
       updateBreakOutRoomStarted,
       updateBreakOutRoomEnded,
@@ -94,68 +147,111 @@ export const breakoutRoomUpdated: BreakoutRoomUpdatedType = async ({ data, param
       updateMeetingDisplayType,
       updateParticipantsAll,
       updateParticipants,
+
+      //mediasfu functions
       onScreenChanges,
       rePort,
-    } = parameters
+    } = parameters;
+
+    const { updatePrevMeetingDisplayType, showAlert } = parameters;
+    const previousMemberRoom = roomOf(parameters.breakoutRooms || [], parameters.member);
+
+    // breakout-rooms-v2: the server-owned timer (countdown and the 60 s warning; the server ends the rooms).
+    const applyTimer = () => {
+      if (data.status === "ended") {
+        clearBreakoutTimer();
+        return;
+      }
+      if (data.endsAt === undefined && data.timerSeconds === undefined) return;
+      setBreakoutTimer({ endsAt: data.endsAt, serverNow: data.serverNow, timerSeconds: data.timerSeconds });
+      scheduleBreakoutWarning(() => showAlert?.({ message: "Returning to the main room in 60 seconds", type: "info", duration: 6000 }));
+    };
 
     if (data.forHost) {
-      hostNewRoom = data.newRoom!
-      updateHostNewRoom(hostNewRoom!)
-      await onScreenChanges({ changed: true, parameters })
-      return
+      hostNewRoom = data.newRoom!;
+      updateHostNewRoom(hostNewRoom!);
+      applyTimer();
+      await onScreenChanges({ changed: true, parameters });
+      return;
     }
 
-    if (islevel === '2' && data.members) {
+    if (data.timerOnly) {
+      applyTimer();
+      return;
+    }
+    applyTimer();
+
+    // The server's record of the host's room (a reconnecting host gets it back).
+    if (islevel === "2" && typeof data.hostBreakoutRoom === "number" && data.status !== "ended" && data.hostBreakoutRoom !== hostNewRoom) {
+      hostNewRoom = data.hostBreakoutRoom;
+      updateHostNewRoom(hostNewRoom);
+    }
+
+    if (islevel === "2" && data.members) {
       participantsAll = data.members.map((participant) => ({
         isBanned: participant.isBanned,
         name: participant.name,
         audioID: participant.audioID,
         videoID: participant.videoID,
-      }))
-      updateParticipantsAll(participantsAll)
+      }));
+      updateParticipantsAll(participantsAll);
 
-      participants = data.members.filter((participant) => !participant.isBanned)
-      updateParticipants(participants)
+      participants = data.members.filter((participant) => !participant.isBanned);
+      updateParticipants(participants);
     }
 
-    breakoutRooms = data.breakoutRooms || []
-    updateBreakoutRooms(breakoutRooms)
+    breakoutRooms = data.breakoutRooms || [];
+    updateBreakoutRooms(breakoutRooms);
 
-    if (data.status === 'started' && (!breakOutRoomStarted || breakOutRoomEnded)) {
-      breakOutRoomStarted = true
-      breakOutRoomEnded = false
-      updateBreakOutRoomStarted(true)
-      updateBreakOutRoomEnded(false)
-      prevMeetingDisplayType = meetingDisplayType
-      if (meetingDisplayType !== 'all') {
-        meetingDisplayType = 'all'
-        updateMeetingDisplayType('all')
+    if (data.status === "started" && (!breakOutRoomStarted || breakOutRoomEnded)) {
+      breakOutRoomStarted = true;
+      breakOutRoomEnded = false;
+      updateBreakOutRoomStarted(true);
+      updateBreakOutRoomEnded(false);
+      // Bug 6 (v2): keep it in state, so the end of breakouts restores it even after re-renders.
+      prevMeetingDisplayType = meetingDisplayType;
+      updatePrevMeetingDisplayType?.(prevMeetingDisplayType);
+      if (meetingDisplayType !== "all") {
+        meetingDisplayType = "all";
+        updateMeetingDisplayType("all");
       }
-      await onScreenChanges({ changed: true, parameters })
-      if (islevel === '2') {
-        await rePort({ restart: true, parameters })
+      await onScreenChanges({ changed: true, parameters });
+      if (islevel === "2") {
+        await rePort({ restart: true, parameters });
+      } else {
+        await openOwnRoomPage(parameters, breakoutRooms);
       }
-    } else if (data.status === 'ended') {
-      breakOutRoomEnded = true
-      updateBreakOutRoomEnded(true)
-      if (meetingDisplayType !== prevMeetingDisplayType) {
-        updateMeetingDisplayType(prevMeetingDisplayType)
+    } else if (data.status === "ended") {
+      breakOutRoomEnded = true;
+      updateBreakOutRoomEnded(true);
+      // A participant goes back to the main room's first page, not whichever main page is last.
+      if (islevel !== "2" && parameters.currentUserPage !== 0) {
+        parameters.updateCurrentUserPage?.(0);
       }
-      await onScreenChanges({ changed: true, parameters })
-      if (islevel === '2') {
-        await rePort({ restart: true, parameters })
+      if (prevMeetingDisplayType && meetingDisplayType !== prevMeetingDisplayType) {
+        updateMeetingDisplayType(prevMeetingDisplayType);
       }
-    } else if (data.status === 'started' && breakOutRoomStarted) {
-      breakOutRoomStarted = true
-      breakOutRoomEnded = false
-      updateBreakOutRoomStarted(true)
-      updateBreakOutRoomEnded(false)
-      await onScreenChanges({ changed: true, parameters })
-      if (islevel === '2') {
-        await rePort({ restart: true, parameters })
+      if (data.endReason === "timer") {
+        showAlert?.({ message: "Breakout rooms have ended: time is up", type: "info", duration: 5000 });
+      }
+      await onScreenChanges({ changed: true, parameters });
+      if (islevel === "2") {
+        await rePort({ restart: true, parameters });
+      }
+    } else if (data.status == "started" && breakOutRoomStarted) {
+      breakOutRoomStarted = true;
+      breakOutRoomEnded = false;
+      updateBreakOutRoomStarted(true);
+      updateBreakOutRoomEnded(false);
+      await onScreenChanges({ changed: true, parameters });
+      if (islevel === "2") {
+        await rePort({ restart: true, parameters });
+      } else if (roomOf(breakoutRooms, parameters.member) !== previousMemberRoom) {
+        // Moved to another room while the rooms run: follow them there.
+        await openOwnRoomPage(parameters, breakoutRooms);
       }
     }
   } catch {
     // Handle error
   }
-}
+};

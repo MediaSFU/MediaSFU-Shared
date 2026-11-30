@@ -6,3 +6,6 @@ __MACOSX/
 .local-validation/
 *.tgz
 dist/
+
+# Internal maintainer notes (never published)
+.codex-notes/

@@ -57,6 +57,10 @@ export interface TranslationVoiceConfig {
   sttNickName?: string;
   llmNickName?: string;
   ttsNickName?: string;
+  /** STT used for a speaker whose language the main STT cannot transcribe */
+  sttLanguageFallbackNickName?: string;
+  /** TTS used for a language the routed voice has no native voice for */
+  ttsLanguageFallbackNickName?: string;
   ttsProvider?: string;
   sttParams?: Record<string, string | number | boolean>;
   llmParams?: Record<string, string | number | boolean>;
@@ -99,9 +103,19 @@ const REGION_BY_LANGUAGE: Record<string, LanguageRegion> = {
 };
 
 const TTS_SUPPORT_BY_LANGUAGE: Record<string, TTSSupport> = {
-  en: 'excellent', es: 'excellent', fr: 'excellent', de: 'excellent', it: 'excellent', pt: 'excellent', ru: 'excellent', zh: 'excellent', ja: 'excellent', ko: 'excellent', ar: 'excellent',
-  hi: 'good', bn: 'good', te: 'good', mr: 'good', ta: 'good', ur: 'good', nl: 'excellent', pl: 'excellent', tr: 'excellent', cs: 'good', el: 'good', hu: 'good', ro: 'good', sv: 'excellent',
-  da: 'good', fi: 'good', no: 'good', uk: 'good', he: 'good', vi: 'good', th: 'good', id: 'good', ms: 'good', af: 'good', ca: 'good',
+  // Generated from measured language capabilities (system preset); see translationLanguageCapabilities.ts.
+  en: 'excellent', es: 'excellent', fr: 'excellent', de: 'excellent', it: 'excellent', pt: 'excellent', ru: 'excellent', zh: 'good',
+  ja: 'good', ko: 'excellent', ar: 'excellent', hi: 'excellent', bn: 'excellent', pa: 'excellent', te: 'excellent', mr: 'excellent',
+  ta: 'moderate', ur: 'good', gu: 'excellent', kn: 'excellent', ml: 'moderate', ne: 'limited', si: 'limited', nl: 'excellent',
+  pl: 'excellent', tr: 'excellent', cs: 'excellent', el: 'excellent', hu: 'excellent', ro: 'moderate', sv: 'excellent', da: 'excellent',
+  fi: 'excellent', no: 'good', sk: 'excellent', uk: 'limited', bg: 'moderate', hr: 'excellent', et: 'excellent', lt: 'moderate',
+  lv: 'excellent', sl: 'moderate', sr: 'excellent', bs: 'moderate', mk: 'limited', is: 'limited', ga: 'limited', cy: 'moderate',
+  mt: 'limited', lb: 'limited', sq: 'moderate', be: 'moderate', he: 'moderate', fa: 'excellent', ps: 'moderate', ku: 'limited',
+  vi: 'limited', th: 'excellent', id: 'excellent', ms: 'excellent', tl: 'good', km: 'limited', lo: 'limited', my: 'limited', sw: 'good',
+  yo: 'moderate', ig: 'limited', ha: 'limited', zu: 'limited', xh: 'limited', af: 'moderate', st: 'unknown', tn: 'unknown', sn: 'moderate',
+  am: 'unknown', so: 'limited', rw: 'limited', mg: 'limited', ny: 'limited', ee: 'unknown', tw: 'unknown', gaa: 'unknown', ka: 'moderate',
+  hy: 'moderate', az: 'moderate', eu: 'moderate', gl: 'moderate', ca: 'excellent', la: 'moderate', eo: 'limited', kk: 'moderate',
+  tg: 'limited', ky: 'limited', tk: 'limited', mn: 'moderate', uz: 'limited',
   auto: 'n/a',
 };
 
@@ -232,6 +246,9 @@ export const getCommonLanguages = (displayLocale = 'en'): LanguageOption[] => {
 };
 
 export type TTSProvider =
+  | 'fish'
+  | 'sarvam'
+  | 'xai'
   | 'deepgram'
   | 'openai'
   | 'azure'
@@ -246,6 +263,9 @@ export type TTSProvider =
   | 'assemblyai';
 
 export const TTS_PROVIDERS: Record<TTSProvider, { name: string; supportsSSML: boolean; multilingual?: boolean; isDefault?: boolean }> = {
+  fish: { name: 'Fish Audio', supportsSSML: false, multilingual: true },
+  sarvam: { name: 'Sarvam Bulbul', supportsSSML: false, multilingual: true },
+  xai: { name: 'xAI', supportsSSML: false, multilingual: true },
   deepgram: { name: 'Deepgram Aura', supportsSSML: false, isDefault: true },
   openai: { name: 'OpenAI TTS', supportsSSML: false, multilingual: true },
   azure: { name: 'Azure Neural TTS', supportsSSML: true },
@@ -263,95 +283,53 @@ export const TTS_PROVIDERS: Record<TTSProvider, { name: string; supportsSSML: bo
 export interface SocketVoiceResponse {
   provider: string;
   language: string;
-  voices: { male: VoiceOption[]; female: VoiceOption[] };
+  voices: { male: VoiceOption[]; female: VoiceOption[]; neutral?: VoiceOption[] };
+  schemaVersion?: number;
+  status?: string;
+  model?: string | null;
+  truncated?: boolean;
   providers?: Record<string, unknown>;
   error?: string;
 }
 
-const buildFallbackVoices = (langCode: string, provider: string): { male: VoiceOption[]; female: VoiceOption[] } => {
-  const normalizedLanguage = normalizeLanguageCode(langCode === 'auto' ? 'en' : langCode);
-  const providerKey = provider.toLowerCase();
-  const providerName = TTS_PROVIDERS[providerKey as TTSProvider]?.name || provider;
-  const languageName = getLanguageName(normalizedLanguage);
+// Server catalogue is authoritative: no manufactured placeholder voice IDs.
+export const getAvailableVoices = (_language: string, _provider: TTSProvider | string = 'deepgram'): { male: VoiceOption[]; female: VoiceOption[] } => ({ male: [], female: [] });
 
-  return {
-    female: [
-      {
-        id: `${providerKey}-${normalizedLanguage}-female-1`,
-        name: `${providerName} ${languageName} Female`,
-        gender: 'female',
-        provider: providerKey,
-        language: normalizedLanguage,
-      },
-      {
-        id: `${providerKey}-${normalizedLanguage}-female-2`,
-        name: `${providerName} ${languageName} Female 2`,
-        gender: 'female',
-        provider: providerKey,
-        language: normalizedLanguage,
-      },
-    ],
-    male: [
-      {
-        id: `${providerKey}-${normalizedLanguage}-male-1`,
-        name: `${providerName} ${languageName} Male`,
-        gender: 'male',
-        provider: providerKey,
-        language: normalizedLanguage,
-      },
-      {
-        id: `${providerKey}-${normalizedLanguage}-male-2`,
-        name: `${providerName} ${languageName} Male 2`,
-        gender: 'male',
-        provider: providerKey,
-        language: normalizedLanguage,
-      },
-    ],
-  };
-};
-
-export const getAvailableVoices = (
-  langCode: string,
-  provider: TTSProvider | string = 'deepgram'
-): { male: VoiceOption[]; female: VoiceOption[] } => {
-  return buildFallbackVoices(langCode, provider.toString());
-};
-
-export const fetchVoicesViaSocket = (
+export function fetchVoicesViaSocket(
   socket: { emit: (event: string, data: unknown, callback?: (response: SocketVoiceResponse) => void) => void },
   provider: TTSProvider | string = 'deepgram',
-  language: string = 'en'
-): Promise<SocketVoiceResponse> => {
+  language: string = 'en',
+  roomName?: string
+): Promise<SocketVoiceResponse> {
   return new Promise((resolve) => {
-    const providerName = provider.toString();
-    const fallbackVoices = getAvailableVoices(language, providerName);
-
-    const timeout = setTimeout(() => {
-      resolve({
-        provider: providerName,
-        language,
-        voices: fallbackVoices,
-        error: 'Request timed out, using shared fallback voices',
-      });
-    }, 5000);
-
-    socket.emit('translation:getVoices', { provider, language }, (response: SocketVoiceResponse) => {
+    let settled = false;
+    const finish = (response: SocketVoiceResponse) => {
+      if (settled) return;
+      settled = true;
       clearTimeout(timeout);
-
-      if (response?.voices) {
-        resolve(response);
-        return;
+      if (!response || typeof response !== 'object' || typeof response.provider !== 'string') {
+        response = { provider: '', language, voices: { male: [], female: [], neutral: [] }, status: 'unavailable', error: 'Invalid voice response' };
       }
-
-      resolve({
-        provider: response?.provider || providerName,
-        language: response?.language || language,
-        voices: fallbackVoices,
-        error: response?.error || 'No voices returned, using shared fallback voices',
-      });
-    });
+      const valid = (rows: unknown, gender: VoiceGender): VoiceOption[] => Array.isArray(rows)
+        ? rows.flatMap(v => {
+          const voice = typeof v === 'string' ? { id: v, name: v } : v;
+          return voice && typeof voice.id === 'string' && typeof voice.name === 'string'
+            ? [{ ...voice, gender, provider: response.provider, language }] : [];
+        }) : [];
+      resolve({ ...response, language, voices: {
+        male: valid(response.voices?.male, 'male'), female: valid(response.voices?.female, 'female'),
+        neutral: valid(response.voices?.neutral, 'neutral'),
+      } });
+    };
+    const timeout = setTimeout(() => finish({ provider: '', language,
+      voices: { male: [], female: [], neutral: [] }, status: 'unavailable', error: 'Voice request timed out' }), 20000);
+    try {
+      socket.emit('translation:getVoices', { provider, language, ...(roomName ? { roomName } : {}) }, finish);
+    } catch (_) {
+      finish({ provider: '', language, voices: { male: [], female: [], neutral: [] }, status: 'unavailable', error: 'Voice request unavailable' });
+    }
   });
-};
+}
 
 export const fetchLanguagesViaSocket = (
   socket: { emit: (event: string, data: unknown, callback?: (response: { languages?: LanguageOption[] }) => void) => void },
@@ -368,3 +346,6 @@ export const fetchLanguagesViaSocket = (
     });
   });
 };
+
+// Measured per-language capabilities (speak / captions / voice) for language pickers.
+export * from './translationLanguageCapabilities';

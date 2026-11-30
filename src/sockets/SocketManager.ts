@@ -11,6 +11,33 @@ import {
 } from './mediaSocketErrors';
 
 /**
+ * After the handshake, Socket.IO reconnects this socket on its own whenever the transport drops. A media node that
+ * refuses such a reconnect for good (the room ended, the credentials were replaced by a newer join, no meeting
+ * minutes) would be retried for as long as the page stays open, so a permanent refusal closes the socket instead.
+ * Transient refusals (`api-check-failed`) keep today's behaviour.
+ */
+export function stopReconnectingWhenRefused(socket: Socket): void {
+  const onRejected = (payload?: { reason?: string; stage?: string }) => {
+    const refusal = new MediaSocketConnectError({
+      phase: 'rejected',
+      reason: normalizeRejectionReason(payload?.reason),
+      stage: typeof payload?.stage === 'string' ? payload.stage : undefined,
+      elapsedMs: 0,
+    });
+    if (refusal.retryable) return;
+    socket.off('connection-rejected', onRejected);
+    console.warn(`MediaSFU media socket: reconnect refused (${refusal.reason}); not retrying.`);
+    try {
+      // With no active socket left on its manager, Socket.IO stops reconnecting.
+      socket.disconnect();
+    } catch {
+      // Already closed.
+    }
+  };
+  socket.on('connection-rejected', onRejected);
+}
+
+/**
  * Validates the provided API key or token.
  * @param {string} value - The API key or token to validate.
  * @returns {Promise<Boolean>} - True if the API key or token is valid, false otherwise.
@@ -192,7 +219,10 @@ async function connectSocket(
       }
 
       console.log(`Connected to ${conn} socket with ID: ${socketId}`);
-      settle(() => resolve(socket));
+      settle(() => {
+        stopReconnectingWhenRefused(socket);
+        resolve(socket);
+      });
     };
 
     const handleConnectError = (error: Error) => {

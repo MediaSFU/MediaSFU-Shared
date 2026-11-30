@@ -1,3 +1,56 @@
+## 1.6.0 — 2026-11-29
+
+- **Breakout room timers.** Hosts can give breakout rooms a length when starting them (`handleStartBreakout({ durationSeconds })`, 60 s to 8 h). The server owns the deadline and ends the rooms itself. Every client gets it in `breakoutRoomUpdated` (`endsAt`, `serverNow`, `timerSeconds`, `endReason`, `timerOnly`, `hostBreakoutRoom`). The client clock is corrected by `serverNow`. Participants see "Returning to the main room in 60 seconds" one minute before the end, and "Breakout rooms have ended: time is up" when the timer ends them.
+  - New helpers for timer UIs: `getBreakoutTimer`, `subscribeBreakoutTimer`, `breakoutRemainingMs`, `formatBreakoutRemaining`, `BREAKOUT_DURATION_CHOICES`, `BREAKOUT_WARNING_MS`, and `extendBreakoutTimer({ socket, roomName, addSeconds })` for the host's +5 min.
+- **Breakout rooms open the participant's own room.** When rooms start, or a participant is moved while they run, the participant's view goes to their room's page instead of staying on the main room. When they end, it returns to the first page. A reconnecting host gets their current room back from the server.
+- **The display type survives breakouts.** The meeting's display type is kept in state when rooms start (`updatePrevMeetingDisplayType`) and restored when they end.
+- **Room plans are checked with the server's reasons.** `validateBreakoutRooms({ rooms, itemPageLimit, allowEmptyRooms })` returns, for example, "ann is in both Room 1 and Room 2" or "Room 1 has more than 2 participants". `handleStartBreakout` runs it when given `itemPageLimit`; edits of running rooms may leave a room empty.
+- **Video quality tiers in any case.** `updateRoomParametersClient` matches `targetResolution` tiers in any case, so "qnhd" gets the QnHD frame rate, capture size and bitrate. New `normalizeVideoQuality`, `withServerVideoQualities`, `videoQualityRank` and `VIDEO_QUALITY_ORDER` give the exact spelling the server accepts ("QnHD", "sd", "hd", "fhd", "qhd").
+- Servers without breakout timers are unaffected: no timer fields arrive and no countdown shows.
+
+## 1.5.1 — 2026-11-17
+
+- **Calls connect on networks that block media ports.** Some corporate, hotel and VPN networks block the ports media normally uses, which left a call connecting with no audio or video. When the media server offers a TURN relay, a send or receive connection that is still not connected after a few seconds now restarts once through the relay, which can also run over TLS on port 443. The server decides when the relay is offered and how long to wait; there is nothing to configure.
+- **A clear message instead of a silent call.** If the connection still cannot be made, the participant sees "Your network is blocking the call connection. Try another network (a phone hotspot works) or turn off your VPN, then rejoin." once per media connection.
+- Servers that do not offer a relay behave as before, apart from that message.
+
+## 1.5.0 — 2026-11-12
+
+- **Participant rejoin.** When the same person joins from another tab or device, the older connection now shows "You joined from another tab or device." with a **Use this one** button instead of a generic disconnect, and never rejoins on its own (which would push the other tab out in turn). The disconnect that follows shows no extra alert and no redirect. A join refused with `sessionReplaced` rejects with the same sentence.
+  - `sessionReplaced({ data, showAlert, useThisOne })` handles the media socket's `session-replaced` event. On the web it dispatches the cancelable `mediasfu:session-replaced` window event, then shows a small dialog; **Use this one** reloads the page unless `useThisOne` is given. Without a DOM it calls `showAlert` with the message. Also exported: `wasSessionReplaced`, `clearSessionReplaced`, `SESSION_REPLACED_MESSAGE`, `SESSION_REPLACED_EVENT`.
+- **Rejoin after a reload or restart.** Every successful `createRoomOnMediaSFU` / `joinRoomOnMediaSFU` remembers `{ roomName, userName, secret, link, publicURL }` for 24 hours (per room and name; `sessionStorage` on the web). The next join for the same room and name sends it as `rejoinSecret`, so the server re-admits the same participant even while the old connection is still registered. If the server still answers "Name is already taken", the stored credential is returned instead.
+  - Native apps choose the store with `setRejoinCredentialStorage(AsyncStorage)` (any sync or async `getItem`/`setItem`/`removeItem`) or `createMemoryRejoinCredentialStorage()`. Helpers: `rememberRejoinCredential`, `readRejoinCredential`, `readRejoinCredentialAsync`, `forgetRejoinCredential`.
+- Older servers are unaffected: they never send `session-replaced` and ignore `rejoinSecret`.
+
+## 1.4.2 — 2026-10-30
+
+- **Background blur and virtual backgrounds on phones.** The processed camera now matches the frame the camera actually delivers, so a phone held upright publishes an upright, unstretched picture, and turning the phone resizes it. Track settings are no longer used for sizing (phones report landscape there while sending portrait frames). The segmentation model follows the frame shape.
+- **Softer edges around the person.** The mask is smoothed and lightly feathered, and the blurred background is drawn in place instead of as an enlarged copy, which removes the hard second outline around head and hands. Browsers without canvas `filter` support (some iOS Safari versions) get a downscaled blur instead of an unblurred background.
+- New helpers for custom pipelines: `syncVirtualBackgroundCanvasSize`, `getVirtualBackgroundFrameSize`, `selectSegmentationModel`, `updateSegmentationModelForFrame`, `supportsCanvasFilter`. `applyVirtualBackground` picks the model from the frame shape unless `modelSelection` is passed.
+
+## 1.4.1 — 2026-10-27
+
+- **Camera bitrates are set by MediaSFU.** The `videoBitrateProfile` option added in 1.4.0 is removed; camera bitrates follow the room's quality tier. Apps that still pass it are unaffected: the value is ignored.
+
+## 1.4.0 — 2026-10-27
+
+- **Leaner camera bitrates.** Rooms now use camera bitrates sized for webcam content at each tier's frame rate (HD 2.25×, FHD 3× the SD ladder instead of 4× and 8×). This lowers bandwidth and cost and holds up better on weak links.
+- **Language capabilities for pickers.** New measured per-language ratings for speaking (speech-to-text), captions (translation) and voice (text-to-speech), per managed preset or a custom `{ stt, llm, tts }` stack: `listenerGroup()`, `speakerListing()`, `AUTO_DETECT_LANGUAGES` and related types. `getSupportedLanguages` ratings come from the same measurements, and translation configs accept `sttLanguageFallbackNickName` and `ttsLanguageFallbackNickName`.
+- **HLS playback failover.** `getHlsPlaybackCandidates(broadcast)` lists a broadcast's URLs in order (CDN, edges, then the origin). `attachPlayback` accepts `fallbackSources`, `onSourceChange` and `onPlaybackError`. A network failure moves to the next URL; a refused token (401/403) is final and is never retried on another host.
+- Leaving a room no longer throws when the socket disconnect handler mutes a stream that is already gone.
+
+## 1.3.4 — 2026-10-19
+
+- Avoid a redundant ICE restart when the media connection recovers during retry backoff.
+- Use the newly captured microphone track when an earlier audio track has ended, while preserving live muted tracks and camera capture.
+- Allow an explicit microphone retry after a failed send transport instead of trying to resume a producer that has already closed. Recovery does not automatically unmute or request microphone access.
+
+## 1.3.3 — 2026-10-17
+
+- Add Fish, Sarvam and xAI provider metadata and room-aware server voice discovery.
+- Preserve neutral and legacy string voices; return explicit empty/unavailable catalogues instead of unrelated or fabricated voice IDs.
+- Support existing explicit per-speaker voice preferences, with provider/model/language validation owned by the server. No client credential/provider bypass.
+
 # Changelog
 
 ## 1.3.2 — 2026-10-14

@@ -1,6 +1,7 @@
 import { Socket } from 'socket.io-client';
 import type { RtpCapabilities } from 'mediasoup-client/types';
 import { validateAlphanumeric } from '../../methods/utils/validateAlphanumeric';
+import { SESSION_REPLACED_MESSAGE } from '../../methods/socketReceive/sessionReplaced';
 
 export interface JoinRoomOptions {
   socket: Socket;
@@ -18,6 +19,11 @@ export interface JoinRoomResponse {
   banned?: boolean;
   suspended?: boolean;
   noAdmin?: boolean;
+  /** participant-rejoin-v1: a newer connection of this participant holds the room. */
+  sessionReplaced?: boolean;
+  /** participant-rejoin-v1: the controller's sequence for this connection (sent back only by automatic reconnects). */
+  sessionSeq?: number;
+  supportsSessionReplace?: boolean;
   [key: string]: any;
 }
 
@@ -104,6 +110,10 @@ export async function joinRoom({
       },
       async (data: JoinRoomResponse) => {
         try {
+          // participant-rejoin-v1: a newer connection of this participant holds the room (another tab or device).
+          if ((data as { sessionReplaced?: boolean } | undefined)?.sessionReplaced) {
+            throw new Error(SESSION_REPLACED_MESSAGE);
+          }
           if (data.rtpCapabilities == null) {
             if (data.banned) {
               throw new Error('User is banned.');

@@ -1,11 +1,11 @@
-import { a, b, d, c, e, f, j, m, p, u } from "./joinLocalRoom-1dRd2PCN.js";
-import { Y, Z, a as a2, _, $, b as b2, W, d as d2, e as e2, f as f2, g, h, aa, i, j as j2, k, l, m as m2, a8, c as c2, a0, n, o, p as p2, q, a9, r, s, a1, a2 as a22, a3, t, X, T, v, U, w, x, y, V, C, G, z, A, a4, B, D, E, F, a5, N, H, I, J, K, L, M, O, P, Q, R, S, u as u2, a6, a7 } from "./updateParticipantAudioDecibels-DiJ_LFfH.js";
-import { Q as Q2, u as u3, m as m3, A as A2, f as f3, e as e3, a as a10, c as c3, b as b3, d as d3, l as l2, y as y2, p as p3, D as D2, g as g2, k as k2, x as x2, o as o2, C as C2, h as h2, j as j3, q as q2, z as z2, r as r2, E as E2, F as F2, s as s2, i as i2, w as w2, n as n2, B as B2, t as t2, v as v2 } from "./joinRoomOnMediaSFU-BnAWLciF.js";
-import { b as b4, e as e4, d as d4, g as g3, f as f4, l as l3, k as k3, j as j4, i as i3, p as p4, c as c4, a as a11, r as r3, h as h3, s as s3, m as m4 } from "./translationConsumerSwitch-BUODiT6o.js";
-import { _ as getCurrentParams, W as getLocalVideoStream } from "./getParticipantMedia-DTZg8n5U.js";
-import { aD, aR, w as w3, x as x3, f as f5, y as y3, aP, ar, aU, aS, ab, at, aI, a4 as a42, Z as Z2, au, aV, aL, az, X as X2, aG, a7 as a72, N as N2, a8 as a82, b0, a2 as a23, aM, aQ, aq, aO, aw, av, ai, V as V2, U as U2, T as T2, Y as Y2, a6 as a62, aN, ax, aA, an, q as q3, t as t3, h as h4, Q as Q3, a as a12, R as R2, u as u4, l as l4, b as b5, c as c5, S as S2, g as g4, d as d5, i as i4, j as j5, k as k4, n as n3, v as v3, z as z3, H as H2, J as J2, O as O2, $ as $2, a5 as a52, a3 as a32, o as o3, m as m5, e as e5, ad, aa as aa2, p as p5, ak, aY, a_, aZ, aW, aT, aF, A as A3, B as B3, C as C3, D as D3, ae, r as r4, a$, ag, I as I2, P as P2, af, al, a1 as a13, a0 as a02, s as s4, aC, ah, a9 as a92, aB, aK, ay, E as E3, aj, ao, aE, ac, aX, F as F3, am, ap, K as K2, aH, aJ, L as L2, M as M2, G as G2, as } from "./getParticipantMedia-DTZg8n5U.js";
-import { COMMON_LANGUAGE_CODES, MediaStream as MediaStream2, MediaStreamTrack, RTCView, SUPPORTED_LANGUAGE_CODES, SoundPlayer, TTS_PROVIDERS, addPanelist, addedAsPanelist, allMembers, allMembersRest, allWaitingRoomMembers, banParticipant, bulkUpdateParticipantPermissions, clickChat, controlMediaHost, createLiveSubtitle, createResponseJoinRoom, createRoomOnMediaSFU, disconnect, disconnectUserSelf, fetchLanguagesViaSocket, fetchVoicesViaSocket, focusPanelists, formatNumber, generateRandomMessages, generateRandomParticipants, generateRandomPolls, generateRandomRequestList, generateRandomWaitingRoomList, getAvailableVoices, getCommonLanguages, getDomains, getLanguageMetadata, getLanguageName, getLanguageNativeName, getOverlayPosition, getSubtitleForSpeaker, getSupportedLanguages, handleCreateRoom, handleJoinRoom, handleWelcomeRequest, initialValuesState, isLanguageSupported, isSubtitleExpired, launchPanelists, launchPermissions, mediaDevices, meetingEnded, meetingStillThere, meetingTimeRemaining, normalizeLanguageCode, panelistControlMedia, panelistFocusChanged, panelistsUpdated, participantRequested, permissionConfigUpdated, permissionUpdated, personJoined, pollUpdated, producerMediaClosed, producerMediaPaused, producerMediaResumed, pruneExpiredSubtitles, reInitiateRecording, receiveMessage, recordingNotice, registerGlobals, removePanelist, removedFromPanelists, roomRecordParams, screenProducerId, sleep, startMeetingProgressTimer, startRecords, stoppedRecording, translationChannelsAvailable, translationConfigUpdated, translationError, translationLanguageSet, translationMemberState, translationProducerClosed, translationProducerReady, translationRoomConfig, translationSpeakerOutputChanged, translationSubscribed, translationTranscript, translationUnsubscribed, unfocusPanelists, updateConsumingDomains, updateLiveSubtitlesFromTranscript, updateMediaSettings, updatePanelists, updateParticipantPermission, updatePermissionConfig, updatedCoHost, userWaiting, validateWelcomeAlphanumeric, validateWelcomeInputs } from "./methods/index.js";
-import { v as v4 } from "./audioProcessing-0z5KlcmO.js";
+import { o, B, V, a, i, b, d, g, c, q, l, h, e, f, j, m, r, p, n, s, k, u, v, t, w } from "./joinLocalRoom-UoR9A29c.js";
+import { C, ad, ac, Z, ak, _, ai, a as a2, $, a0, b as b2, X, d as d2, e as e2, f as f2, g as g2, h as h2, ar, i as i2, j as j2, k as k2, l as l2, ab, m as m2, ap, c as c2, a1, n as n2, o as o2, p as p2, a9, q as q2, aq, r as r2, af, s as s2, a2 as a22, a3, a4, t as t2, ag, Y, U, ae, v as v2, V as V2, w as w2, x, y, W, D, H, z, am, A, a5, al, B as B2, E, F, G, a6, O, aj, an, ah, I, J, ao, K, L, M, N, P, Q, R, S, aa, T, u as u2, a7, a8 } from "./updateParticipantAudioDecibels-CCNXtC-y.js";
+import { Q as Q2, u as u3, m as m3, A as A2, R as R2, G as G2, S as S2, T as T2, U as U2, W as W2, V as V3, f as f3, e as e3, a as a10, c as c3, I as I2, b as b3, d as d3, L as L2, l as l3, y as y2, p as p3, D as D2, P as P2, g as g3, k as k3, x as x2, o as o3, C as C2, h as h3, j as j3, q as q3, z as z2, r as r3, E as E2, N as N2, O as O2, M as M2, F as F2, s as s3, i as i3, w as w3, n as n3, B as B3, J as J2, K as K2, t as t3, v as v3, X as X2, H as H2 } from "./joinRoomOnMediaSFU-BYhuMqYz.js";
+import { b as b4, e as e4, d as d4, g as g4, f as f4, l as l4, k as k4, j as j4, i as i4, p as p4, c as c4, a as a11, r as r4, h as h4, s as s4, m as m4 } from "./translationConsumerSwitch-BUODiT6o.js";
+import { C as C3, M as M3, a as a12, c as c5, b as b5, h as h5, f as f5, d as d5, i as i5, e as e5, g as g5, n as n4, p as p5, r as r5, v as v4 } from "./audioProcessing-Ca5wm1nV.js";
+import { $ as getCurrentParams, X as getLocalVideoStream } from "./getParticipantMedia-DlKTM4v0.js";
+import { aE, aT, w as w4, x as x3, f as f6, y as y3, aQ, as, aW, aU, ac as ac2, au, aJ, a5 as a52, _ as _2, av, aX, aM, aA, aS, Y as Y2, aH, a8 as a82, N as N3, a9 as a92, b2 as b22, a3 as a32, aN, aR, ar as ar2, aP, ax, aw, aj as aj2, W as W3, V as V4, U as U3, Z as Z2, a7 as a72, aO, ay, aB, ao as ao2, q as q4, t as t4, h as h6, R as R3, a as a13, S as S3, u as u4, l as l5, b as b6, c as c6, T as T3, g as g6, d as d6, i as i6, j as j5, k as k5, n as n5, v as v5, z as z3, H as H3, J as J3, P as P3, a0 as a02, a6 as a62, a4 as a42, o as o4, m as m5, e as e6, ae as ae2, ab as ab2, p as p6, O as O3, al as al2, a_, b0, a$, aY, aV, aG, A as A3, B as B4, C as C4, D as D3, af as af2, r as r6, b1, ah as ah2, I as I3, Q as Q3, ag as ag2, am as am2, a2 as a23, a1 as a14, s as s5, aD, ai as ai2, aa as aa2, aC, aL, az, E as E3, ak as ak2, ap as ap2, aF, ad as ad2, aZ, F as F3, an as an2, aq as aq2, K as K3, aI, aK, L as L3, M as M4, G as G3, at } from "./getParticipantMedia-DlKTM4v0.js";
+import { AUTO_DETECT_LANGUAGES, COMMON_LANGUAGE_CODES, LANGUAGE_CAPABILITIES, LANGUAGE_CAPABILITIES_MEASURED_AT, LANGUAGE_CAPABILITY_PRESET_STACKS, LISTENER_GROUP_LABELS, LISTENER_GROUP_NOTES, MEASURED_LANGUAGE_CODES, MediaStream as MediaStream2, MediaStreamTrack, PROVIDER_CAPABILITIES, RTCView, SUPPORTED_LANGUAGE_CODES, SoundPlayer, TTS_PROVIDERS, addPanelist, addedAsPanelist, allMembers, allMembersRest, allWaitingRoomMembers, banParticipant, bulkUpdateParticipantPermissions, capabilityTtsSupport, clickChat, controlMediaHost, createLiveSubtitle, createResponseJoinRoom, createRoomOnMediaSFU, disconnect, disconnectUserSelf, fetchLanguagesViaSocket, fetchVoicesViaSocket, filterSpeakerLanguages, focusPanelists, formatNumber, generateRandomMessages, generateRandomParticipants, generateRandomPolls, generateRandomRequestList, generateRandomWaitingRoomList, getAvailableVoices, getCommonLanguages, getDomains, getLanguageCapability, getLanguageMetadata, getLanguageName, getLanguageNativeName, getOverlayPosition, getSubtitleForSpeaker, getSupportedLanguages, groupListenerLanguages, handleCreateRoom, handleJoinRoom, handleWelcomeRequest, initialValuesState, isLanguageMeasured, isLanguageSupported, isSubtitleExpired, launchPanelists, launchPermissions, listenerGroup, mediaDevices, meetingEnded, meetingStillThere, meetingTimeRemaining, normalizeLanguageCode, panelistControlMedia, panelistFocusChanged, panelistsUpdated, participantRequested, permissionConfigUpdated, permissionUpdated, personJoined, pollUpdated, producerMediaClosed, producerMediaPaused, producerMediaResumed, pruneExpiredSubtitles, reInitiateRecording, receiveMessage, recordingNotice, registerGlobals, removePanelist, removedFromPanelists, roomRecordParams, screenProducerId, sleep, speakerListing, startMeetingProgressTimer, startRecords, stoppedRecording, supportsAutoDetect, translationChannelsAvailable, translationConfigUpdated, translationError, translationLanguageSet, translationMemberState, translationProducerClosed, translationProducerReady, translationRoomConfig, translationSpeakerOutputChanged, translationSubscribed, translationTranscript, translationUnsubscribed, unfocusPanelists, updateConsumingDomains, updateLiveSubtitlesFromTranscript, updateMediaSettings, updatePanelists, updateParticipantPermission, updatePermissionConfig, updatedCoHost, userWaiting, validateWelcomeAlphanumeric, validateWelcomeInputs } from "./methods/index.js";
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 var selfie_segmentation = {};
 var hasRequiredSelfie_segmentation;
@@ -14,102 +14,102 @@ function requireSelfie_segmentation() {
   hasRequiredSelfie_segmentation = 1;
   (function() {
     var x4;
-    function aa3(a14) {
-      var b6 = 0;
+    function aa3(a15) {
+      var b7 = 0;
       return function() {
-        return b6 < a14.length ? { done: false, value: a14[b6++] } : { done: true };
+        return b7 < a15.length ? { done: false, value: a15[b7++] } : { done: true };
       };
     }
-    var ba = "function" == typeof Object.defineProperties ? Object.defineProperty : function(a14, b6, c6) {
-      if (a14 == Array.prototype || a14 == Object.prototype) return a14;
-      a14[b6] = c6.value;
-      return a14;
+    var ba = "function" == typeof Object.defineProperties ? Object.defineProperty : function(a15, b7, c7) {
+      if (a15 == Array.prototype || a15 == Object.prototype) return a15;
+      a15[b7] = c7.value;
+      return a15;
     };
-    function ca(a14) {
-      a14 = ["object" == typeof globalThis && globalThis, a14, "object" == typeof window && window, "object" == typeof self && self, "object" == typeof commonjsGlobal && commonjsGlobal];
-      for (var b6 = 0; b6 < a14.length; ++b6) {
-        var c6 = a14[b6];
-        if (c6 && c6.Math == Math) return c6;
+    function ca(a15) {
+      a15 = ["object" == typeof globalThis && globalThis, a15, "object" == typeof window && window, "object" == typeof self && self, "object" == typeof commonjsGlobal && commonjsGlobal];
+      for (var b7 = 0; b7 < a15.length; ++b7) {
+        var c7 = a15[b7];
+        if (c7 && c7.Math == Math) return c7;
       }
       throw Error("Cannot find global object");
     }
     var y4 = ca(this);
-    function z4(a14, b6) {
-      if (b6) a: {
-        var c6 = y4;
-        a14 = a14.split(".");
-        for (var d6 = 0; d6 < a14.length - 1; d6++) {
-          var e6 = a14[d6];
-          if (!(e6 in c6)) break a;
-          c6 = c6[e6];
+    function z4(a15, b7) {
+      if (b7) a: {
+        var c7 = y4;
+        a15 = a15.split(".");
+        for (var d7 = 0; d7 < a15.length - 1; d7++) {
+          var e7 = a15[d7];
+          if (!(e7 in c7)) break a;
+          c7 = c7[e7];
         }
-        a14 = a14[a14.length - 1];
-        d6 = c6[a14];
-        b6 = b6(d6);
-        b6 != d6 && null != b6 && ba(c6, a14, { configurable: true, writable: true, value: b6 });
+        a15 = a15[a15.length - 1];
+        d7 = c7[a15];
+        b7 = b7(d7);
+        b7 != d7 && null != b7 && ba(c7, a15, { configurable: true, writable: true, value: b7 });
       }
     }
-    z4("Symbol", function(a14) {
-      function b6(g5) {
-        if (this instanceof b6) throw new TypeError("Symbol is not a constructor");
-        return new c6(d6 + (g5 || "") + "_" + e6++, g5);
+    z4("Symbol", function(a15) {
+      function b7(g7) {
+        if (this instanceof b7) throw new TypeError("Symbol is not a constructor");
+        return new c7(d7 + (g7 || "") + "_" + e7++, g7);
       }
-      function c6(g5, f6) {
-        this.h = g5;
-        ba(this, "description", { configurable: true, writable: true, value: f6 });
+      function c7(g7, f7) {
+        this.h = g7;
+        ba(this, "description", { configurable: true, writable: true, value: f7 });
       }
-      if (a14) return a14;
-      c6.prototype.toString = function() {
+      if (a15) return a15;
+      c7.prototype.toString = function() {
         return this.h;
       };
-      var d6 = "jscomp_symbol_" + (1e9 * Math.random() >>> 0) + "_", e6 = 0;
-      return b6;
+      var d7 = "jscomp_symbol_" + (1e9 * Math.random() >>> 0) + "_", e7 = 0;
+      return b7;
     });
-    z4("Symbol.iterator", function(a14) {
-      if (a14) return a14;
-      a14 = Symbol("Symbol.iterator");
-      for (var b6 = "Array Int8Array Uint8Array Uint8ClampedArray Int16Array Uint16Array Int32Array Uint32Array Float32Array Float64Array".split(" "), c6 = 0; c6 < b6.length; c6++) {
-        var d6 = y4[b6[c6]];
-        "function" === typeof d6 && "function" != typeof d6.prototype[a14] && ba(d6.prototype, a14, { configurable: true, writable: true, value: function() {
+    z4("Symbol.iterator", function(a15) {
+      if (a15) return a15;
+      a15 = Symbol("Symbol.iterator");
+      for (var b7 = "Array Int8Array Uint8Array Uint8ClampedArray Int16Array Uint16Array Int32Array Uint32Array Float32Array Float64Array".split(" "), c7 = 0; c7 < b7.length; c7++) {
+        var d7 = y4[b7[c7]];
+        "function" === typeof d7 && "function" != typeof d7.prototype[a15] && ba(d7.prototype, a15, { configurable: true, writable: true, value: function() {
           return da(aa3(this));
         } });
       }
-      return a14;
+      return a15;
     });
-    function da(a14) {
-      a14 = { next: a14 };
-      a14[Symbol.iterator] = function() {
+    function da(a15) {
+      a15 = { next: a15 };
+      a15[Symbol.iterator] = function() {
         return this;
       };
-      return a14;
+      return a15;
     }
-    function A4(a14) {
-      var b6 = "undefined" != typeof Symbol && Symbol.iterator && a14[Symbol.iterator];
-      return b6 ? b6.call(a14) : { next: aa3(a14) };
+    function A4(a15) {
+      var b7 = "undefined" != typeof Symbol && Symbol.iterator && a15[Symbol.iterator];
+      return b7 ? b7.call(a15) : { next: aa3(a15) };
     }
-    function ea(a14) {
-      if (!(a14 instanceof Array)) {
-        a14 = A4(a14);
-        for (var b6, c6 = []; !(b6 = a14.next()).done; ) c6.push(b6.value);
-        a14 = c6;
+    function ea(a15) {
+      if (!(a15 instanceof Array)) {
+        a15 = A4(a15);
+        for (var b7, c7 = []; !(b7 = a15.next()).done; ) c7.push(b7.value);
+        a15 = c7;
       }
-      return a14;
+      return a15;
     }
-    var fa = "function" == typeof Object.assign ? Object.assign : function(a14, b6) {
-      for (var c6 = 1; c6 < arguments.length; c6++) {
-        var d6 = arguments[c6];
-        if (d6) for (var e6 in d6) Object.prototype.hasOwnProperty.call(d6, e6) && (a14[e6] = d6[e6]);
+    var fa = "function" == typeof Object.assign ? Object.assign : function(a15, b7) {
+      for (var c7 = 1; c7 < arguments.length; c7++) {
+        var d7 = arguments[c7];
+        if (d7) for (var e7 in d7) Object.prototype.hasOwnProperty.call(d7, e7) && (a15[e7] = d7[e7]);
       }
-      return a14;
+      return a15;
     };
-    z4("Object.assign", function(a14) {
-      return a14 || fa;
+    z4("Object.assign", function(a15) {
+      return a15 || fa;
     });
-    var ha = "function" == typeof Object.create ? Object.create : function(a14) {
-      function b6() {
+    var ha = "function" == typeof Object.create ? Object.create : function(a15) {
+      function b7() {
       }
-      b6.prototype = a14;
-      return new b6();
+      b7.prototype = a15;
+      return new b7();
     }, ia;
     if ("function" == typeof Object.setPrototypeOf) ia = Object.setPrototypeOf;
     else {
@@ -120,26 +120,26 @@ function requireSelfie_segmentation() {
           la.__proto__ = ka;
           ja = la.a;
           break a;
-        } catch (a14) {
+        } catch (a15) {
         }
         ja = false;
       }
-      ia = ja ? function(a14, b6) {
-        a14.__proto__ = b6;
-        if (a14.__proto__ !== b6) throw new TypeError(a14 + " is not extensible");
-        return a14;
+      ia = ja ? function(a15, b7) {
+        a15.__proto__ = b7;
+        if (a15.__proto__ !== b7) throw new TypeError(a15 + " is not extensible");
+        return a15;
       } : null;
     }
     var ma = ia;
-    function na(a14, b6) {
-      a14.prototype = ha(b6.prototype);
-      a14.prototype.constructor = a14;
-      if (ma) ma(a14, b6);
-      else for (var c6 in b6) if ("prototype" != c6) if (Object.defineProperties) {
-        var d6 = Object.getOwnPropertyDescriptor(b6, c6);
-        d6 && Object.defineProperty(a14, c6, d6);
-      } else a14[c6] = b6[c6];
-      a14.za = b6.prototype;
+    function na(a15, b7) {
+      a15.prototype = ha(b7.prototype);
+      a15.prototype.constructor = a15;
+      if (ma) ma(a15, b7);
+      else for (var c7 in b7) if ("prototype" != c7) if (Object.defineProperties) {
+        var d7 = Object.getOwnPropertyDescriptor(b7, c7);
+        d7 && Object.defineProperty(a15, c7, d7);
+      } else a15[c7] = b7[c7];
+      a15.za = b7.prototype;
     }
     function oa() {
       this.m = false;
@@ -149,346 +149,346 @@ function requireSelfie_segmentation() {
       this.v = this.s = 0;
       this.l = null;
     }
-    function pa(a14) {
-      if (a14.m) throw new TypeError("Generator is already running");
-      a14.m = true;
+    function pa(a15) {
+      if (a15.m) throw new TypeError("Generator is already running");
+      a15.m = true;
     }
-    oa.prototype.u = function(a14) {
-      this.i = a14;
+    oa.prototype.u = function(a15) {
+      this.i = a15;
     };
-    function qa(a14, b6) {
-      a14.l = { ma: b6, na: true };
-      a14.h = a14.s || a14.v;
+    function qa(a15, b7) {
+      a15.l = { ma: b7, na: true };
+      a15.h = a15.s || a15.v;
     }
-    oa.prototype.return = function(a14) {
-      this.l = { return: a14 };
+    oa.prototype.return = function(a15) {
+      this.l = { return: a15 };
       this.h = this.v;
     };
-    function D4(a14, b6, c6) {
-      a14.h = c6;
-      return { value: b6 };
+    function D4(a15, b7, c7) {
+      a15.h = c7;
+      return { value: b7 };
     }
-    function ra(a14) {
+    function ra(a15) {
       this.h = new oa();
-      this.i = a14;
+      this.i = a15;
     }
-    function sa(a14, b6) {
-      pa(a14.h);
-      var c6 = a14.h.j;
-      if (c6) return ta(a14, "return" in c6 ? c6["return"] : function(d6) {
-        return { value: d6, done: true };
-      }, b6, a14.h.return);
-      a14.h.return(b6);
-      return ua(a14);
+    function sa(a15, b7) {
+      pa(a15.h);
+      var c7 = a15.h.j;
+      if (c7) return ta(a15, "return" in c7 ? c7["return"] : function(d7) {
+        return { value: d7, done: true };
+      }, b7, a15.h.return);
+      a15.h.return(b7);
+      return ua(a15);
     }
-    function ta(a14, b6, c6, d6) {
+    function ta(a15, b7, c7, d7) {
       try {
-        var e6 = b6.call(a14.h.j, c6);
-        if (!(e6 instanceof Object)) throw new TypeError("Iterator result " + e6 + " is not an object");
-        if (!e6.done) return a14.h.m = false, e6;
-        var g5 = e6.value;
-      } catch (f6) {
-        return a14.h.j = null, qa(a14.h, f6), ua(a14);
+        var e7 = b7.call(a15.h.j, c7);
+        if (!(e7 instanceof Object)) throw new TypeError("Iterator result " + e7 + " is not an object");
+        if (!e7.done) return a15.h.m = false, e7;
+        var g7 = e7.value;
+      } catch (f7) {
+        return a15.h.j = null, qa(a15.h, f7), ua(a15);
       }
-      a14.h.j = null;
-      d6.call(a14.h, g5);
-      return ua(a14);
+      a15.h.j = null;
+      d7.call(a15.h, g7);
+      return ua(a15);
     }
-    function ua(a14) {
-      for (; a14.h.h; ) try {
-        var b6 = a14.i(a14.h);
-        if (b6) return a14.h.m = false, { value: b6.value, done: false };
-      } catch (c6) {
-        a14.h.i = void 0, qa(a14.h, c6);
+    function ua(a15) {
+      for (; a15.h.h; ) try {
+        var b7 = a15.i(a15.h);
+        if (b7) return a15.h.m = false, { value: b7.value, done: false };
+      } catch (c7) {
+        a15.h.i = void 0, qa(a15.h, c7);
       }
-      a14.h.m = false;
-      if (a14.h.l) {
-        b6 = a14.h.l;
-        a14.h.l = null;
-        if (b6.na) throw b6.ma;
-        return { value: b6.return, done: true };
+      a15.h.m = false;
+      if (a15.h.l) {
+        b7 = a15.h.l;
+        a15.h.l = null;
+        if (b7.na) throw b7.ma;
+        return { value: b7.return, done: true };
       }
       return { value: void 0, done: true };
     }
-    function va(a14) {
-      this.next = function(b6) {
-        pa(a14.h);
-        a14.h.j ? b6 = ta(a14, a14.h.j.next, b6, a14.h.u) : (a14.h.u(b6), b6 = ua(a14));
-        return b6;
+    function va(a15) {
+      this.next = function(b7) {
+        pa(a15.h);
+        a15.h.j ? b7 = ta(a15, a15.h.j.next, b7, a15.h.u) : (a15.h.u(b7), b7 = ua(a15));
+        return b7;
       };
-      this.throw = function(b6) {
-        pa(a14.h);
-        a14.h.j ? b6 = ta(a14, a14.h.j["throw"], b6, a14.h.u) : (qa(a14.h, b6), b6 = ua(a14));
-        return b6;
+      this.throw = function(b7) {
+        pa(a15.h);
+        a15.h.j ? b7 = ta(a15, a15.h.j["throw"], b7, a15.h.u) : (qa(a15.h, b7), b7 = ua(a15));
+        return b7;
       };
-      this.return = function(b6) {
-        return sa(a14, b6);
+      this.return = function(b7) {
+        return sa(a15, b7);
       };
       this[Symbol.iterator] = function() {
         return this;
       };
     }
-    function wa(a14) {
-      function b6(d6) {
-        return a14.next(d6);
+    function wa(a15) {
+      function b7(d7) {
+        return a15.next(d7);
       }
-      function c6(d6) {
-        return a14.throw(d6);
+      function c7(d7) {
+        return a15.throw(d7);
       }
-      return new Promise(function(d6, e6) {
-        function g5(f6) {
-          f6.done ? d6(f6.value) : Promise.resolve(f6.value).then(b6, c6).then(g5, e6);
+      return new Promise(function(d7, e7) {
+        function g7(f7) {
+          f7.done ? d7(f7.value) : Promise.resolve(f7.value).then(b7, c7).then(g7, e7);
         }
-        g5(a14.next());
+        g7(a15.next());
       });
     }
-    function E4(a14) {
-      return wa(new va(new ra(a14)));
+    function E4(a15) {
+      return wa(new va(new ra(a15)));
     }
-    z4("Promise", function(a14) {
-      function b6(f6) {
+    z4("Promise", function(a15) {
+      function b7(f7) {
         this.i = 0;
         this.j = void 0;
         this.h = [];
         this.u = false;
-        var h5 = this.l();
+        var h7 = this.l();
         try {
-          f6(h5.resolve, h5.reject);
-        } catch (k5) {
-          h5.reject(k5);
+          f7(h7.resolve, h7.reject);
+        } catch (k6) {
+          h7.reject(k6);
         }
       }
-      function c6() {
+      function c7() {
         this.h = null;
       }
-      function d6(f6) {
-        return f6 instanceof b6 ? f6 : new b6(function(h5) {
-          h5(f6);
+      function d7(f7) {
+        return f7 instanceof b7 ? f7 : new b7(function(h7) {
+          h7(f7);
         });
       }
-      if (a14) return a14;
-      c6.prototype.i = function(f6) {
+      if (a15) return a15;
+      c7.prototype.i = function(f7) {
         if (null == this.h) {
           this.h = [];
-          var h5 = this;
+          var h7 = this;
           this.j(function() {
-            h5.m();
+            h7.m();
           });
         }
-        this.h.push(f6);
+        this.h.push(f7);
       };
-      var e6 = y4.setTimeout;
-      c6.prototype.j = function(f6) {
-        e6(f6, 0);
+      var e7 = y4.setTimeout;
+      c7.prototype.j = function(f7) {
+        e7(f7, 0);
       };
-      c6.prototype.m = function() {
+      c7.prototype.m = function() {
         for (; this.h && this.h.length; ) {
-          var f6 = this.h;
+          var f7 = this.h;
           this.h = [];
-          for (var h5 = 0; h5 < f6.length; ++h5) {
-            var k5 = f6[h5];
-            f6[h5] = null;
+          for (var h7 = 0; h7 < f7.length; ++h7) {
+            var k6 = f7[h7];
+            f7[h7] = null;
             try {
-              k5();
-            } catch (l5) {
-              this.l(l5);
+              k6();
+            } catch (l6) {
+              this.l(l6);
             }
           }
         }
         this.h = null;
       };
-      c6.prototype.l = function(f6) {
+      c7.prototype.l = function(f7) {
         this.j(function() {
-          throw f6;
+          throw f7;
         });
       };
-      b6.prototype.l = function() {
-        function f6(l5) {
+      b7.prototype.l = function() {
+        function f7(l6) {
           return function(m6) {
-            k5 || (k5 = true, l5.call(h5, m6));
+            k6 || (k6 = true, l6.call(h7, m6));
           };
         }
-        var h5 = this, k5 = false;
-        return { resolve: f6(this.I), reject: f6(this.m) };
+        var h7 = this, k6 = false;
+        return { resolve: f7(this.I), reject: f7(this.m) };
       };
-      b6.prototype.I = function(f6) {
-        if (f6 === this) this.m(new TypeError("A Promise cannot resolve to itself"));
-        else if (f6 instanceof b6) this.L(f6);
+      b7.prototype.I = function(f7) {
+        if (f7 === this) this.m(new TypeError("A Promise cannot resolve to itself"));
+        else if (f7 instanceof b7) this.L(f7);
         else {
-          a: switch (typeof f6) {
+          a: switch (typeof f7) {
             case "object":
-              var h5 = null != f6;
+              var h7 = null != f7;
               break a;
             case "function":
-              h5 = true;
+              h7 = true;
               break a;
             default:
-              h5 = false;
+              h7 = false;
           }
-          h5 ? this.F(f6) : this.s(f6);
+          h7 ? this.F(f7) : this.s(f7);
         }
       };
-      b6.prototype.F = function(f6) {
-        var h5 = void 0;
+      b7.prototype.F = function(f7) {
+        var h7 = void 0;
         try {
-          h5 = f6.then;
-        } catch (k5) {
-          this.m(k5);
+          h7 = f7.then;
+        } catch (k6) {
+          this.m(k6);
           return;
         }
-        "function" == typeof h5 ? this.M(h5, f6) : this.s(f6);
+        "function" == typeof h7 ? this.M(h7, f7) : this.s(f7);
       };
-      b6.prototype.m = function(f6) {
-        this.v(2, f6);
+      b7.prototype.m = function(f7) {
+        this.v(2, f7);
       };
-      b6.prototype.s = function(f6) {
-        this.v(1, f6);
+      b7.prototype.s = function(f7) {
+        this.v(1, f7);
       };
-      b6.prototype.v = function(f6, h5) {
-        if (0 != this.i) throw Error("Cannot settle(" + f6 + ", " + h5 + "): Promise already settled in state" + this.i);
-        this.i = f6;
-        this.j = h5;
+      b7.prototype.v = function(f7, h7) {
+        if (0 != this.i) throw Error("Cannot settle(" + f7 + ", " + h7 + "): Promise already settled in state" + this.i);
+        this.i = f7;
+        this.j = h7;
         2 === this.i && this.K();
         this.H();
       };
-      b6.prototype.K = function() {
-        var f6 = this;
-        e6(function() {
-          if (f6.D()) {
-            var h5 = y4.console;
-            "undefined" !== typeof h5 && h5.error(f6.j);
+      b7.prototype.K = function() {
+        var f7 = this;
+        e7(function() {
+          if (f7.D()) {
+            var h7 = y4.console;
+            "undefined" !== typeof h7 && h7.error(f7.j);
           }
         }, 1);
       };
-      b6.prototype.D = function() {
+      b7.prototype.D = function() {
         if (this.u) return false;
-        var f6 = y4.CustomEvent, h5 = y4.Event, k5 = y4.dispatchEvent;
-        if ("undefined" === typeof k5) return true;
-        "function" === typeof f6 ? f6 = new f6("unhandledrejection", { cancelable: true }) : "function" === typeof h5 ? f6 = new h5("unhandledrejection", { cancelable: true }) : (f6 = y4.document.createEvent("CustomEvent"), f6.initCustomEvent("unhandledrejection", false, true, f6));
-        f6.promise = this;
-        f6.reason = this.j;
-        return k5(f6);
+        var f7 = y4.CustomEvent, h7 = y4.Event, k6 = y4.dispatchEvent;
+        if ("undefined" === typeof k6) return true;
+        "function" === typeof f7 ? f7 = new f7("unhandledrejection", { cancelable: true }) : "function" === typeof h7 ? f7 = new h7("unhandledrejection", { cancelable: true }) : (f7 = y4.document.createEvent("CustomEvent"), f7.initCustomEvent("unhandledrejection", false, true, f7));
+        f7.promise = this;
+        f7.reason = this.j;
+        return k6(f7);
       };
-      b6.prototype.H = function() {
+      b7.prototype.H = function() {
         if (null != this.h) {
-          for (var f6 = 0; f6 < this.h.length; ++f6) g5.i(this.h[f6]);
+          for (var f7 = 0; f7 < this.h.length; ++f7) g7.i(this.h[f7]);
           this.h = null;
         }
       };
-      var g5 = new c6();
-      b6.prototype.L = function(f6) {
-        var h5 = this.l();
-        f6.T(h5.resolve, h5.reject);
+      var g7 = new c7();
+      b7.prototype.L = function(f7) {
+        var h7 = this.l();
+        f7.T(h7.resolve, h7.reject);
       };
-      b6.prototype.M = function(f6, h5) {
-        var k5 = this.l();
+      b7.prototype.M = function(f7, h7) {
+        var k6 = this.l();
         try {
-          f6.call(h5, k5.resolve, k5.reject);
-        } catch (l5) {
-          k5.reject(l5);
+          f7.call(h7, k6.resolve, k6.reject);
+        } catch (l6) {
+          k6.reject(l6);
         }
       };
-      b6.prototype.then = function(f6, h5) {
-        function k5(p6, n4) {
-          return "function" == typeof p6 ? function(q4) {
+      b7.prototype.then = function(f7, h7) {
+        function k6(p7, n6) {
+          return "function" == typeof p7 ? function(q5) {
             try {
-              l5(p6(q4));
-            } catch (t4) {
-              m6(t4);
+              l6(p7(q5));
+            } catch (t5) {
+              m6(t5);
             }
-          } : n4;
+          } : n6;
         }
-        var l5, m6, r5 = new b6(function(p6, n4) {
-          l5 = p6;
-          m6 = n4;
+        var l6, m6, r7 = new b7(function(p7, n6) {
+          l6 = p7;
+          m6 = n6;
         });
-        this.T(k5(f6, l5), k5(h5, m6));
-        return r5;
+        this.T(k6(f7, l6), k6(h7, m6));
+        return r7;
       };
-      b6.prototype.catch = function(f6) {
-        return this.then(void 0, f6);
+      b7.prototype.catch = function(f7) {
+        return this.then(void 0, f7);
       };
-      b6.prototype.T = function(f6, h5) {
-        function k5() {
-          switch (l5.i) {
+      b7.prototype.T = function(f7, h7) {
+        function k6() {
+          switch (l6.i) {
             case 1:
-              f6(l5.j);
+              f7(l6.j);
               break;
             case 2:
-              h5(l5.j);
+              h7(l6.j);
               break;
             default:
-              throw Error("Unexpected state: " + l5.i);
+              throw Error("Unexpected state: " + l6.i);
           }
         }
-        var l5 = this;
-        null == this.h ? g5.i(k5) : this.h.push(k5);
+        var l6 = this;
+        null == this.h ? g7.i(k6) : this.h.push(k6);
         this.u = true;
       };
-      b6.resolve = d6;
-      b6.reject = function(f6) {
-        return new b6(function(h5, k5) {
-          k5(f6);
+      b7.resolve = d7;
+      b7.reject = function(f7) {
+        return new b7(function(h7, k6) {
+          k6(f7);
         });
       };
-      b6.race = function(f6) {
-        return new b6(function(h5, k5) {
-          for (var l5 = A4(f6), m6 = l5.next(); !m6.done; m6 = l5.next()) d6(m6.value).T(h5, k5);
+      b7.race = function(f7) {
+        return new b7(function(h7, k6) {
+          for (var l6 = A4(f7), m6 = l6.next(); !m6.done; m6 = l6.next()) d7(m6.value).T(h7, k6);
         });
       };
-      b6.all = function(f6) {
-        var h5 = A4(f6), k5 = h5.next();
-        return k5.done ? d6([]) : new b6(function(l5, m6) {
-          function r5(q4) {
-            return function(t4) {
-              p6[q4] = t4;
-              n4--;
-              0 == n4 && l5(p6);
+      b7.all = function(f7) {
+        var h7 = A4(f7), k6 = h7.next();
+        return k6.done ? d7([]) : new b7(function(l6, m6) {
+          function r7(q5) {
+            return function(t5) {
+              p7[q5] = t5;
+              n6--;
+              0 == n6 && l6(p7);
             };
           }
-          var p6 = [], n4 = 0;
+          var p7 = [], n6 = 0;
           do
-            p6.push(void 0), n4++, d6(k5.value).T(r5(p6.length - 1), m6), k5 = h5.next();
-          while (!k5.done);
+            p7.push(void 0), n6++, d7(k6.value).T(r7(p7.length - 1), m6), k6 = h7.next();
+          while (!k6.done);
         });
       };
-      return b6;
+      return b7;
     });
-    function xa(a14, b6) {
-      a14 instanceof String && (a14 += "");
-      var c6 = 0, d6 = false, e6 = { next: function() {
-        if (!d6 && c6 < a14.length) {
-          var g5 = c6++;
-          return { value: b6(g5, a14[g5]), done: false };
+    function xa(a15, b7) {
+      a15 instanceof String && (a15 += "");
+      var c7 = 0, d7 = false, e7 = { next: function() {
+        if (!d7 && c7 < a15.length) {
+          var g7 = c7++;
+          return { value: b7(g7, a15[g7]), done: false };
         }
-        d6 = true;
+        d7 = true;
         return { done: true, value: void 0 };
       } };
-      e6[Symbol.iterator] = function() {
-        return e6;
+      e7[Symbol.iterator] = function() {
+        return e7;
       };
-      return e6;
+      return e7;
     }
-    z4("Array.prototype.keys", function(a14) {
-      return a14 ? a14 : function() {
-        return xa(this, function(b6) {
-          return b6;
+    z4("Array.prototype.keys", function(a15) {
+      return a15 ? a15 : function() {
+        return xa(this, function(b7) {
+          return b7;
         });
       };
     });
-    z4("Array.prototype.fill", function(a14) {
-      return a14 ? a14 : function(b6, c6, d6) {
-        var e6 = this.length || 0;
-        0 > c6 && (c6 = Math.max(0, e6 + c6));
-        if (null == d6 || d6 > e6) d6 = e6;
-        d6 = Number(d6);
-        0 > d6 && (d6 = Math.max(0, e6 + d6));
-        for (c6 = Number(c6 || 0); c6 < d6; c6++) this[c6] = b6;
+    z4("Array.prototype.fill", function(a15) {
+      return a15 ? a15 : function(b7, c7, d7) {
+        var e7 = this.length || 0;
+        0 > c7 && (c7 = Math.max(0, e7 + c7));
+        if (null == d7 || d7 > e7) d7 = e7;
+        d7 = Number(d7);
+        0 > d7 && (d7 = Math.max(0, e7 + d7));
+        for (c7 = Number(c7 || 0); c7 < d7; c7++) this[c7] = b7;
         return this;
       };
     });
-    function F4(a14) {
-      return a14 ? a14 : Array.prototype.fill;
+    function F4(a15) {
+      return a15 ? a15 : Array.prototype.fill;
     }
     z4("Int8Array.prototype.fill", F4);
     z4("Uint8Array.prototype.fill", F4);
@@ -499,128 +499,128 @@ function requireSelfie_segmentation() {
     z4("Uint32Array.prototype.fill", F4);
     z4("Float32Array.prototype.fill", F4);
     z4("Float64Array.prototype.fill", F4);
-    z4("Object.is", function(a14) {
-      return a14 ? a14 : function(b6, c6) {
-        return b6 === c6 ? 0 !== b6 || 1 / b6 === 1 / c6 : b6 !== b6 && c6 !== c6;
+    z4("Object.is", function(a15) {
+      return a15 ? a15 : function(b7, c7) {
+        return b7 === c7 ? 0 !== b7 || 1 / b7 === 1 / c7 : b7 !== b7 && c7 !== c7;
       };
     });
-    z4("Array.prototype.includes", function(a14) {
-      return a14 ? a14 : function(b6, c6) {
-        var d6 = this;
-        d6 instanceof String && (d6 = String(d6));
-        var e6 = d6.length;
-        c6 = c6 || 0;
-        for (0 > c6 && (c6 = Math.max(c6 + e6, 0)); c6 < e6; c6++) {
-          var g5 = d6[c6];
-          if (g5 === b6 || Object.is(g5, b6)) return true;
+    z4("Array.prototype.includes", function(a15) {
+      return a15 ? a15 : function(b7, c7) {
+        var d7 = this;
+        d7 instanceof String && (d7 = String(d7));
+        var e7 = d7.length;
+        c7 = c7 || 0;
+        for (0 > c7 && (c7 = Math.max(c7 + e7, 0)); c7 < e7; c7++) {
+          var g7 = d7[c7];
+          if (g7 === b7 || Object.is(g7, b7)) return true;
         }
         return false;
       };
     });
-    z4("String.prototype.includes", function(a14) {
-      return a14 ? a14 : function(b6, c6) {
+    z4("String.prototype.includes", function(a15) {
+      return a15 ? a15 : function(b7, c7) {
         if (null == this) throw new TypeError("The 'this' value for String.prototype.includes must not be null or undefined");
-        if (b6 instanceof RegExp) throw new TypeError("First argument to String.prototype.includes must not be a regular expression");
-        return -1 !== this.indexOf(b6, c6 || 0);
+        if (b7 instanceof RegExp) throw new TypeError("First argument to String.prototype.includes must not be a regular expression");
+        return -1 !== this.indexOf(b7, c7 || 0);
       };
     });
     var ya = this || self;
-    function Aa(a14, b6) {
-      a14 = a14.split(".");
-      var c6 = ya;
-      a14[0] in c6 || "undefined" == typeof c6.execScript || c6.execScript("var " + a14[0]);
-      for (var d6; a14.length && (d6 = a14.shift()); ) a14.length || void 0 === b6 ? c6[d6] && c6[d6] !== Object.prototype[d6] ? c6 = c6[d6] : c6 = c6[d6] = {} : c6[d6] = b6;
+    function Aa(a15, b7) {
+      a15 = a15.split(".");
+      var c7 = ya;
+      a15[0] in c7 || "undefined" == typeof c7.execScript || c7.execScript("var " + a15[0]);
+      for (var d7; a15.length && (d7 = a15.shift()); ) a15.length || void 0 === b7 ? c7[d7] && c7[d7] !== Object.prototype[d7] ? c7 = c7[d7] : c7 = c7[d7] = {} : c7[d7] = b7;
     }
-    function Ba(a14) {
-      var b6;
+    function Ba(a15) {
+      var b7;
       a: {
-        if (b6 = ya.navigator) {
-          if (b6 = b6.userAgent) break a;
+        if (b7 = ya.navigator) {
+          if (b7 = b7.userAgent) break a;
         }
-        b6 = "";
+        b7 = "";
       }
-      return -1 != b6.indexOf(a14);
+      return -1 != b7.indexOf(a15);
     }
-    var Ca = Array.prototype.map ? function(a14, b6) {
-      return Array.prototype.map.call(a14, b6, void 0);
-    } : function(a14, b6) {
-      for (var c6 = a14.length, d6 = Array(c6), e6 = "string" === typeof a14 ? a14.split("") : a14, g5 = 0; g5 < c6; g5++) g5 in e6 && (d6[g5] = b6.call(void 0, e6[g5], g5, a14));
-      return d6;
+    var Ca = Array.prototype.map ? function(a15, b7) {
+      return Array.prototype.map.call(a15, b7, void 0);
+    } : function(a15, b7) {
+      for (var c7 = a15.length, d7 = Array(c7), e7 = "string" === typeof a15 ? a15.split("") : a15, g7 = 0; g7 < c7; g7++) g7 in e7 && (d7[g7] = b7.call(void 0, e7[g7], g7, a15));
+      return d7;
     };
     var Da = {}, Ea = null;
-    function Fa(a14) {
-      var b6 = a14.length, c6 = 3 * b6 / 4;
-      c6 % 3 ? c6 = Math.floor(c6) : -1 != "=.".indexOf(a14[b6 - 1]) && (c6 = -1 != "=.".indexOf(a14[b6 - 2]) ? c6 - 2 : c6 - 1);
-      var d6 = new Uint8Array(c6), e6 = 0;
-      Ga(a14, function(g5) {
-        d6[e6++] = g5;
+    function Fa(a15) {
+      var b7 = a15.length, c7 = 3 * b7 / 4;
+      c7 % 3 ? c7 = Math.floor(c7) : -1 != "=.".indexOf(a15[b7 - 1]) && (c7 = -1 != "=.".indexOf(a15[b7 - 2]) ? c7 - 2 : c7 - 1);
+      var d7 = new Uint8Array(c7), e7 = 0;
+      Ga(a15, function(g7) {
+        d7[e7++] = g7;
       });
-      return e6 !== c6 ? d6.subarray(0, e6) : d6;
+      return e7 !== c7 ? d7.subarray(0, e7) : d7;
     }
-    function Ga(a14, b6) {
-      function c6(k5) {
-        for (; d6 < a14.length; ) {
-          var l5 = a14.charAt(d6++), m6 = Ea[l5];
+    function Ga(a15, b7) {
+      function c7(k6) {
+        for (; d7 < a15.length; ) {
+          var l6 = a15.charAt(d7++), m6 = Ea[l6];
           if (null != m6) return m6;
-          if (!/^[\s\xa0]*$/.test(l5)) throw Error("Unknown base64 encoding at char: " + l5);
+          if (!/^[\s\xa0]*$/.test(l6)) throw Error("Unknown base64 encoding at char: " + l6);
         }
-        return k5;
+        return k6;
       }
       Ha();
-      for (var d6 = 0; ; ) {
-        var e6 = c6(-1), g5 = c6(0), f6 = c6(64), h5 = c6(64);
-        if (64 === h5 && -1 === e6) break;
-        b6(e6 << 2 | g5 >> 4);
-        64 != f6 && (b6(g5 << 4 & 240 | f6 >> 2), 64 != h5 && b6(f6 << 6 & 192 | h5));
+      for (var d7 = 0; ; ) {
+        var e7 = c7(-1), g7 = c7(0), f7 = c7(64), h7 = c7(64);
+        if (64 === h7 && -1 === e7) break;
+        b7(e7 << 2 | g7 >> 4);
+        64 != f7 && (b7(g7 << 4 & 240 | f7 >> 2), 64 != h7 && b7(f7 << 6 & 192 | h7));
       }
     }
     function Ha() {
       if (!Ea) {
         Ea = {};
-        for (var a14 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".split(""), b6 = ["+/=", "+/", "-_=", "-_.", "-_"], c6 = 0; 5 > c6; c6++) {
-          var d6 = a14.concat(b6[c6].split(""));
-          Da[c6] = d6;
-          for (var e6 = 0; e6 < d6.length; e6++) {
-            var g5 = d6[e6];
-            void 0 === Ea[g5] && (Ea[g5] = e6);
+        for (var a15 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".split(""), b7 = ["+/=", "+/", "-_=", "-_.", "-_"], c7 = 0; 5 > c7; c7++) {
+          var d7 = a15.concat(b7[c7].split(""));
+          Da[c7] = d7;
+          for (var e7 = 0; e7 < d7.length; e7++) {
+            var g7 = d7[e7];
+            void 0 === Ea[g7] && (Ea[g7] = e7);
           }
         }
       }
     }
     var Ia = "undefined" !== typeof Uint8Array, Ja = !(Ba("Trident") || Ba("MSIE")) && "function" === typeof ya.btoa;
-    function Ka(a14) {
+    function Ka(a15) {
       if (!Ja) {
-        var b6;
-        void 0 === b6 && (b6 = 0);
+        var b7;
+        void 0 === b7 && (b7 = 0);
         Ha();
-        b6 = Da[b6];
-        for (var c6 = Array(Math.floor(a14.length / 3)), d6 = b6[64] || "", e6 = 0, g5 = 0; e6 < a14.length - 2; e6 += 3) {
-          var f6 = a14[e6], h5 = a14[e6 + 1], k5 = a14[e6 + 2], l5 = b6[f6 >> 2];
-          f6 = b6[(f6 & 3) << 4 | h5 >> 4];
-          h5 = b6[(h5 & 15) << 2 | k5 >> 6];
-          k5 = b6[k5 & 63];
-          c6[g5++] = l5 + f6 + h5 + k5;
+        b7 = Da[b7];
+        for (var c7 = Array(Math.floor(a15.length / 3)), d7 = b7[64] || "", e7 = 0, g7 = 0; e7 < a15.length - 2; e7 += 3) {
+          var f7 = a15[e7], h7 = a15[e7 + 1], k6 = a15[e7 + 2], l6 = b7[f7 >> 2];
+          f7 = b7[(f7 & 3) << 4 | h7 >> 4];
+          h7 = b7[(h7 & 15) << 2 | k6 >> 6];
+          k6 = b7[k6 & 63];
+          c7[g7++] = l6 + f7 + h7 + k6;
         }
-        l5 = 0;
-        k5 = d6;
-        switch (a14.length - e6) {
+        l6 = 0;
+        k6 = d7;
+        switch (a15.length - e7) {
           case 2:
-            l5 = a14[e6 + 1], k5 = b6[(l5 & 15) << 2] || d6;
+            l6 = a15[e7 + 1], k6 = b7[(l6 & 15) << 2] || d7;
           case 1:
-            a14 = a14[e6], c6[g5] = b6[a14 >> 2] + b6[(a14 & 3) << 4 | l5 >> 4] + k5 + d6;
+            a15 = a15[e7], c7[g7] = b7[a15 >> 2] + b7[(a15 & 3) << 4 | l6 >> 4] + k6 + d7;
         }
-        return c6.join("");
+        return c7.join("");
       }
-      for (b6 = ""; 10240 < a14.length; ) b6 += String.fromCharCode.apply(null, a14.subarray(0, 10240)), a14 = a14.subarray(10240);
-      b6 += String.fromCharCode.apply(
+      for (b7 = ""; 10240 < a15.length; ) b7 += String.fromCharCode.apply(null, a15.subarray(0, 10240)), a15 = a15.subarray(10240);
+      b7 += String.fromCharCode.apply(
         null,
-        a14
+        a15
       );
-      return btoa(b6);
+      return btoa(b7);
     }
     var La = RegExp("[-_.]", "g");
-    function Ma(a14) {
-      switch (a14) {
+    function Ma(a15) {
+      switch (a15) {
         case "-":
           return "+";
         case "_":
@@ -631,126 +631,126 @@ function requireSelfie_segmentation() {
           return "";
       }
     }
-    function Na(a14) {
-      if (!Ja) return Fa(a14);
-      La.test(a14) && (a14 = a14.replace(La, Ma));
-      a14 = atob(a14);
-      for (var b6 = new Uint8Array(a14.length), c6 = 0; c6 < a14.length; c6++) b6[c6] = a14.charCodeAt(c6);
-      return b6;
+    function Na(a15) {
+      if (!Ja) return Fa(a15);
+      La.test(a15) && (a15 = a15.replace(La, Ma));
+      a15 = atob(a15);
+      for (var b7 = new Uint8Array(a15.length), c7 = 0; c7 < a15.length; c7++) b7[c7] = a15.charCodeAt(c7);
+      return b7;
     }
     var Oa;
     function Pa() {
       return Oa || (Oa = new Uint8Array(0));
     }
     var Qa = {};
-    var Ra = "function" === typeof Uint8Array.prototype.slice, G3 = 0, H3 = 0;
-    function Sa(a14) {
-      var b6 = 0 > a14;
-      a14 = Math.abs(a14);
-      var c6 = a14 >>> 0;
-      a14 = Math.floor((a14 - c6) / 4294967296);
-      b6 && (c6 = A4(Ta(c6, a14)), b6 = c6.next().value, a14 = c6.next().value, c6 = b6);
-      G3 = c6 >>> 0;
-      H3 = a14 >>> 0;
+    var Ra = "function" === typeof Uint8Array.prototype.slice, G4 = 0, H4 = 0;
+    function Sa(a15) {
+      var b7 = 0 > a15;
+      a15 = Math.abs(a15);
+      var c7 = a15 >>> 0;
+      a15 = Math.floor((a15 - c7) / 4294967296);
+      b7 && (c7 = A4(Ta(c7, a15)), b7 = c7.next().value, a15 = c7.next().value, c7 = b7);
+      G4 = c7 >>> 0;
+      H4 = a15 >>> 0;
     }
     var Ua = "function" === typeof BigInt;
-    function Ta(a14, b6) {
-      b6 = ~b6;
-      a14 ? a14 = ~a14 + 1 : b6 += 1;
-      return [a14, b6];
+    function Ta(a15, b7) {
+      b7 = ~b7;
+      a15 ? a15 = ~a15 + 1 : b7 += 1;
+      return [a15, b7];
     }
-    function Va(a14, b6) {
-      this.i = a14 >>> 0;
-      this.h = b6 >>> 0;
+    function Va(a15, b7) {
+      this.i = a15 >>> 0;
+      this.h = b7 >>> 0;
     }
-    function Wa(a14) {
-      if (!a14) return Xa || (Xa = new Va(0, 0));
-      if (!/^-?\d+$/.test(a14)) return null;
-      if (16 > a14.length) Sa(Number(a14));
-      else if (Ua) a14 = BigInt(a14), G3 = Number(a14 & BigInt(4294967295)) >>> 0, H3 = Number(a14 >> BigInt(32) & BigInt(4294967295));
+    function Wa(a15) {
+      if (!a15) return Xa || (Xa = new Va(0, 0));
+      if (!/^-?\d+$/.test(a15)) return null;
+      if (16 > a15.length) Sa(Number(a15));
+      else if (Ua) a15 = BigInt(a15), G4 = Number(a15 & BigInt(4294967295)) >>> 0, H4 = Number(a15 >> BigInt(32) & BigInt(4294967295));
       else {
-        var b6 = +("-" === a14[0]);
-        H3 = G3 = 0;
-        for (var c6 = a14.length, d6 = b6, e6 = (c6 - b6) % 6 + b6; e6 <= c6; d6 = e6, e6 += 6) d6 = Number(a14.slice(d6, e6)), H3 *= 1e6, G3 = 1e6 * G3 + d6, 4294967296 <= G3 && (H3 += G3 / 4294967296 | 0, G3 %= 4294967296);
-        b6 && (b6 = A4(Ta(G3, H3)), a14 = b6.next().value, b6 = b6.next().value, G3 = a14, H3 = b6);
+        var b7 = +("-" === a15[0]);
+        H4 = G4 = 0;
+        for (var c7 = a15.length, d7 = b7, e7 = (c7 - b7) % 6 + b7; e7 <= c7; d7 = e7, e7 += 6) d7 = Number(a15.slice(d7, e7)), H4 *= 1e6, G4 = 1e6 * G4 + d7, 4294967296 <= G4 && (H4 += G4 / 4294967296 | 0, G4 %= 4294967296);
+        b7 && (b7 = A4(Ta(G4, H4)), a15 = b7.next().value, b7 = b7.next().value, G4 = a15, H4 = b7);
       }
-      return new Va(G3, H3);
+      return new Va(G4, H4);
     }
     var Xa;
-    function Ya(a14, b6) {
-      return Error("Invalid wire type: " + a14 + " (at position " + b6 + ")");
+    function Ya(a15, b7) {
+      return Error("Invalid wire type: " + a15 + " (at position " + b7 + ")");
     }
     function Za() {
       return Error("Failed to read varint, encoding is invalid.");
     }
-    function $a(a14, b6) {
-      return Error("Tried to read past the end of the data " + b6 + " > " + a14);
+    function $a(a15, b7) {
+      return Error("Tried to read past the end of the data " + b7 + " > " + a15);
     }
-    function K3() {
+    function K4() {
       throw Error("Invalid UTF8");
     }
-    function ab2(a14, b6) {
-      b6 = String.fromCharCode.apply(null, b6);
-      return null == a14 ? b6 : a14 + b6;
+    function ab3(a15, b7) {
+      b7 = String.fromCharCode.apply(null, b7);
+      return null == a15 ? b7 : a15 + b7;
     }
     var bb = void 0, cb, db = "undefined" !== typeof TextDecoder, eb, fb = "undefined" !== typeof TextEncoder;
     var gb;
-    function hb(a14) {
-      if (a14 !== Qa) throw Error("illegal external caller");
+    function hb(a15) {
+      if (a15 !== Qa) throw Error("illegal external caller");
     }
-    function ib(a14, b6) {
-      hb(b6);
-      this.V = a14;
-      if (null != a14 && 0 === a14.length) throw Error("ByteString should be constructed with non-empty values");
+    function ib(a15, b7) {
+      hb(b7);
+      this.V = a15;
+      if (null != a15 && 0 === a15.length) throw Error("ByteString should be constructed with non-empty values");
     }
     function jb() {
       return gb || (gb = new ib(null, Qa));
     }
-    function kb(a14) {
+    function kb(a15) {
       hb(Qa);
-      var b6 = a14.V;
-      b6 = null == b6 || Ia && null != b6 && b6 instanceof Uint8Array ? b6 : "string" === typeof b6 ? Na(b6) : null;
-      return null == b6 ? b6 : a14.V = b6;
+      var b7 = a15.V;
+      b7 = null == b7 || Ia && null != b7 && b7 instanceof Uint8Array ? b7 : "string" === typeof b7 ? Na(b7) : null;
+      return null == b7 ? b7 : a15.V = b7;
     }
-    function lb(a14) {
-      if ("string" === typeof a14) return { buffer: Na(a14), C: false };
-      if (Array.isArray(a14)) return { buffer: new Uint8Array(a14), C: false };
-      if (a14.constructor === Uint8Array) return { buffer: a14, C: false };
-      if (a14.constructor === ArrayBuffer) return { buffer: new Uint8Array(a14), C: false };
-      if (a14.constructor === ib) return { buffer: kb(a14) || Pa(), C: true };
-      if (a14 instanceof Uint8Array) return { buffer: new Uint8Array(a14.buffer, a14.byteOffset, a14.byteLength), C: false };
+    function lb(a15) {
+      if ("string" === typeof a15) return { buffer: Na(a15), C: false };
+      if (Array.isArray(a15)) return { buffer: new Uint8Array(a15), C: false };
+      if (a15.constructor === Uint8Array) return { buffer: a15, C: false };
+      if (a15.constructor === ArrayBuffer) return { buffer: new Uint8Array(a15), C: false };
+      if (a15.constructor === ib) return { buffer: kb(a15) || Pa(), C: true };
+      if (a15 instanceof Uint8Array) return { buffer: new Uint8Array(a15.buffer, a15.byteOffset, a15.byteLength), C: false };
       throw Error("Type not convertible to a Uint8Array, expected a Uint8Array, an ArrayBuffer, a base64 encoded string, a ByteString or an Array of numbers");
     }
-    function mb(a14, b6) {
+    function mb(a15, b7) {
       this.i = null;
       this.m = false;
       this.h = this.j = this.l = 0;
-      nb(this, a14, b6);
+      nb(this, a15, b7);
     }
-    function nb(a14, b6, c6) {
-      c6 = void 0 === c6 ? {} : c6;
-      a14.S = void 0 === c6.S ? false : c6.S;
-      b6 && (b6 = lb(b6), a14.i = b6.buffer, a14.m = b6.C, a14.l = 0, a14.j = a14.i.length, a14.h = a14.l);
+    function nb(a15, b7, c7) {
+      c7 = void 0 === c7 ? {} : c7;
+      a15.S = void 0 === c7.S ? false : c7.S;
+      b7 && (b7 = lb(b7), a15.i = b7.buffer, a15.m = b7.C, a15.l = 0, a15.j = a15.i.length, a15.h = a15.l);
     }
     mb.prototype.reset = function() {
       this.h = this.l;
     };
-    function L3(a14, b6) {
-      a14.h = b6;
-      if (b6 > a14.j) throw $a(a14.j, b6);
+    function L4(a15, b7) {
+      a15.h = b7;
+      if (b7 > a15.j) throw $a(a15.j, b7);
     }
-    function ob(a14) {
-      var b6 = a14.i, c6 = a14.h, d6 = b6[c6++], e6 = d6 & 127;
-      if (d6 & 128 && (d6 = b6[c6++], e6 |= (d6 & 127) << 7, d6 & 128 && (d6 = b6[c6++], e6 |= (d6 & 127) << 14, d6 & 128 && (d6 = b6[c6++], e6 |= (d6 & 127) << 21, d6 & 128 && (d6 = b6[c6++], e6 |= d6 << 28, d6 & 128 && b6[c6++] & 128 && b6[c6++] & 128 && b6[c6++] & 128 && b6[c6++] & 128 && b6[c6++] & 128))))) throw Za();
-      L3(a14, c6);
-      return e6;
+    function ob(a15) {
+      var b7 = a15.i, c7 = a15.h, d7 = b7[c7++], e7 = d7 & 127;
+      if (d7 & 128 && (d7 = b7[c7++], e7 |= (d7 & 127) << 7, d7 & 128 && (d7 = b7[c7++], e7 |= (d7 & 127) << 14, d7 & 128 && (d7 = b7[c7++], e7 |= (d7 & 127) << 21, d7 & 128 && (d7 = b7[c7++], e7 |= d7 << 28, d7 & 128 && b7[c7++] & 128 && b7[c7++] & 128 && b7[c7++] & 128 && b7[c7++] & 128 && b7[c7++] & 128))))) throw Za();
+      L4(a15, c7);
+      return e7;
     }
-    function pb(a14, b6) {
-      if (0 > b6) throw Error("Tried to read a negative byte length: " + b6);
-      var c6 = a14.h, d6 = c6 + b6;
-      if (d6 > a14.j) throw $a(b6, a14.j - c6);
-      a14.h = d6;
-      return c6;
+    function pb(a15, b7) {
+      if (0 > b7) throw Error("Tried to read a negative byte length: " + b7);
+      var c7 = a15.h, d7 = c7 + b7;
+      if (d7 > a15.j) throw $a(b7, a15.j - c7);
+      a15.h = d7;
+      return c7;
     }
     var qb = [];
     function rb() {
@@ -760,88 +760,88 @@ function requireSelfie_segmentation() {
       return this.h.length;
     };
     rb.prototype.end = function() {
-      var a14 = this.h;
+      var a15 = this.h;
       this.h = [];
-      return a14;
+      return a15;
     };
-    function sb(a14, b6, c6) {
-      for (; 0 < c6 || 127 < b6; ) a14.h.push(b6 & 127 | 128), b6 = (b6 >>> 7 | c6 << 25) >>> 0, c6 >>>= 7;
-      a14.h.push(b6);
+    function sb(a15, b7, c7) {
+      for (; 0 < c7 || 127 < b7; ) a15.h.push(b7 & 127 | 128), b7 = (b7 >>> 7 | c7 << 25) >>> 0, c7 >>>= 7;
+      a15.h.push(b7);
     }
-    function M3(a14, b6) {
-      for (; 127 < b6; ) a14.h.push(b6 & 127 | 128), b6 >>>= 7;
-      a14.h.push(b6);
+    function M5(a15, b7) {
+      for (; 127 < b7; ) a15.h.push(b7 & 127 | 128), b7 >>>= 7;
+      a15.h.push(b7);
     }
-    function tb(a14, b6) {
+    function tb(a15, b7) {
       if (qb.length) {
-        var c6 = qb.pop();
-        nb(c6, a14, b6);
-        a14 = c6;
-      } else a14 = new mb(a14, b6);
-      this.h = a14;
+        var c7 = qb.pop();
+        nb(c7, a15, b7);
+        a15 = c7;
+      } else a15 = new mb(a15, b7);
+      this.h = a15;
       this.j = this.h.h;
       this.i = this.l = -1;
-      this.setOptions(b6);
+      this.setOptions(b7);
     }
-    tb.prototype.setOptions = function(a14) {
-      a14 = void 0 === a14 ? {} : a14;
-      this.ca = void 0 === a14.ca ? false : a14.ca;
+    tb.prototype.setOptions = function(a15) {
+      a15 = void 0 === a15 ? {} : a15;
+      this.ca = void 0 === a15.ca ? false : a15.ca;
     };
     tb.prototype.reset = function() {
       this.h.reset();
       this.j = this.h.h;
       this.i = this.l = -1;
     };
-    function ub(a14) {
-      var b6 = a14.h;
-      if (b6.h == b6.j) return false;
-      a14.j = a14.h.h;
-      var c6 = ob(a14.h) >>> 0;
-      b6 = c6 >>> 3;
-      c6 &= 7;
-      if (!(0 <= c6 && 5 >= c6)) throw Ya(c6, a14.j);
-      if (1 > b6) throw Error("Invalid field number: " + b6 + " (at position " + a14.j + ")");
-      a14.l = b6;
-      a14.i = c6;
+    function ub(a15) {
+      var b7 = a15.h;
+      if (b7.h == b7.j) return false;
+      a15.j = a15.h.h;
+      var c7 = ob(a15.h) >>> 0;
+      b7 = c7 >>> 3;
+      c7 &= 7;
+      if (!(0 <= c7 && 5 >= c7)) throw Ya(c7, a15.j);
+      if (1 > b7) throw Error("Invalid field number: " + b7 + " (at position " + a15.j + ")");
+      a15.l = b7;
+      a15.i = c7;
       return true;
     }
-    function vb(a14) {
-      switch (a14.i) {
+    function vb(a15) {
+      switch (a15.i) {
         case 0:
-          if (0 != a14.i) vb(a14);
+          if (0 != a15.i) vb(a15);
           else a: {
-            a14 = a14.h;
-            for (var b6 = a14.h, c6 = b6 + 10, d6 = a14.i; b6 < c6; ) if (0 === (d6[b6++] & 128)) {
-              L3(a14, b6);
+            a15 = a15.h;
+            for (var b7 = a15.h, c7 = b7 + 10, d7 = a15.i; b7 < c7; ) if (0 === (d7[b7++] & 128)) {
+              L4(a15, b7);
               break a;
             }
             throw Za();
           }
           break;
         case 1:
-          a14 = a14.h;
-          L3(a14, a14.h + 8);
+          a15 = a15.h;
+          L4(a15, a15.h + 8);
           break;
         case 2:
-          2 != a14.i ? vb(a14) : (b6 = ob(a14.h) >>> 0, a14 = a14.h, L3(a14, a14.h + b6));
+          2 != a15.i ? vb(a15) : (b7 = ob(a15.h) >>> 0, a15 = a15.h, L4(a15, a15.h + b7));
           break;
         case 5:
-          a14 = a14.h;
-          L3(a14, a14.h + 4);
+          a15 = a15.h;
+          L4(a15, a15.h + 4);
           break;
         case 3:
-          b6 = a14.l;
+          b7 = a15.l;
           do {
-            if (!ub(a14)) throw Error("Unmatched start-group tag: stream EOF");
-            if (4 == a14.i) {
-              if (a14.l != b6) throw Error("Unmatched end-group tag");
+            if (!ub(a15)) throw Error("Unmatched start-group tag: stream EOF");
+            if (4 == a15.i) {
+              if (a15.l != b7) throw Error("Unmatched end-group tag");
               break;
             }
-            vb(a14);
+            vb(a15);
           } while (1);
           break;
         default:
-          throw Ya(a14.i, a14.j);
+          throw Ya(a15.i, a15.j);
       }
     }
     var wb = [];
@@ -850,336 +850,336 @@ function requireSelfie_segmentation() {
       this.i = 0;
       this.h = new rb();
     }
-    function N3(a14, b6) {
-      0 !== b6.length && (a14.j.push(b6), a14.i += b6.length);
+    function N4(a15, b7) {
+      0 !== b7.length && (a15.j.push(b7), a15.i += b7.length);
     }
-    function yb(a14, b6) {
-      if (b6 = b6.R) {
-        N3(a14, a14.h.end());
-        for (var c6 = 0; c6 < b6.length; c6++) N3(a14, kb(b6[c6]) || Pa());
+    function yb(a15, b7) {
+      if (b7 = b7.R) {
+        N4(a15, a15.h.end());
+        for (var c7 = 0; c7 < b7.length; c7++) N4(a15, kb(b7[c7]) || Pa());
       }
     }
-    var O3 = "function" === typeof Symbol && "symbol" === typeof Symbol() ? Symbol() : void 0;
-    function P3(a14, b6) {
-      if (O3) return a14[O3] |= b6;
-      if (void 0 !== a14.A) return a14.A |= b6;
-      Object.defineProperties(a14, { A: { value: b6, configurable: true, writable: true, enumerable: false } });
-      return b6;
+    var O4 = "function" === typeof Symbol && "symbol" === typeof Symbol() ? Symbol() : void 0;
+    function P4(a15, b7) {
+      if (O4) return a15[O4] |= b7;
+      if (void 0 !== a15.A) return a15.A |= b7;
+      Object.defineProperties(a15, { A: { value: b7, configurable: true, writable: true, enumerable: false } });
+      return b7;
     }
-    function zb(a14, b6) {
-      O3 ? a14[O3] && (a14[O3] &= ~b6) : void 0 !== a14.A && (a14.A &= ~b6);
+    function zb(a15, b7) {
+      O4 ? a15[O4] && (a15[O4] &= ~b7) : void 0 !== a15.A && (a15.A &= ~b7);
     }
-    function Q4(a14) {
-      var b6;
-      O3 ? b6 = a14[O3] : b6 = a14.A;
-      return null == b6 ? 0 : b6;
+    function Q4(a15) {
+      var b7;
+      O4 ? b7 = a15[O4] : b7 = a15.A;
+      return null == b7 ? 0 : b7;
     }
-    function R3(a14, b6) {
-      O3 ? a14[O3] = b6 : void 0 !== a14.A ? a14.A = b6 : Object.defineProperties(a14, { A: { value: b6, configurable: true, writable: true, enumerable: false } });
+    function R4(a15, b7) {
+      O4 ? a15[O4] = b7 : void 0 !== a15.A ? a15.A = b7 : Object.defineProperties(a15, { A: { value: b7, configurable: true, writable: true, enumerable: false } });
     }
-    function Ab(a14) {
-      P3(a14, 1);
-      return a14;
+    function Ab(a15) {
+      P4(a15, 1);
+      return a15;
     }
-    function Bb(a14, b6) {
-      R3(b6, (a14 | 0) & -51);
+    function Bb(a15, b7) {
+      R4(b7, (a15 | 0) & -51);
     }
-    function Cb(a14, b6) {
-      R3(b6, (a14 | 18) & -41);
+    function Cb(a15, b7) {
+      R4(b7, (a15 | 18) & -41);
     }
     var Db = {};
-    function Eb(a14) {
-      return null !== a14 && "object" === typeof a14 && !Array.isArray(a14) && a14.constructor === Object;
+    function Eb(a15) {
+      return null !== a15 && "object" === typeof a15 && !Array.isArray(a15) && a15.constructor === Object;
     }
     var Fb, Gb = [];
-    R3(Gb, 23);
+    R4(Gb, 23);
     Fb = Object.freeze(Gb);
-    function Hb(a14) {
-      if (Q4(a14.o) & 2) throw Error("Cannot mutate an immutable Message");
+    function Hb(a15) {
+      if (Q4(a15.o) & 2) throw Error("Cannot mutate an immutable Message");
     }
-    function Ib(a14) {
-      var b6 = a14.length;
-      (b6 = b6 ? a14[b6 - 1] : void 0) && Eb(b6) ? b6.g = 1 : (b6 = {}, a14.push((b6.g = 1, b6)));
+    function Ib(a15) {
+      var b7 = a15.length;
+      (b7 = b7 ? a15[b7 - 1] : void 0) && Eb(b7) ? b7.g = 1 : (b7 = {}, a15.push((b7.g = 1, b7)));
     }
-    function Jb(a14) {
-      var b6 = a14.i + a14.G;
-      return a14.B || (a14.B = a14.o[b6] = {});
+    function Jb(a15) {
+      var b7 = a15.i + a15.G;
+      return a15.B || (a15.B = a15.o[b7] = {});
     }
-    function S3(a14, b6) {
-      return -1 === b6 ? null : b6 >= a14.i ? a14.B ? a14.B[b6] : void 0 : a14.o[b6 + a14.G];
+    function S4(a15, b7) {
+      return -1 === b7 ? null : b7 >= a15.i ? a15.B ? a15.B[b7] : void 0 : a15.o[b7 + a15.G];
     }
-    function U3(a14, b6, c6, d6) {
-      Hb(a14);
-      Kb(a14, b6, c6, d6);
+    function U4(a15, b7, c7, d7) {
+      Hb(a15);
+      Kb(a15, b7, c7, d7);
     }
-    function Kb(a14, b6, c6, d6) {
-      a14.j && (a14.j = void 0);
-      b6 >= a14.i || d6 ? Jb(a14)[b6] = c6 : (a14.o[b6 + a14.G] = c6, (a14 = a14.B) && b6 in a14 && delete a14[b6]);
+    function Kb(a15, b7, c7, d7) {
+      a15.j && (a15.j = void 0);
+      b7 >= a15.i || d7 ? Jb(a15)[b7] = c7 : (a15.o[b7 + a15.G] = c7, (a15 = a15.B) && b7 in a15 && delete a15[b7]);
     }
-    function Lb(a14, b6, c6, d6) {
-      var e6 = S3(a14, b6);
-      Array.isArray(e6) || (e6 = Fb);
-      var g5 = Q4(e6);
-      g5 & 1 || Ab(e6);
-      if (d6) g5 & 2 || P3(e6, 2), c6 & 1 || Object.freeze(e6);
+    function Lb(a15, b7, c7, d7) {
+      var e7 = S4(a15, b7);
+      Array.isArray(e7) || (e7 = Fb);
+      var g7 = Q4(e7);
+      g7 & 1 || Ab(e7);
+      if (d7) g7 & 2 || P4(e7, 2), c7 & 1 || Object.freeze(e7);
       else {
-        d6 = !(c6 & 2);
-        var f6 = g5 & 2;
-        c6 & 1 || !f6 ? d6 && g5 & 16 && !f6 && zb(e6, 16) : (e6 = Ab(Array.prototype.slice.call(e6)), Kb(a14, b6, e6));
+        d7 = !(c7 & 2);
+        var f7 = g7 & 2;
+        c7 & 1 || !f7 ? d7 && g7 & 16 && !f7 && zb(e7, 16) : (e7 = Ab(Array.prototype.slice.call(e7)), Kb(a15, b7, e7));
       }
-      return e6;
+      return e7;
     }
-    function Mb(a14, b6) {
-      var c6 = S3(a14, b6);
-      var d6 = null == c6 ? c6 : "number" === typeof c6 || "NaN" === c6 || "Infinity" === c6 || "-Infinity" === c6 ? Number(c6) : void 0;
-      null != d6 && d6 !== c6 && Kb(a14, b6, d6);
-      return d6;
+    function Mb(a15, b7) {
+      var c7 = S4(a15, b7);
+      var d7 = null == c7 ? c7 : "number" === typeof c7 || "NaN" === c7 || "Infinity" === c7 || "-Infinity" === c7 ? Number(c7) : void 0;
+      null != d7 && d7 !== c7 && Kb(a15, b7, d7);
+      return d7;
     }
-    function Nb(a14, b6, c6, d6, e6) {
-      a14.h || (a14.h = {});
-      var g5 = a14.h[c6], f6 = Lb(a14, c6, 3, e6);
-      if (!g5) {
-        var h5 = f6;
-        g5 = [];
-        var k5 = !!(Q4(a14.o) & 16);
-        f6 = !!(Q4(h5) & 2);
-        var l5 = h5;
-        !e6 && f6 && (h5 = Array.prototype.slice.call(h5));
-        for (var m6 = f6, r5 = 0; r5 < h5.length; r5++) {
-          var p6 = h5[r5];
-          var n4 = b6, q4 = false;
-          q4 = void 0 === q4 ? false : q4;
-          p6 = Array.isArray(p6) ? new n4(p6) : q4 ? new n4() : void 0;
-          if (void 0 !== p6) {
-            n4 = p6.o;
-            var t4 = q4 = Q4(n4);
-            f6 && (t4 |= 2);
-            k5 && (t4 |= 16);
-            t4 != q4 && R3(n4, t4);
-            n4 = t4;
-            m6 = m6 || !!(2 & n4);
-            g5.push(p6);
+    function Nb(a15, b7, c7, d7, e7) {
+      a15.h || (a15.h = {});
+      var g7 = a15.h[c7], f7 = Lb(a15, c7, 3, e7);
+      if (!g7) {
+        var h7 = f7;
+        g7 = [];
+        var k6 = !!(Q4(a15.o) & 16);
+        f7 = !!(Q4(h7) & 2);
+        var l6 = h7;
+        !e7 && f7 && (h7 = Array.prototype.slice.call(h7));
+        for (var m6 = f7, r7 = 0; r7 < h7.length; r7++) {
+          var p7 = h7[r7];
+          var n6 = b7, q5 = false;
+          q5 = void 0 === q5 ? false : q5;
+          p7 = Array.isArray(p7) ? new n6(p7) : q5 ? new n6() : void 0;
+          if (void 0 !== p7) {
+            n6 = p7.o;
+            var t5 = q5 = Q4(n6);
+            f7 && (t5 |= 2);
+            k6 && (t5 |= 16);
+            t5 != q5 && R4(n6, t5);
+            n6 = t5;
+            m6 = m6 || !!(2 & n6);
+            g7.push(p7);
           }
         }
-        a14.h[c6] = g5;
-        k5 = Q4(h5);
-        b6 = k5 | 33;
-        b6 = m6 ? b6 & -9 : b6 | 8;
-        k5 != b6 && (m6 = h5, Object.isFrozen(m6) && (m6 = Array.prototype.slice.call(m6)), R3(m6, b6), h5 = m6);
-        l5 !== h5 && Kb(
-          a14,
-          c6,
-          h5
+        a15.h[c7] = g7;
+        k6 = Q4(h7);
+        b7 = k6 | 33;
+        b7 = m6 ? b7 & -9 : b7 | 8;
+        k6 != b7 && (m6 = h7, Object.isFrozen(m6) && (m6 = Array.prototype.slice.call(m6)), R4(m6, b7), h7 = m6);
+        l6 !== h7 && Kb(
+          a15,
+          c7,
+          h7
         );
-        (e6 || d6 && f6) && P3(g5, 2);
-        d6 && Object.freeze(g5);
-        return g5;
+        (e7 || d7 && f7) && P4(g7, 2);
+        d7 && Object.freeze(g7);
+        return g7;
       }
-      e6 || (e6 = Object.isFrozen(g5), d6 && !e6 ? Object.freeze(g5) : !d6 && e6 && (g5 = Array.prototype.slice.call(g5), a14.h[c6] = g5));
-      return g5;
+      e7 || (e7 = Object.isFrozen(g7), d7 && !e7 ? Object.freeze(g7) : !d7 && e7 && (g7 = Array.prototype.slice.call(g7), a15.h[c7] = g7));
+      return g7;
     }
-    function Ob(a14, b6, c6) {
-      var d6 = !!(Q4(a14.o) & 2);
-      b6 = Nb(a14, b6, c6, d6, d6);
-      a14 = Lb(a14, c6, 3, d6);
-      if (!(d6 || Q4(a14) & 8)) {
-        for (d6 = 0; d6 < b6.length; d6++) {
-          c6 = b6[d6];
-          if (Q4(c6.o) & 2) {
-            var e6 = Pb(c6, false);
-            e6.j = c6;
-          } else e6 = c6;
-          c6 !== e6 && (b6[d6] = e6, a14[d6] = e6.o);
+    function Ob(a15, b7, c7) {
+      var d7 = !!(Q4(a15.o) & 2);
+      b7 = Nb(a15, b7, c7, d7, d7);
+      a15 = Lb(a15, c7, 3, d7);
+      if (!(d7 || Q4(a15) & 8)) {
+        for (d7 = 0; d7 < b7.length; d7++) {
+          c7 = b7[d7];
+          if (Q4(c7.o) & 2) {
+            var e7 = Pb(c7, false);
+            e7.j = c7;
+          } else e7 = c7;
+          c7 !== e7 && (b7[d7] = e7, a15[d7] = e7.o);
         }
-        P3(a14, 8);
+        P4(a15, 8);
       }
-      return b6;
+      return b7;
     }
-    function V3(a14, b6, c6) {
-      if (null != c6 && "number" !== typeof c6) throw Error("Value of float/double field must be a number|null|undefined, found " + typeof c6 + ": " + c6);
-      U3(a14, b6, c6);
+    function V5(a15, b7, c7) {
+      if (null != c7 && "number" !== typeof c7) throw Error("Value of float/double field must be a number|null|undefined, found " + typeof c7 + ": " + c7);
+      U4(a15, b7, c7);
     }
-    function Qb(a14, b6, c6, d6, e6) {
-      Hb(a14);
-      var g5 = Nb(a14, c6, b6, false, false);
-      c6 = null != d6 ? d6 : new c6();
-      a14 = Lb(a14, b6, 2, false);
-      void 0 != e6 ? (g5.splice(e6, 0, c6), a14.splice(e6, 0, c6.o)) : (g5.push(c6), a14.push(c6.o));
-      c6.C() && zb(a14, 8);
-      return c6;
+    function Qb(a15, b7, c7, d7, e7) {
+      Hb(a15);
+      var g7 = Nb(a15, c7, b7, false, false);
+      c7 = null != d7 ? d7 : new c7();
+      a15 = Lb(a15, b7, 2, false);
+      void 0 != e7 ? (g7.splice(e7, 0, c7), a15.splice(e7, 0, c7.o)) : (g7.push(c7), a15.push(c7.o));
+      c7.C() && zb(a15, 8);
+      return c7;
     }
-    function Rb(a14, b6) {
-      return null == a14 ? b6 : a14;
+    function Rb(a15, b7) {
+      return null == a15 ? b7 : a15;
     }
-    function W2(a14, b6, c6) {
-      c6 = void 0 === c6 ? 0 : c6;
-      return Rb(Mb(a14, b6), c6);
+    function W4(a15, b7, c7) {
+      c7 = void 0 === c7 ? 0 : c7;
+      return Rb(Mb(a15, b7), c7);
     }
     var Sb;
-    function Tb(a14) {
-      switch (typeof a14) {
+    function Tb(a15) {
+      switch (typeof a15) {
         case "number":
-          return isFinite(a14) ? a14 : String(a14);
+          return isFinite(a15) ? a15 : String(a15);
         case "object":
-          if (a14) if (Array.isArray(a14)) {
-            if (0 !== (Q4(a14) & 128)) return a14 = Array.prototype.slice.call(a14), Ib(a14), a14;
+          if (a15) if (Array.isArray(a15)) {
+            if (0 !== (Q4(a15) & 128)) return a15 = Array.prototype.slice.call(a15), Ib(a15), a15;
           } else {
-            if (Ia && null != a14 && a14 instanceof Uint8Array) return Ka(a14);
-            if (a14 instanceof ib) {
-              var b6 = a14.V;
-              return null == b6 ? "" : "string" === typeof b6 ? b6 : a14.V = Ka(b6);
+            if (Ia && null != a15 && a15 instanceof Uint8Array) return Ka(a15);
+            if (a15 instanceof ib) {
+              var b7 = a15.V;
+              return null == b7 ? "" : "string" === typeof b7 ? b7 : a15.V = Ka(b7);
             }
           }
       }
-      return a14;
+      return a15;
     }
-    function Ub(a14, b6, c6, d6) {
-      if (null != a14) {
-        if (Array.isArray(a14)) a14 = Vb(a14, b6, c6, void 0 !== d6);
-        else if (Eb(a14)) {
-          var e6 = {}, g5;
-          for (g5 in a14) e6[g5] = Ub(a14[g5], b6, c6, d6);
-          a14 = e6;
-        } else a14 = b6(a14, d6);
-        return a14;
+    function Ub(a15, b7, c7, d7) {
+      if (null != a15) {
+        if (Array.isArray(a15)) a15 = Vb(a15, b7, c7, void 0 !== d7);
+        else if (Eb(a15)) {
+          var e7 = {}, g7;
+          for (g7 in a15) e7[g7] = Ub(a15[g7], b7, c7, d7);
+          a15 = e7;
+        } else a15 = b7(a15, d7);
+        return a15;
       }
     }
-    function Vb(a14, b6, c6, d6) {
-      var e6 = Q4(a14);
-      d6 = d6 ? !!(e6 & 16) : void 0;
-      a14 = Array.prototype.slice.call(a14);
-      for (var g5 = 0; g5 < a14.length; g5++) a14[g5] = Ub(a14[g5], b6, c6, d6);
-      c6(e6, a14);
-      return a14;
+    function Vb(a15, b7, c7, d7) {
+      var e7 = Q4(a15);
+      d7 = d7 ? !!(e7 & 16) : void 0;
+      a15 = Array.prototype.slice.call(a15);
+      for (var g7 = 0; g7 < a15.length; g7++) a15[g7] = Ub(a15[g7], b7, c7, d7);
+      c7(e7, a15);
+      return a15;
     }
-    function Wb(a14) {
-      return a14.ja === Db ? a14.toJSON() : Tb(a14);
+    function Wb(a15) {
+      return a15.ja === Db ? a15.toJSON() : Tb(a15);
     }
-    function Xb(a14, b6) {
-      a14 & 128 && Ib(b6);
+    function Xb(a15, b7) {
+      a15 & 128 && Ib(b7);
     }
-    function Yb(a14, b6, c6) {
-      c6 = void 0 === c6 ? Cb : c6;
-      if (null != a14) {
-        if (Ia && a14 instanceof Uint8Array) return a14.length ? new ib(new Uint8Array(a14), Qa) : jb();
-        if (Array.isArray(a14)) {
-          var d6 = Q4(a14);
-          if (d6 & 2) return a14;
-          if (b6 && !(d6 & 32) && (d6 & 16 || 0 === d6)) return R3(a14, d6 | 2), a14;
-          a14 = Vb(a14, Yb, d6 & 4 ? Cb : c6, true);
-          b6 = Q4(a14);
-          b6 & 4 && b6 & 2 && Object.freeze(a14);
-          return a14;
+    function Yb(a15, b7, c7) {
+      c7 = void 0 === c7 ? Cb : c7;
+      if (null != a15) {
+        if (Ia && a15 instanceof Uint8Array) return a15.length ? new ib(new Uint8Array(a15), Qa) : jb();
+        if (Array.isArray(a15)) {
+          var d7 = Q4(a15);
+          if (d7 & 2) return a15;
+          if (b7 && !(d7 & 32) && (d7 & 16 || 0 === d7)) return R4(a15, d7 | 2), a15;
+          a15 = Vb(a15, Yb, d7 & 4 ? Cb : c7, true);
+          b7 = Q4(a15);
+          b7 & 4 && b7 & 2 && Object.freeze(a15);
+          return a15;
         }
-        return a14.ja === Db ? Zb(a14) : a14;
+        return a15.ja === Db ? Zb(a15) : a15;
       }
     }
-    function $b(a14, b6, c6, d6, e6, g5, f6) {
-      if (a14 = a14.h && a14.h[c6]) {
-        d6 = Q4(a14);
-        d6 & 2 ? d6 = a14 : (g5 = Ca(a14, Zb), Cb(d6, g5), Object.freeze(g5), d6 = g5);
-        Hb(b6);
-        f6 = null == d6 ? Fb : Ab([]);
-        if (null != d6) {
-          g5 = !!d6.length;
-          for (a14 = 0; a14 < d6.length; a14++) {
-            var h5 = d6[a14];
-            g5 = g5 && !(Q4(h5.o) & 2);
-            f6[a14] = h5.o;
+    function $b(a15, b7, c7, d7, e7, g7, f7) {
+      if (a15 = a15.h && a15.h[c7]) {
+        d7 = Q4(a15);
+        d7 & 2 ? d7 = a15 : (g7 = Ca(a15, Zb), Cb(d7, g7), Object.freeze(g7), d7 = g7);
+        Hb(b7);
+        f7 = null == d7 ? Fb : Ab([]);
+        if (null != d7) {
+          g7 = !!d7.length;
+          for (a15 = 0; a15 < d7.length; a15++) {
+            var h7 = d7[a15];
+            g7 = g7 && !(Q4(h7.o) & 2);
+            f7[a15] = h7.o;
           }
-          g5 = (g5 ? 8 : 0) | 1;
-          a14 = Q4(f6);
-          (a14 & g5) !== g5 && (Object.isFrozen(f6) && (f6 = Array.prototype.slice.call(f6)), R3(f6, a14 | g5));
-          b6.h || (b6.h = {});
-          b6.h[c6] = d6;
-        } else b6.h && (b6.h[c6] = void 0);
-        Kb(b6, c6, f6, e6);
-      } else U3(b6, c6, Yb(d6, g5, f6), e6);
+          g7 = (g7 ? 8 : 0) | 1;
+          a15 = Q4(f7);
+          (a15 & g7) !== g7 && (Object.isFrozen(f7) && (f7 = Array.prototype.slice.call(f7)), R4(f7, a15 | g7));
+          b7.h || (b7.h = {});
+          b7.h[c7] = d7;
+        } else b7.h && (b7.h[c7] = void 0);
+        Kb(b7, c7, f7, e7);
+      } else U4(b7, c7, Yb(d7, g7, f7), e7);
     }
-    function Zb(a14) {
-      if (Q4(a14.o) & 2) return a14;
-      a14 = Pb(a14, true);
-      P3(a14.o, 2);
-      return a14;
+    function Zb(a15) {
+      if (Q4(a15.o) & 2) return a15;
+      a15 = Pb(a15, true);
+      P4(a15.o, 2);
+      return a15;
     }
-    function Pb(a14, b6) {
-      var c6 = a14.o, d6 = [];
-      P3(d6, 16);
-      var e6 = a14.constructor.h;
-      e6 && d6.push(e6);
-      e6 = a14.B;
-      if (e6) {
-        d6.length = c6.length;
-        d6.fill(void 0, d6.length, c6.length);
-        var g5 = {};
-        d6[d6.length - 1] = g5;
+    function Pb(a15, b7) {
+      var c7 = a15.o, d7 = [];
+      P4(d7, 16);
+      var e7 = a15.constructor.h;
+      e7 && d7.push(e7);
+      e7 = a15.B;
+      if (e7) {
+        d7.length = c7.length;
+        d7.fill(void 0, d7.length, c7.length);
+        var g7 = {};
+        d7[d7.length - 1] = g7;
       }
-      0 !== (Q4(c6) & 128) && Ib(d6);
-      b6 = b6 || a14.C() ? Cb : Bb;
-      g5 = a14.constructor;
-      Sb = d6;
-      d6 = new g5(d6);
+      0 !== (Q4(c7) & 128) && Ib(d7);
+      b7 = b7 || a15.C() ? Cb : Bb;
+      g7 = a15.constructor;
+      Sb = d7;
+      d7 = new g7(d7);
       Sb = void 0;
-      a14.R && (d6.R = a14.R.slice());
-      g5 = !!(Q4(c6) & 16);
-      for (var f6 = e6 ? c6.length - 1 : c6.length, h5 = 0; h5 < f6; h5++) $b(a14, d6, h5 - a14.G, c6[h5], false, g5, b6);
-      if (e6) for (var k5 in e6) $b(a14, d6, +k5, e6[k5], true, g5, b6);
-      return d6;
+      a15.R && (d7.R = a15.R.slice());
+      g7 = !!(Q4(c7) & 16);
+      for (var f7 = e7 ? c7.length - 1 : c7.length, h7 = 0; h7 < f7; h7++) $b(a15, d7, h7 - a15.G, c7[h7], false, g7, b7);
+      if (e7) for (var k6 in e7) $b(a15, d7, +k6, e7[k6], true, g7, b7);
+      return d7;
     }
-    function X3(a14, b6, c6) {
-      null == a14 && (a14 = Sb);
+    function X3(a15, b7, c7) {
+      null == a15 && (a15 = Sb);
       Sb = void 0;
-      var d6 = this.constructor.i || 0, e6 = 0 < d6, g5 = this.constructor.h, f6 = false;
-      if (null == a14) {
-        a14 = g5 ? [g5] : [];
-        var h5 = 48;
-        var k5 = true;
-        e6 && (d6 = 0, h5 |= 128);
-        R3(a14, h5);
+      var d7 = this.constructor.i || 0, e7 = 0 < d7, g7 = this.constructor.h, f7 = false;
+      if (null == a15) {
+        a15 = g7 ? [g7] : [];
+        var h7 = 48;
+        var k6 = true;
+        e7 && (d7 = 0, h7 |= 128);
+        R4(a15, h7);
       } else {
-        if (!Array.isArray(a14)) throw Error();
-        if (g5 && g5 !== a14[0]) throw Error();
-        var l5 = h5 = P3(a14, 0);
-        if (k5 = 0 !== (16 & l5)) (f6 = 0 !== (32 & l5)) || (l5 |= 32);
-        if (e6) if (128 & l5) d6 = 0;
+        if (!Array.isArray(a15)) throw Error();
+        if (g7 && g7 !== a15[0]) throw Error();
+        var l6 = h7 = P4(a15, 0);
+        if (k6 = 0 !== (16 & l6)) (f7 = 0 !== (32 & l6)) || (l6 |= 32);
+        if (e7) if (128 & l6) d7 = 0;
         else {
-          if (0 < a14.length) {
-            var m6 = a14[a14.length - 1];
+          if (0 < a15.length) {
+            var m6 = a15[a15.length - 1];
             if (Eb(m6) && "g" in m6) {
-              d6 = 0;
-              l5 |= 128;
+              d7 = 0;
+              l6 |= 128;
               delete m6.g;
-              var r5 = true, p6;
-              for (p6 in m6) {
-                r5 = false;
+              var r7 = true, p7;
+              for (p7 in m6) {
+                r7 = false;
                 break;
               }
-              r5 && a14.pop();
+              r7 && a15.pop();
             }
           }
         }
-        else if (128 & l5) throw Error();
-        h5 !== l5 && R3(a14, l5);
+        else if (128 & l6) throw Error();
+        h7 !== l6 && R4(a15, l6);
       }
-      this.G = (g5 ? 0 : -1) - d6;
+      this.G = (g7 ? 0 : -1) - d7;
       this.h = void 0;
-      this.o = a14;
+      this.o = a15;
       a: {
-        g5 = this.o.length;
-        d6 = g5 - 1;
-        if (g5 && (g5 = this.o[d6], Eb(g5))) {
-          this.B = g5;
-          this.i = d6 - this.G;
+        g7 = this.o.length;
+        d7 = g7 - 1;
+        if (g7 && (g7 = this.o[d7], Eb(g7))) {
+          this.B = g7;
+          this.i = d7 - this.G;
           break a;
         }
-        void 0 !== b6 && -1 < b6 ? (this.i = Math.max(b6, d6 + 1 - this.G), this.B = void 0) : this.i = Number.MAX_VALUE;
+        void 0 !== b7 && -1 < b7 ? (this.i = Math.max(b7, d7 + 1 - this.G), this.B = void 0) : this.i = Number.MAX_VALUE;
       }
-      if (!e6 && this.B && "g" in this.B) throw Error('Unexpected "g" flag in sparse object of message that is not a group type.');
-      if (c6) {
-        b6 = k5 && !f6 && true;
-        e6 = this.i;
-        var n4;
-        for (k5 = 0; k5 < c6.length; k5++) f6 = c6[k5], f6 < e6 ? (f6 += this.G, (d6 = a14[f6]) ? ac2(d6, b6) : a14[f6] = Fb) : (n4 || (n4 = Jb(this)), (d6 = n4[f6]) ? ac2(d6, b6) : n4[f6] = Fb);
+      if (!e7 && this.B && "g" in this.B) throw Error('Unexpected "g" flag in sparse object of message that is not a group type.');
+      if (c7) {
+        b7 = k6 && !f7 && true;
+        e7 = this.i;
+        var n6;
+        for (k6 = 0; k6 < c7.length; k6++) f7 = c7[k6], f7 < e7 ? (f7 += this.G, (d7 = a15[f7]) ? ac3(d7, b7) : a15[f7] = Fb) : (n6 || (n6 = Jb(this)), (d7 = n6[f7]) ? ac3(d7, b7) : n6[f7] = Fb);
       }
     }
     X3.prototype.toJSON = function() {
@@ -1188,601 +1188,601 @@ function requireSelfie_segmentation() {
     X3.prototype.C = function() {
       return !!(Q4(this.o) & 2);
     };
-    function ac2(a14, b6) {
-      if (Array.isArray(a14)) {
-        var c6 = Q4(a14), d6 = 1;
-        !b6 || c6 & 2 || (d6 |= 16);
-        (c6 & d6) !== d6 && R3(a14, c6 | d6);
+    function ac3(a15, b7) {
+      if (Array.isArray(a15)) {
+        var c7 = Q4(a15), d7 = 1;
+        !b7 || c7 & 2 || (d7 |= 16);
+        (c7 & d7) !== d7 && R4(a15, c7 | d7);
       }
     }
     X3.prototype.ja = Db;
     X3.prototype.toString = function() {
       return this.o.toString();
     };
-    function bc(a14, b6, c6) {
-      if (c6) {
-        var d6 = {}, e6;
-        for (e6 in c6) {
-          var g5 = c6[e6], f6 = g5.ra;
-          f6 || (d6.J = g5.xa || g5.oa.W, g5.ia ? (d6.aa = cc(g5.ia), f6 = /* @__PURE__ */ (function(h5) {
-            return function(k5, l5, m6) {
-              return h5.J(k5, l5, m6, h5.aa);
+    function bc(a15, b7, c7) {
+      if (c7) {
+        var d7 = {}, e7;
+        for (e7 in c7) {
+          var g7 = c7[e7], f7 = g7.ra;
+          f7 || (d7.J = g7.xa || g7.oa.W, g7.ia ? (d7.aa = cc(g7.ia), f7 = /* @__PURE__ */ (function(h7) {
+            return function(k6, l6, m6) {
+              return h7.J(k6, l6, m6, h7.aa);
             };
-          })(d6)) : g5.ka ? (d6.Z = dc(g5.da.P, g5.ka), f6 = /* @__PURE__ */ (function(h5) {
-            return function(k5, l5, m6) {
-              return h5.J(k5, l5, m6, h5.Z);
+          })(d7)) : g7.ka ? (d7.Z = dc(g7.da.P, g7.ka), f7 = /* @__PURE__ */ (function(h7) {
+            return function(k6, l6, m6) {
+              return h7.J(k6, l6, m6, h7.Z);
             };
-          })(d6)) : f6 = d6.J, g5.ra = f6);
-          f6(b6, a14, g5.da);
-          d6 = { J: d6.J, aa: d6.aa, Z: d6.Z };
+          })(d7)) : f7 = d7.J, g7.ra = f7);
+          f7(b7, a15, g7.da);
+          d7 = { J: d7.J, aa: d7.aa, Z: d7.Z };
         }
       }
-      yb(b6, a14);
+      yb(b7, a15);
     }
     var ec = Symbol();
-    function fc(a14, b6, c6) {
-      return a14[ec] || (a14[ec] = function(d6, e6) {
-        return b6(d6, e6, c6);
+    function fc(a15, b7, c7) {
+      return a15[ec] || (a15[ec] = function(d7, e7) {
+        return b7(d7, e7, c7);
       });
     }
-    function gc(a14) {
-      var b6 = a14[ec];
-      if (!b6) {
-        var c6 = hc(a14);
-        b6 = function(d6, e6) {
-          return ic(d6, e6, c6);
+    function gc(a15) {
+      var b7 = a15[ec];
+      if (!b7) {
+        var c7 = hc(a15);
+        b7 = function(d7, e7) {
+          return ic(d7, e7, c7);
         };
-        a14[ec] = b6;
+        a15[ec] = b7;
       }
-      return b6;
+      return b7;
     }
-    function jc(a14) {
-      var b6 = a14.ia;
-      if (b6) return gc(b6);
-      if (b6 = a14.wa) return fc(a14.da.P, b6, a14.ka);
+    function jc(a15) {
+      var b7 = a15.ia;
+      if (b7) return gc(b7);
+      if (b7 = a15.wa) return fc(a15.da.P, b7, a15.ka);
     }
-    function kc(a14) {
-      var b6 = jc(a14), c6 = a14.da, d6 = a14.oa.U;
-      return b6 ? function(e6, g5) {
-        return d6(e6, g5, c6, b6);
-      } : function(e6, g5) {
-        return d6(e6, g5, c6);
+    function kc(a15) {
+      var b7 = jc(a15), c7 = a15.da, d7 = a15.oa.U;
+      return b7 ? function(e7, g7) {
+        return d7(e7, g7, c7, b7);
+      } : function(e7, g7) {
+        return d7(e7, g7, c7);
       };
     }
-    function lc(a14, b6) {
-      var c6 = a14[b6];
-      "function" == typeof c6 && 0 === c6.length && (c6 = c6(), a14[b6] = c6);
-      return Array.isArray(c6) && (mc in c6 || nc in c6 || 0 < c6.length && "function" == typeof c6[0]) ? c6 : void 0;
+    function lc(a15, b7) {
+      var c7 = a15[b7];
+      "function" == typeof c7 && 0 === c7.length && (c7 = c7(), a15[b7] = c7);
+      return Array.isArray(c7) && (mc in c7 || nc in c7 || 0 < c7.length && "function" == typeof c7[0]) ? c7 : void 0;
     }
-    function oc(a14, b6, c6, d6, e6, g5) {
-      b6.P = a14[0];
-      var f6 = 1;
-      if (a14.length > f6 && "number" !== typeof a14[f6]) {
-        var h5 = a14[f6++];
-        c6(b6, h5);
+    function oc(a15, b7, c7, d7, e7, g7) {
+      b7.P = a15[0];
+      var f7 = 1;
+      if (a15.length > f7 && "number" !== typeof a15[f7]) {
+        var h7 = a15[f7++];
+        c7(b7, h7);
       }
-      for (; f6 < a14.length; ) {
-        c6 = a14[f6++];
-        for (var k5 = f6 + 1; k5 < a14.length && "number" !== typeof a14[k5]; ) k5++;
-        h5 = a14[f6++];
-        k5 -= f6;
-        switch (k5) {
+      for (; f7 < a15.length; ) {
+        c7 = a15[f7++];
+        for (var k6 = f7 + 1; k6 < a15.length && "number" !== typeof a15[k6]; ) k6++;
+        h7 = a15[f7++];
+        k6 -= f7;
+        switch (k6) {
           case 0:
-            d6(b6, c6, h5);
+            d7(b7, c7, h7);
             break;
           case 1:
-            (k5 = lc(a14, f6)) ? (f6++, e6(b6, c6, h5, k5)) : d6(b6, c6, h5, a14[f6++]);
+            (k6 = lc(a15, f7)) ? (f7++, e7(b7, c7, h7, k6)) : d7(b7, c7, h7, a15[f7++]);
             break;
           case 2:
-            k5 = f6++;
-            k5 = lc(a14, k5);
-            e6(b6, c6, h5, k5, a14[f6++]);
+            k6 = f7++;
+            k6 = lc(a15, k6);
+            e7(b7, c7, h7, k6, a15[f7++]);
             break;
           case 3:
-            g5(b6, c6, h5, a14[f6++], a14[f6++], a14[f6++]);
+            g7(b7, c7, h7, a15[f7++], a15[f7++], a15[f7++]);
             break;
           case 4:
-            g5(b6, c6, h5, a14[f6++], a14[f6++], a14[f6++], a14[f6++]);
+            g7(b7, c7, h7, a15[f7++], a15[f7++], a15[f7++], a15[f7++]);
             break;
           default:
-            throw Error("unexpected number of binary field arguments: " + k5);
+            throw Error("unexpected number of binary field arguments: " + k6);
         }
       }
-      return b6;
+      return b7;
     }
     var pc = Symbol();
-    function cc(a14) {
-      var b6 = a14[pc];
-      if (!b6) {
-        var c6 = qc(a14);
-        b6 = function(d6, e6) {
-          return rc(d6, e6, c6);
+    function cc(a15) {
+      var b7 = a15[pc];
+      if (!b7) {
+        var c7 = qc(a15);
+        b7 = function(d7, e7) {
+          return rc(d7, e7, c7);
         };
-        a14[pc] = b6;
+        a15[pc] = b7;
       }
-      return b6;
+      return b7;
     }
-    function dc(a14, b6) {
-      var c6 = a14[pc];
-      c6 || (c6 = function(d6, e6) {
-        return bc(d6, e6, b6);
-      }, a14[pc] = c6);
-      return c6;
+    function dc(a15, b7) {
+      var c7 = a15[pc];
+      c7 || (c7 = function(d7, e7) {
+        return bc(d7, e7, b7);
+      }, a15[pc] = c7);
+      return c7;
     }
     var nc = Symbol();
-    function sc(a14, b6) {
-      a14.push(b6);
+    function sc(a15, b7) {
+      a15.push(b7);
     }
-    function tc(a14, b6, c6) {
-      a14.push(b6, c6.W);
+    function tc(a15, b7, c7) {
+      a15.push(b7, c7.W);
     }
-    function uc(a14, b6, c6, d6) {
-      var e6 = cc(d6), g5 = qc(d6).P, f6 = c6.W;
-      a14.push(b6, function(h5, k5, l5) {
-        return f6(h5, k5, l5, g5, e6);
+    function uc(a15, b7, c7, d7) {
+      var e7 = cc(d7), g7 = qc(d7).P, f7 = c7.W;
+      a15.push(b7, function(h7, k6, l6) {
+        return f7(h7, k6, l6, g7, e7);
       });
     }
-    function vc(a14, b6, c6, d6, e6, g5) {
-      var f6 = dc(d6, g5), h5 = c6.W;
-      a14.push(b6, function(k5, l5, m6) {
-        return h5(k5, l5, m6, d6, f6);
+    function vc(a15, b7, c7, d7, e7, g7) {
+      var f7 = dc(d7, g7), h7 = c7.W;
+      a15.push(b7, function(k6, l6, m6) {
+        return h7(k6, l6, m6, d7, f7);
       });
     }
-    function qc(a14) {
-      var b6 = a14[nc];
-      if (b6) return b6;
-      b6 = oc(a14, a14[nc] = [], sc, tc, uc, vc);
-      mc in a14 && nc in a14 && (a14.length = 0);
-      return b6;
+    function qc(a15) {
+      var b7 = a15[nc];
+      if (b7) return b7;
+      b7 = oc(a15, a15[nc] = [], sc, tc, uc, vc);
+      mc in a15 && nc in a15 && (a15.length = 0);
+      return b7;
     }
     var mc = Symbol();
-    function wc(a14, b6) {
-      a14[0] = b6;
+    function wc(a15, b7) {
+      a15[0] = b7;
     }
-    function xc(a14, b6, c6, d6) {
-      var e6 = c6.U;
-      a14[b6] = d6 ? function(g5, f6, h5) {
-        return e6(g5, f6, h5, d6);
-      } : e6;
+    function xc(a15, b7, c7, d7) {
+      var e7 = c7.U;
+      a15[b7] = d7 ? function(g7, f7, h7) {
+        return e7(g7, f7, h7, d7);
+      } : e7;
     }
-    function yc(a14, b6, c6, d6, e6) {
-      var g5 = c6.U, f6 = gc(d6), h5 = hc(d6).P;
-      a14[b6] = function(k5, l5, m6) {
-        return g5(k5, l5, m6, h5, f6, e6);
+    function yc(a15, b7, c7, d7, e7) {
+      var g7 = c7.U, f7 = gc(d7), h7 = hc(d7).P;
+      a15[b7] = function(k6, l6, m6) {
+        return g7(k6, l6, m6, h7, f7, e7);
       };
     }
-    function zc(a14, b6, c6, d6, e6, g5, f6) {
-      var h5 = c6.U, k5 = fc(d6, e6, g5);
-      a14[b6] = function(l5, m6, r5) {
-        return h5(l5, m6, r5, d6, k5, f6);
+    function zc(a15, b7, c7, d7, e7, g7, f7) {
+      var h7 = c7.U, k6 = fc(d7, e7, g7);
+      a15[b7] = function(l6, m6, r7) {
+        return h7(l6, m6, r7, d7, k6, f7);
       };
     }
-    function hc(a14) {
-      var b6 = a14[mc];
-      if (b6) return b6;
-      b6 = oc(a14, a14[mc] = {}, wc, xc, yc, zc);
-      mc in a14 && nc in a14 && (a14.length = 0);
-      return b6;
+    function hc(a15) {
+      var b7 = a15[mc];
+      if (b7) return b7;
+      b7 = oc(a15, a15[mc] = {}, wc, xc, yc, zc);
+      mc in a15 && nc in a15 && (a15.length = 0);
+      return b7;
     }
-    function ic(a14, b6, c6) {
-      for (; ub(b6) && 4 != b6.i; ) {
-        var d6 = b6.l, e6 = c6[d6];
-        if (!e6) {
-          var g5 = c6[0];
-          g5 && (g5 = g5[d6]) && (e6 = c6[d6] = kc(g5));
+    function ic(a15, b7, c7) {
+      for (; ub(b7) && 4 != b7.i; ) {
+        var d7 = b7.l, e7 = c7[d7];
+        if (!e7) {
+          var g7 = c7[0];
+          g7 && (g7 = g7[d7]) && (e7 = c7[d7] = kc(g7));
         }
-        if (!e6 || !e6(b6, a14, d6)) {
-          e6 = b6;
-          d6 = a14;
-          g5 = e6.j;
-          vb(e6);
-          var f6 = e6;
-          if (!f6.ca) {
-            e6 = f6.h.h - g5;
-            f6.h.h = g5;
-            f6 = f6.h;
-            if (0 == e6) e6 = jb();
+        if (!e7 || !e7(b7, a15, d7)) {
+          e7 = b7;
+          d7 = a15;
+          g7 = e7.j;
+          vb(e7);
+          var f7 = e7;
+          if (!f7.ca) {
+            e7 = f7.h.h - g7;
+            f7.h.h = g7;
+            f7 = f7.h;
+            if (0 == e7) e7 = jb();
             else {
-              g5 = pb(f6, e6);
-              if (f6.S && f6.m) e6 = f6.i.subarray(g5, g5 + e6);
+              g7 = pb(f7, e7);
+              if (f7.S && f7.m) e7 = f7.i.subarray(g7, g7 + e7);
               else {
-                f6 = f6.i;
-                var h5 = g5;
-                e6 = g5 + e6;
-                e6 = h5 === e6 ? Pa() : Ra ? f6.slice(h5, e6) : new Uint8Array(f6.subarray(h5, e6));
+                f7 = f7.i;
+                var h7 = g7;
+                e7 = g7 + e7;
+                e7 = h7 === e7 ? Pa() : Ra ? f7.slice(h7, e7) : new Uint8Array(f7.subarray(h7, e7));
               }
-              e6 = 0 == e6.length ? jb() : new ib(e6, Qa);
+              e7 = 0 == e7.length ? jb() : new ib(e7, Qa);
             }
-            (g5 = d6.R) ? g5.push(e6) : d6.R = [e6];
+            (g7 = d7.R) ? g7.push(e7) : d7.R = [e7];
           }
         }
       }
-      return a14;
+      return a15;
     }
-    function rc(a14, b6, c6) {
-      for (var d6 = c6.length, e6 = 1 == d6 % 2, g5 = e6 ? 1 : 0; g5 < d6; g5 += 2) (0, c6[g5 + 1])(b6, a14, c6[g5]);
-      bc(a14, b6, e6 ? c6[0] : void 0);
+    function rc(a15, b7, c7) {
+      for (var d7 = c7.length, e7 = 1 == d7 % 2, g7 = e7 ? 1 : 0; g7 < d7; g7 += 2) (0, c7[g7 + 1])(b7, a15, c7[g7]);
+      bc(a15, b7, e7 ? c7[0] : void 0);
     }
-    function Ac(a14, b6) {
-      return { U: a14, W: b6 };
+    function Ac(a15, b7) {
+      return { U: a15, W: b7 };
     }
-    var Y3 = Ac(function(a14, b6, c6) {
-      if (5 !== a14.i) return false;
-      a14 = a14.h;
-      var d6 = a14.i, e6 = a14.h, g5 = d6[e6];
-      var f6 = d6[e6 + 1];
-      var h5 = d6[e6 + 2];
-      d6 = d6[e6 + 3];
-      L3(a14, a14.h + 4);
-      f6 = (g5 << 0 | f6 << 8 | h5 << 16 | d6 << 24) >>> 0;
-      a14 = 2 * (f6 >> 31) + 1;
-      g5 = f6 >>> 23 & 255;
-      f6 &= 8388607;
-      U3(b6, c6, 255 == g5 ? f6 ? NaN : Infinity * a14 : 0 == g5 ? a14 * Math.pow(2, -149) * f6 : a14 * Math.pow(2, g5 - 150) * (f6 + Math.pow(2, 23)));
+    var Y3 = Ac(function(a15, b7, c7) {
+      if (5 !== a15.i) return false;
+      a15 = a15.h;
+      var d7 = a15.i, e7 = a15.h, g7 = d7[e7];
+      var f7 = d7[e7 + 1];
+      var h7 = d7[e7 + 2];
+      d7 = d7[e7 + 3];
+      L4(a15, a15.h + 4);
+      f7 = (g7 << 0 | f7 << 8 | h7 << 16 | d7 << 24) >>> 0;
+      a15 = 2 * (f7 >> 31) + 1;
+      g7 = f7 >>> 23 & 255;
+      f7 &= 8388607;
+      U4(b7, c7, 255 == g7 ? f7 ? NaN : Infinity * a15 : 0 == g7 ? a15 * Math.pow(2, -149) * f7 : a15 * Math.pow(2, g7 - 150) * (f7 + Math.pow(2, 23)));
       return true;
-    }, function(a14, b6, c6) {
-      b6 = Mb(b6, c6);
-      if (null != b6) {
-        M3(a14.h, 8 * c6 + 5);
-        a14 = a14.h;
-        var d6 = +b6;
-        0 === d6 ? 0 < 1 / d6 ? G3 = H3 = 0 : (H3 = 0, G3 = 2147483648) : isNaN(d6) ? (H3 = 0, G3 = 2147483647) : (d6 = (c6 = 0 > d6 ? -2147483648 : 0) ? -d6 : d6, 34028234663852886e22 < d6 ? (H3 = 0, G3 = (c6 | 2139095040) >>> 0) : 11754943508222875e-54 > d6 ? (d6 = Math.round(d6 / Math.pow(2, -149)), H3 = 0, G3 = (c6 | d6) >>> 0) : (b6 = Math.floor(Math.log(d6) / Math.LN2), d6 *= Math.pow(2, -b6), d6 = Math.round(8388608 * d6), 16777216 <= d6 && ++b6, H3 = 0, G3 = (c6 | b6 + 127 << 23 | d6 & 8388607) >>> 0));
-        c6 = G3;
-        a14.h.push(c6 >>> 0 & 255);
-        a14.h.push(c6 >>> 8 & 255);
-        a14.h.push(c6 >>> 16 & 255);
-        a14.h.push(c6 >>> 24 & 255);
+    }, function(a15, b7, c7) {
+      b7 = Mb(b7, c7);
+      if (null != b7) {
+        M5(a15.h, 8 * c7 + 5);
+        a15 = a15.h;
+        var d7 = +b7;
+        0 === d7 ? 0 < 1 / d7 ? G4 = H4 = 0 : (H4 = 0, G4 = 2147483648) : isNaN(d7) ? (H4 = 0, G4 = 2147483647) : (d7 = (c7 = 0 > d7 ? -2147483648 : 0) ? -d7 : d7, 34028234663852886e22 < d7 ? (H4 = 0, G4 = (c7 | 2139095040) >>> 0) : 11754943508222875e-54 > d7 ? (d7 = Math.round(d7 / Math.pow(2, -149)), H4 = 0, G4 = (c7 | d7) >>> 0) : (b7 = Math.floor(Math.log(d7) / Math.LN2), d7 *= Math.pow(2, -b7), d7 = Math.round(8388608 * d7), 16777216 <= d7 && ++b7, H4 = 0, G4 = (c7 | b7 + 127 << 23 | d7 & 8388607) >>> 0));
+        c7 = G4;
+        a15.h.push(c7 >>> 0 & 255);
+        a15.h.push(c7 >>> 8 & 255);
+        a15.h.push(c7 >>> 16 & 255);
+        a15.h.push(c7 >>> 24 & 255);
       }
-    }), Bc = Ac(function(a14, b6, c6) {
-      if (0 !== a14.i) return false;
-      var d6 = a14.h, e6 = 0, g5 = a14 = 0, f6 = d6.i, h5 = d6.h;
+    }), Bc = Ac(function(a15, b7, c7) {
+      if (0 !== a15.i) return false;
+      var d7 = a15.h, e7 = 0, g7 = a15 = 0, f7 = d7.i, h7 = d7.h;
       do {
-        var k5 = f6[h5++];
-        e6 |= (k5 & 127) << g5;
-        g5 += 7;
-      } while (32 > g5 && k5 & 128);
-      32 < g5 && (a14 |= (k5 & 127) >> 4);
-      for (g5 = 3; 32 > g5 && k5 & 128; g5 += 7) k5 = f6[h5++], a14 |= (k5 & 127) << g5;
-      L3(
-        d6,
-        h5
+        var k6 = f7[h7++];
+        e7 |= (k6 & 127) << g7;
+        g7 += 7;
+      } while (32 > g7 && k6 & 128);
+      32 < g7 && (a15 |= (k6 & 127) >> 4);
+      for (g7 = 3; 32 > g7 && k6 & 128; g7 += 7) k6 = f7[h7++], a15 |= (k6 & 127) << g7;
+      L4(
+        d7,
+        h7
       );
-      if (128 > k5) {
-        d6 = e6 >>> 0;
-        k5 = a14 >>> 0;
-        if (a14 = k5 & 2147483648) d6 = ~d6 + 1 >>> 0, k5 = ~k5 >>> 0, 0 == d6 && (k5 = k5 + 1 >>> 0);
-        d6 = 4294967296 * k5 + (d6 >>> 0);
+      if (128 > k6) {
+        d7 = e7 >>> 0;
+        k6 = a15 >>> 0;
+        if (a15 = k6 & 2147483648) d7 = ~d7 + 1 >>> 0, k6 = ~k6 >>> 0, 0 == d7 && (k6 = k6 + 1 >>> 0);
+        d7 = 4294967296 * k6 + (d7 >>> 0);
       } else throw Za();
-      U3(b6, c6, a14 ? -d6 : d6);
+      U4(b7, c7, a15 ? -d7 : d7);
       return true;
-    }, function(a14, b6, c6) {
-      b6 = S3(b6, c6);
-      null != b6 && ("string" === typeof b6 && Wa(b6), null != b6 && (M3(a14.h, 8 * c6), "number" === typeof b6 ? (a14 = a14.h, Sa(b6), sb(a14, G3, H3)) : (c6 = Wa(b6), sb(a14.h, c6.i, c6.h))));
-    }), Cc = Ac(function(a14, b6, c6) {
-      if (0 !== a14.i) return false;
-      U3(b6, c6, ob(a14.h));
+    }, function(a15, b7, c7) {
+      b7 = S4(b7, c7);
+      null != b7 && ("string" === typeof b7 && Wa(b7), null != b7 && (M5(a15.h, 8 * c7), "number" === typeof b7 ? (a15 = a15.h, Sa(b7), sb(a15, G4, H4)) : (c7 = Wa(b7), sb(a15.h, c7.i, c7.h))));
+    }), Cc = Ac(function(a15, b7, c7) {
+      if (0 !== a15.i) return false;
+      U4(b7, c7, ob(a15.h));
       return true;
-    }, function(a14, b6, c6) {
-      b6 = S3(b6, c6);
-      if (null != b6 && null != b6) if (M3(a14.h, 8 * c6), a14 = a14.h, c6 = b6, 0 <= c6) M3(a14, c6);
+    }, function(a15, b7, c7) {
+      b7 = S4(b7, c7);
+      if (null != b7 && null != b7) if (M5(a15.h, 8 * c7), a15 = a15.h, c7 = b7, 0 <= c7) M5(a15, c7);
       else {
-        for (b6 = 0; 9 > b6; b6++) a14.h.push(c6 & 127 | 128), c6 >>= 7;
-        a14.h.push(1);
+        for (b7 = 0; 9 > b7; b7++) a15.h.push(c7 & 127 | 128), c7 >>= 7;
+        a15.h.push(1);
       }
-    }), Dc = Ac(function(a14, b6, c6) {
-      if (2 !== a14.i) return false;
-      var d6 = ob(a14.h) >>> 0;
-      a14 = a14.h;
-      var e6 = pb(a14, d6);
-      a14 = a14.i;
+    }), Dc = Ac(function(a15, b7, c7) {
+      if (2 !== a15.i) return false;
+      var d7 = ob(a15.h) >>> 0;
+      a15 = a15.h;
+      var e7 = pb(a15, d7);
+      a15 = a15.i;
       if (db) {
-        var g5 = a14, f6;
-        (f6 = cb) || (f6 = cb = new TextDecoder("utf-8", { fatal: true }));
-        a14 = e6 + d6;
-        g5 = 0 === e6 && a14 === g5.length ? g5 : g5.subarray(e6, a14);
+        var g7 = a15, f7;
+        (f7 = cb) || (f7 = cb = new TextDecoder("utf-8", { fatal: true }));
+        a15 = e7 + d7;
+        g7 = 0 === e7 && a15 === g7.length ? g7 : g7.subarray(e7, a15);
         try {
-          var h5 = f6.decode(g5);
-        } catch (r5) {
+          var h7 = f7.decode(g7);
+        } catch (r7) {
           if (void 0 === bb) {
             try {
-              f6.decode(new Uint8Array([128]));
-            } catch (p6) {
+              f7.decode(new Uint8Array([128]));
+            } catch (p7) {
             }
             try {
-              f6.decode(new Uint8Array([97])), bb = true;
-            } catch (p6) {
+              f7.decode(new Uint8Array([97])), bb = true;
+            } catch (p7) {
               bb = false;
             }
           }
           !bb && (cb = void 0);
-          throw r5;
+          throw r7;
         }
       } else {
-        h5 = e6;
-        d6 = h5 + d6;
-        e6 = [];
-        for (var k5 = null, l5, m6; h5 < d6; ) l5 = a14[h5++], 128 > l5 ? e6.push(l5) : 224 > l5 ? h5 >= d6 ? K3() : (m6 = a14[h5++], 194 > l5 || 128 !== (m6 & 192) ? (h5--, K3()) : e6.push((l5 & 31) << 6 | m6 & 63)) : 240 > l5 ? h5 >= d6 - 1 ? K3() : (m6 = a14[h5++], 128 !== (m6 & 192) || 224 === l5 && 160 > m6 || 237 === l5 && 160 <= m6 || 128 !== ((g5 = a14[h5++]) & 192) ? (h5--, K3()) : e6.push((l5 & 15) << 12 | (m6 & 63) << 6 | g5 & 63)) : 244 >= l5 ? h5 >= d6 - 2 ? K3() : (m6 = a14[h5++], 128 !== (m6 & 192) || 0 !== (l5 << 28) + (m6 - 144) >> 30 || 128 !== ((g5 = a14[h5++]) & 192) || 128 !== ((f6 = a14[h5++]) & 192) ? (h5--, K3()) : (l5 = (l5 & 7) << 18 | (m6 & 63) << 12 | (g5 & 63) << 6 | f6 & 63, l5 -= 65536, e6.push((l5 >> 10 & 1023) + 55296, (l5 & 1023) + 56320))) : K3(), 8192 <= e6.length && (k5 = ab2(k5, e6), e6.length = 0);
-        h5 = ab2(k5, e6);
+        h7 = e7;
+        d7 = h7 + d7;
+        e7 = [];
+        for (var k6 = null, l6, m6; h7 < d7; ) l6 = a15[h7++], 128 > l6 ? e7.push(l6) : 224 > l6 ? h7 >= d7 ? K4() : (m6 = a15[h7++], 194 > l6 || 128 !== (m6 & 192) ? (h7--, K4()) : e7.push((l6 & 31) << 6 | m6 & 63)) : 240 > l6 ? h7 >= d7 - 1 ? K4() : (m6 = a15[h7++], 128 !== (m6 & 192) || 224 === l6 && 160 > m6 || 237 === l6 && 160 <= m6 || 128 !== ((g7 = a15[h7++]) & 192) ? (h7--, K4()) : e7.push((l6 & 15) << 12 | (m6 & 63) << 6 | g7 & 63)) : 244 >= l6 ? h7 >= d7 - 2 ? K4() : (m6 = a15[h7++], 128 !== (m6 & 192) || 0 !== (l6 << 28) + (m6 - 144) >> 30 || 128 !== ((g7 = a15[h7++]) & 192) || 128 !== ((f7 = a15[h7++]) & 192) ? (h7--, K4()) : (l6 = (l6 & 7) << 18 | (m6 & 63) << 12 | (g7 & 63) << 6 | f7 & 63, l6 -= 65536, e7.push((l6 >> 10 & 1023) + 55296, (l6 & 1023) + 56320))) : K4(), 8192 <= e7.length && (k6 = ab3(k6, e7), e7.length = 0);
+        h7 = ab3(k6, e7);
       }
-      U3(b6, c6, h5);
+      U4(b7, c7, h7);
       return true;
-    }, function(a14, b6, c6) {
-      b6 = S3(b6, c6);
-      if (null != b6) {
-        var d6 = false;
-        d6 = void 0 === d6 ? false : d6;
+    }, function(a15, b7, c7) {
+      b7 = S4(b7, c7);
+      if (null != b7) {
+        var d7 = false;
+        d7 = void 0 === d7 ? false : d7;
         if (fb) {
-          if (d6 && /(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])/.test(b6)) throw Error("Found an unpaired surrogate");
-          b6 = (eb || (eb = new TextEncoder())).encode(b6);
+          if (d7 && /(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])/.test(b7)) throw Error("Found an unpaired surrogate");
+          b7 = (eb || (eb = new TextEncoder())).encode(b7);
         } else {
-          for (var e6 = 0, g5 = new Uint8Array(3 * b6.length), f6 = 0; f6 < b6.length; f6++) {
-            var h5 = b6.charCodeAt(f6);
-            if (128 > h5) g5[e6++] = h5;
+          for (var e7 = 0, g7 = new Uint8Array(3 * b7.length), f7 = 0; f7 < b7.length; f7++) {
+            var h7 = b7.charCodeAt(f7);
+            if (128 > h7) g7[e7++] = h7;
             else {
-              if (2048 > h5) g5[e6++] = h5 >> 6 | 192;
+              if (2048 > h7) g7[e7++] = h7 >> 6 | 192;
               else {
-                if (55296 <= h5 && 57343 >= h5) {
-                  if (56319 >= h5 && f6 < b6.length) {
-                    var k5 = b6.charCodeAt(++f6);
-                    if (56320 <= k5 && 57343 >= k5) {
-                      h5 = 1024 * (h5 - 55296) + k5 - 56320 + 65536;
-                      g5[e6++] = h5 >> 18 | 240;
-                      g5[e6++] = h5 >> 12 & 63 | 128;
-                      g5[e6++] = h5 >> 6 & 63 | 128;
-                      g5[e6++] = h5 & 63 | 128;
+                if (55296 <= h7 && 57343 >= h7) {
+                  if (56319 >= h7 && f7 < b7.length) {
+                    var k6 = b7.charCodeAt(++f7);
+                    if (56320 <= k6 && 57343 >= k6) {
+                      h7 = 1024 * (h7 - 55296) + k6 - 56320 + 65536;
+                      g7[e7++] = h7 >> 18 | 240;
+                      g7[e7++] = h7 >> 12 & 63 | 128;
+                      g7[e7++] = h7 >> 6 & 63 | 128;
+                      g7[e7++] = h7 & 63 | 128;
                       continue;
-                    } else f6--;
+                    } else f7--;
                   }
-                  if (d6) throw Error("Found an unpaired surrogate");
-                  h5 = 65533;
+                  if (d7) throw Error("Found an unpaired surrogate");
+                  h7 = 65533;
                 }
-                g5[e6++] = h5 >> 12 | 224;
-                g5[e6++] = h5 >> 6 & 63 | 128;
+                g7[e7++] = h7 >> 12 | 224;
+                g7[e7++] = h7 >> 6 & 63 | 128;
               }
-              g5[e6++] = h5 & 63 | 128;
+              g7[e7++] = h7 & 63 | 128;
             }
           }
-          b6 = e6 === g5.length ? g5 : g5.subarray(0, e6);
+          b7 = e7 === g7.length ? g7 : g7.subarray(0, e7);
         }
-        M3(a14.h, 8 * c6 + 2);
-        M3(a14.h, b6.length);
-        N3(a14, a14.h.end());
-        N3(a14, b6);
+        M5(a15.h, 8 * c7 + 2);
+        M5(a15.h, b7.length);
+        N4(a15, a15.h.end());
+        N4(a15, b7);
       }
-    }), Ec = Ac(function(a14, b6, c6, d6, e6) {
-      if (2 !== a14.i) return false;
-      b6 = Qb(b6, c6, d6);
-      c6 = a14.h.j;
-      d6 = ob(a14.h) >>> 0;
-      var g5 = a14.h.h + d6, f6 = g5 - c6;
-      0 >= f6 && (a14.h.j = g5, e6(b6, a14, void 0, void 0, void 0), f6 = g5 - a14.h.h);
-      if (f6) throw Error("Message parsing ended unexpectedly. Expected to read " + (d6 + " bytes, instead read " + (d6 - f6) + " bytes, either the data ended unexpectedly or the message misreported its own length"));
-      a14.h.h = g5;
-      a14.h.j = c6;
+    }), Ec = Ac(function(a15, b7, c7, d7, e7) {
+      if (2 !== a15.i) return false;
+      b7 = Qb(b7, c7, d7);
+      c7 = a15.h.j;
+      d7 = ob(a15.h) >>> 0;
+      var g7 = a15.h.h + d7, f7 = g7 - c7;
+      0 >= f7 && (a15.h.j = g7, e7(b7, a15, void 0, void 0, void 0), f7 = g7 - a15.h.h);
+      if (f7) throw Error("Message parsing ended unexpectedly. Expected to read " + (d7 + " bytes, instead read " + (d7 - f7) + " bytes, either the data ended unexpectedly or the message misreported its own length"));
+      a15.h.h = g7;
+      a15.h.j = c7;
       return true;
-    }, function(a14, b6, c6, d6, e6) {
-      b6 = Ob(b6, d6, c6);
-      if (null != b6) for (d6 = 0; d6 < b6.length; d6++) {
-        var g5 = a14;
-        M3(g5.h, 8 * c6 + 2);
-        var f6 = g5.h.end();
-        N3(g5, f6);
-        f6.push(g5.i);
-        g5 = f6;
-        e6(b6[d6], a14);
-        f6 = a14;
-        var h5 = g5.pop();
-        for (h5 = f6.i + f6.h.length() - h5; 127 < h5; ) g5.push(h5 & 127 | 128), h5 >>>= 7, f6.i++;
-        g5.push(h5);
-        f6.i++;
+    }, function(a15, b7, c7, d7, e7) {
+      b7 = Ob(b7, d7, c7);
+      if (null != b7) for (d7 = 0; d7 < b7.length; d7++) {
+        var g7 = a15;
+        M5(g7.h, 8 * c7 + 2);
+        var f7 = g7.h.end();
+        N4(g7, f7);
+        f7.push(g7.i);
+        g7 = f7;
+        e7(b7[d7], a15);
+        f7 = a15;
+        var h7 = g7.pop();
+        for (h7 = f7.i + f7.h.length() - h7; 127 < h7; ) g7.push(h7 & 127 | 128), h7 >>>= 7, f7.i++;
+        g7.push(h7);
+        f7.i++;
       }
     });
-    function Fc(a14) {
-      return function(b6, c6) {
+    function Fc(a15) {
+      return function(b7, c7) {
         a: {
           if (wb.length) {
-            var d6 = wb.pop();
-            d6.setOptions(c6);
-            nb(d6.h, b6, c6);
-            b6 = d6;
-          } else b6 = new tb(b6, c6);
+            var d7 = wb.pop();
+            d7.setOptions(c7);
+            nb(d7.h, b7, c7);
+            b7 = d7;
+          } else b7 = new tb(b7, c7);
           try {
-            var e6 = hc(a14);
-            var g5 = ic(new e6.P(), b6, e6);
+            var e7 = hc(a15);
+            var g7 = ic(new e7.P(), b7, e7);
             break a;
           } finally {
-            e6 = b6.h, e6.i = null, e6.m = false, e6.l = 0, e6.j = 0, e6.h = 0, e6.S = false, b6.l = -1, b6.i = -1, 100 > wb.length && wb.push(b6);
+            e7 = b7.h, e7.i = null, e7.m = false, e7.l = 0, e7.j = 0, e7.h = 0, e7.S = false, b7.l = -1, b7.i = -1, 100 > wb.length && wb.push(b7);
           }
-          g5 = void 0;
+          g7 = void 0;
         }
-        return g5;
+        return g7;
       };
     }
-    function Gc(a14) {
+    function Gc(a15) {
       return function() {
-        var b6 = new xb();
-        rc(this, b6, qc(a14));
-        N3(b6, b6.h.end());
-        for (var c6 = new Uint8Array(b6.i), d6 = b6.j, e6 = d6.length, g5 = 0, f6 = 0; f6 < e6; f6++) {
-          var h5 = d6[f6];
-          c6.set(h5, g5);
-          g5 += h5.length;
+        var b7 = new xb();
+        rc(this, b7, qc(a15));
+        N4(b7, b7.h.end());
+        for (var c7 = new Uint8Array(b7.i), d7 = b7.j, e7 = d7.length, g7 = 0, f7 = 0; f7 < e7; f7++) {
+          var h7 = d7[f7];
+          c7.set(h7, g7);
+          g7 += h7.length;
         }
-        b6.j = [c6];
-        return c6;
+        b7.j = [c7];
+        return c7;
       };
     }
-    function Z3(a14) {
-      X3.call(this, a14);
+    function Z3(a15) {
+      X3.call(this, a15);
     }
     na(Z3, X3);
     var Hc = [Z3, 1, Cc, 2, Y3, 3, Dc, 4, Dc];
     Z3.prototype.l = Gc(Hc);
-    function Ic(a14) {
-      X3.call(this, a14, -1, Jc);
+    function Ic(a15) {
+      X3.call(this, a15, -1, Jc);
     }
     na(Ic, X3);
-    Ic.prototype.addClassification = function(a14, b6) {
-      Qb(this, 1, Z3, a14, b6);
+    Ic.prototype.addClassification = function(a15, b7) {
+      Qb(this, 1, Z3, a15, b7);
       return this;
     };
     var Jc = [1], Kc = Fc([Ic, 1, Ec, Hc]);
-    function Lc(a14) {
-      X3.call(this, a14);
+    function Lc(a15) {
+      X3.call(this, a15);
     }
     na(Lc, X3);
     var Mc = [Lc, 1, Y3, 2, Y3, 3, Y3, 4, Y3, 5, Y3];
     Lc.prototype.l = Gc(Mc);
-    function Nc(a14) {
-      X3.call(this, a14, -1, Oc);
+    function Nc(a15) {
+      X3.call(this, a15, -1, Oc);
     }
     na(Nc, X3);
     var Oc = [1], Pc = Fc([Nc, 1, Ec, Mc]);
-    function Qc(a14) {
-      X3.call(this, a14);
+    function Qc(a15) {
+      X3.call(this, a15);
     }
     na(Qc, X3);
     var Rc = [Qc, 1, Y3, 2, Y3, 3, Y3, 4, Y3, 5, Y3, 6, Bc], Sc = Fc(Rc);
     Qc.prototype.l = Gc(Rc);
-    function Tc(a14, b6, c6) {
-      c6 = a14.createShader(0 === c6 ? a14.VERTEX_SHADER : a14.FRAGMENT_SHADER);
-      a14.shaderSource(c6, b6);
-      a14.compileShader(c6);
-      if (!a14.getShaderParameter(c6, a14.COMPILE_STATUS)) throw Error("Could not compile WebGL shader.\n\n" + a14.getShaderInfoLog(c6));
-      return c6;
+    function Tc(a15, b7, c7) {
+      c7 = a15.createShader(0 === c7 ? a15.VERTEX_SHADER : a15.FRAGMENT_SHADER);
+      a15.shaderSource(c7, b7);
+      a15.compileShader(c7);
+      if (!a15.getShaderParameter(c7, a15.COMPILE_STATUS)) throw Error("Could not compile WebGL shader.\n\n" + a15.getShaderInfoLog(c7));
+      return c7;
     }
-    function Uc(a14) {
-      return Ob(a14, Z3, 1).map(function(b6) {
-        var c6 = S3(b6, 1);
-        return { index: null == c6 ? 0 : c6, qa: W2(b6, 2), label: null != S3(b6, 3) ? Rb(S3(b6, 3), "") : void 0, displayName: null != S3(b6, 4) ? Rb(S3(b6, 4), "") : void 0 };
+    function Uc(a15) {
+      return Ob(a15, Z3, 1).map(function(b7) {
+        var c7 = S4(b7, 1);
+        return { index: null == c7 ? 0 : c7, qa: W4(b7, 2), label: null != S4(b7, 3) ? Rb(S4(b7, 3), "") : void 0, displayName: null != S4(b7, 4) ? Rb(S4(b7, 4), "") : void 0 };
       });
     }
-    function Vc(a14) {
-      return { x: W2(a14, 1), y: W2(a14, 2), z: W2(a14, 3), visibility: null != Mb(a14, 4) ? W2(a14, 4) : void 0 };
+    function Vc(a15) {
+      return { x: W4(a15, 1), y: W4(a15, 2), z: W4(a15, 3), visibility: null != Mb(a15, 4) ? W4(a15, 4) : void 0 };
     }
-    function Wc(a14, b6) {
-      this.i = a14;
-      this.h = b6;
+    function Wc(a15, b7) {
+      this.i = a15;
+      this.h = b7;
       this.m = 0;
     }
-    function Xc(a14, b6, c6) {
-      Yc(a14, b6);
-      if ("function" === typeof a14.h.canvas.transferToImageBitmap) return Promise.resolve(a14.h.canvas.transferToImageBitmap());
-      if (c6) return Promise.resolve(a14.h.canvas);
-      if ("function" === typeof createImageBitmap) return createImageBitmap(a14.h.canvas);
-      void 0 === a14.j && (a14.j = document.createElement("canvas"));
-      return new Promise(function(d6) {
-        a14.j.height = a14.h.canvas.height;
-        a14.j.width = a14.h.canvas.width;
-        a14.j.getContext("2d", {}).drawImage(a14.h.canvas, 0, 0, a14.h.canvas.width, a14.h.canvas.height);
-        d6(a14.j);
+    function Xc(a15, b7, c7) {
+      Yc(a15, b7);
+      if ("function" === typeof a15.h.canvas.transferToImageBitmap) return Promise.resolve(a15.h.canvas.transferToImageBitmap());
+      if (c7) return Promise.resolve(a15.h.canvas);
+      if ("function" === typeof createImageBitmap) return createImageBitmap(a15.h.canvas);
+      void 0 === a15.j && (a15.j = document.createElement("canvas"));
+      return new Promise(function(d7) {
+        a15.j.height = a15.h.canvas.height;
+        a15.j.width = a15.h.canvas.width;
+        a15.j.getContext("2d", {}).drawImage(a15.h.canvas, 0, 0, a15.h.canvas.width, a15.h.canvas.height);
+        d7(a15.j);
       });
     }
-    function Yc(a14, b6) {
-      var c6 = a14.h;
-      if (void 0 === a14.s) {
-        var d6 = Tc(c6, "\n  attribute vec2 aVertex;\n  attribute vec2 aTex;\n  varying vec2 vTex;\n  void main(void) {\n    gl_Position = vec4(aVertex, 0.0, 1.0);\n    vTex = aTex;\n  }", 0), e6 = Tc(c6, "\n  precision mediump float;\n  varying vec2 vTex;\n  uniform sampler2D sampler0;\n  void main(){\n    gl_FragColor = texture2D(sampler0, vTex);\n  }", 1), g5 = c6.createProgram();
-        c6.attachShader(g5, d6);
-        c6.attachShader(g5, e6);
-        c6.linkProgram(g5);
-        if (!c6.getProgramParameter(g5, c6.LINK_STATUS)) throw Error("Could not compile WebGL program.\n\n" + c6.getProgramInfoLog(g5));
-        d6 = a14.s = g5;
-        c6.useProgram(d6);
-        e6 = c6.getUniformLocation(d6, "sampler0");
-        a14.l = { O: c6.getAttribLocation(d6, "aVertex"), N: c6.getAttribLocation(d6, "aTex"), ya: e6 };
-        a14.v = c6.createBuffer();
-        c6.bindBuffer(c6.ARRAY_BUFFER, a14.v);
-        c6.enableVertexAttribArray(a14.l.O);
-        c6.vertexAttribPointer(a14.l.O, 2, c6.FLOAT, false, 0, 0);
-        c6.bufferData(c6.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), c6.STATIC_DRAW);
-        c6.bindBuffer(c6.ARRAY_BUFFER, null);
-        a14.u = c6.createBuffer();
-        c6.bindBuffer(c6.ARRAY_BUFFER, a14.u);
-        c6.enableVertexAttribArray(a14.l.N);
-        c6.vertexAttribPointer(
-          a14.l.N,
+    function Yc(a15, b7) {
+      var c7 = a15.h;
+      if (void 0 === a15.s) {
+        var d7 = Tc(c7, "\n  attribute vec2 aVertex;\n  attribute vec2 aTex;\n  varying vec2 vTex;\n  void main(void) {\n    gl_Position = vec4(aVertex, 0.0, 1.0);\n    vTex = aTex;\n  }", 0), e7 = Tc(c7, "\n  precision mediump float;\n  varying vec2 vTex;\n  uniform sampler2D sampler0;\n  void main(){\n    gl_FragColor = texture2D(sampler0, vTex);\n  }", 1), g7 = c7.createProgram();
+        c7.attachShader(g7, d7);
+        c7.attachShader(g7, e7);
+        c7.linkProgram(g7);
+        if (!c7.getProgramParameter(g7, c7.LINK_STATUS)) throw Error("Could not compile WebGL program.\n\n" + c7.getProgramInfoLog(g7));
+        d7 = a15.s = g7;
+        c7.useProgram(d7);
+        e7 = c7.getUniformLocation(d7, "sampler0");
+        a15.l = { O: c7.getAttribLocation(d7, "aVertex"), N: c7.getAttribLocation(d7, "aTex"), ya: e7 };
+        a15.v = c7.createBuffer();
+        c7.bindBuffer(c7.ARRAY_BUFFER, a15.v);
+        c7.enableVertexAttribArray(a15.l.O);
+        c7.vertexAttribPointer(a15.l.O, 2, c7.FLOAT, false, 0, 0);
+        c7.bufferData(c7.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), c7.STATIC_DRAW);
+        c7.bindBuffer(c7.ARRAY_BUFFER, null);
+        a15.u = c7.createBuffer();
+        c7.bindBuffer(c7.ARRAY_BUFFER, a15.u);
+        c7.enableVertexAttribArray(a15.l.N);
+        c7.vertexAttribPointer(
+          a15.l.N,
           2,
-          c6.FLOAT,
+          c7.FLOAT,
           false,
           0,
           0
         );
-        c6.bufferData(c6.ARRAY_BUFFER, new Float32Array([0, 1, 0, 0, 1, 0, 1, 1]), c6.STATIC_DRAW);
-        c6.bindBuffer(c6.ARRAY_BUFFER, null);
-        c6.uniform1i(e6, 0);
+        c7.bufferData(c7.ARRAY_BUFFER, new Float32Array([0, 1, 0, 0, 1, 0, 1, 1]), c7.STATIC_DRAW);
+        c7.bindBuffer(c7.ARRAY_BUFFER, null);
+        c7.uniform1i(e7, 0);
       }
-      d6 = a14.l;
-      c6.useProgram(a14.s);
-      c6.canvas.width = b6.width;
-      c6.canvas.height = b6.height;
-      c6.viewport(0, 0, b6.width, b6.height);
-      c6.activeTexture(c6.TEXTURE0);
-      a14.i.bindTexture2d(b6.glName);
-      c6.enableVertexAttribArray(d6.O);
-      c6.bindBuffer(c6.ARRAY_BUFFER, a14.v);
-      c6.vertexAttribPointer(d6.O, 2, c6.FLOAT, false, 0, 0);
-      c6.enableVertexAttribArray(d6.N);
-      c6.bindBuffer(c6.ARRAY_BUFFER, a14.u);
-      c6.vertexAttribPointer(
-        d6.N,
+      d7 = a15.l;
+      c7.useProgram(a15.s);
+      c7.canvas.width = b7.width;
+      c7.canvas.height = b7.height;
+      c7.viewport(0, 0, b7.width, b7.height);
+      c7.activeTexture(c7.TEXTURE0);
+      a15.i.bindTexture2d(b7.glName);
+      c7.enableVertexAttribArray(d7.O);
+      c7.bindBuffer(c7.ARRAY_BUFFER, a15.v);
+      c7.vertexAttribPointer(d7.O, 2, c7.FLOAT, false, 0, 0);
+      c7.enableVertexAttribArray(d7.N);
+      c7.bindBuffer(c7.ARRAY_BUFFER, a15.u);
+      c7.vertexAttribPointer(
+        d7.N,
         2,
-        c6.FLOAT,
+        c7.FLOAT,
         false,
         0,
         0
       );
-      c6.bindFramebuffer(c6.DRAW_FRAMEBUFFER ? c6.DRAW_FRAMEBUFFER : c6.FRAMEBUFFER, null);
-      c6.clearColor(0, 0, 0, 0);
-      c6.clear(c6.COLOR_BUFFER_BIT);
-      c6.colorMask(true, true, true, true);
-      c6.drawArrays(c6.TRIANGLE_FAN, 0, 4);
-      c6.disableVertexAttribArray(d6.O);
-      c6.disableVertexAttribArray(d6.N);
-      c6.bindBuffer(c6.ARRAY_BUFFER, null);
-      a14.i.bindTexture2d(0);
+      c7.bindFramebuffer(c7.DRAW_FRAMEBUFFER ? c7.DRAW_FRAMEBUFFER : c7.FRAMEBUFFER, null);
+      c7.clearColor(0, 0, 0, 0);
+      c7.clear(c7.COLOR_BUFFER_BIT);
+      c7.colorMask(true, true, true, true);
+      c7.drawArrays(c7.TRIANGLE_FAN, 0, 4);
+      c7.disableVertexAttribArray(d7.O);
+      c7.disableVertexAttribArray(d7.N);
+      c7.bindBuffer(c7.ARRAY_BUFFER, null);
+      a15.i.bindTexture2d(0);
     }
-    function Zc(a14) {
-      this.h = a14;
+    function Zc(a15) {
+      this.h = a15;
     }
     var $c = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 9, 1, 7, 0, 65, 0, 253, 15, 26, 11]);
-    function ad2(a14, b6) {
-      return b6 + a14;
+    function ad3(a15, b7) {
+      return b7 + a15;
     }
-    function bd(a14, b6) {
-      window[a14] = b6;
+    function bd(a15, b7) {
+      window[a15] = b7;
     }
-    function cd(a14) {
-      var b6 = document.createElement("script");
-      b6.setAttribute("src", a14);
-      b6.setAttribute("crossorigin", "anonymous");
-      return new Promise(function(c6) {
-        b6.addEventListener("load", function() {
-          c6();
+    function cd(a15) {
+      var b7 = document.createElement("script");
+      b7.setAttribute("src", a15);
+      b7.setAttribute("crossorigin", "anonymous");
+      return new Promise(function(c7) {
+        b7.addEventListener("load", function() {
+          c7();
         }, false);
-        b6.addEventListener("error", function() {
-          c6();
+        b7.addEventListener("error", function() {
+          c7();
         }, false);
-        document.body.appendChild(b6);
+        document.body.appendChild(b7);
       });
     }
     function dd() {
-      return E4(function(a14) {
-        switch (a14.h) {
+      return E4(function(a15) {
+        switch (a15.h) {
           case 1:
-            return a14.s = 2, D4(a14, WebAssembly.instantiate($c), 4);
+            return a15.s = 2, D4(a15, WebAssembly.instantiate($c), 4);
           case 4:
-            a14.h = 3;
-            a14.s = 0;
+            a15.h = 3;
+            a15.s = 0;
             break;
           case 2:
-            return a14.s = 0, a14.l = null, a14.return(false);
+            return a15.s = 0, a15.l = null, a15.return(false);
           case 3:
-            return a14.return(true);
+            return a15.return(true);
         }
       });
     }
-    function ed(a14) {
-      this.h = a14;
+    function ed(a15) {
+      this.h = a15;
       this.listeners = {};
       this.l = {};
       this.L = {};
@@ -1792,17 +1792,17 @@ function requireSelfie_segmentation() {
       this.I = Promise.resolve();
       this.fa = "";
       this.D = {};
-      this.locateFile = a14 && a14.locateFile || ad2;
-      if ("object" === typeof window) var b6 = window.location.pathname.toString().substring(0, window.location.pathname.toString().lastIndexOf("/")) + "/";
-      else if ("undefined" !== typeof location) b6 = location.pathname.toString().substring(0, location.pathname.toString().lastIndexOf("/")) + "/";
+      this.locateFile = a15 && a15.locateFile || ad3;
+      if ("object" === typeof window) var b7 = window.location.pathname.toString().substring(0, window.location.pathname.toString().lastIndexOf("/")) + "/";
+      else if ("undefined" !== typeof location) b7 = location.pathname.toString().substring(0, location.pathname.toString().lastIndexOf("/")) + "/";
       else throw Error("solutions can only be loaded on a web page or in a web worker");
-      this.ha = b6;
-      if (a14.options) {
-        b6 = A4(Object.keys(a14.options));
-        for (var c6 = b6.next(); !c6.done; c6 = b6.next()) {
-          c6 = c6.value;
-          var d6 = a14.options[c6].default;
-          void 0 !== d6 && (this.l[c6] = "function" === typeof d6 ? d6() : d6);
+      this.ha = b7;
+      if (a15.options) {
+        b7 = A4(Object.keys(a15.options));
+        for (var c7 = b7.next(); !c7.done; c7 = b7.next()) {
+          c7 = c7.value;
+          var d7 = a15.options[c7].default;
+          void 0 !== d7 && (this.l[c7] = "function" === typeof d7 ? d7() : d7);
         }
       }
     }
@@ -1811,442 +1811,442 @@ function requireSelfie_segmentation() {
       this.j && this.j.delete();
       return Promise.resolve();
     };
-    function fd(a14) {
-      var b6, c6, d6, e6, g5, f6, h5, k5, l5, m6, r5;
-      return E4(function(p6) {
-        switch (p6.h) {
+    function fd(a15) {
+      var b7, c7, d7, e7, g7, f7, h7, k6, l6, m6, r7;
+      return E4(function(p7) {
+        switch (p7.h) {
           case 1:
-            if (!a14.ga) return p6.return();
-            b6 = void 0 === a14.h.files ? [] : "function" === typeof a14.h.files ? a14.h.files(a14.l) : a14.h.files;
-            return D4(p6, dd(), 2);
+            if (!a15.ga) return p7.return();
+            b7 = void 0 === a15.h.files ? [] : "function" === typeof a15.h.files ? a15.h.files(a15.l) : a15.h.files;
+            return D4(p7, dd(), 2);
           case 2:
-            c6 = p6.i;
-            if ("object" === typeof window) return bd("createMediapipeSolutionsWasm", { locateFile: a14.locateFile }), bd("createMediapipeSolutionsPackedAssets", { locateFile: a14.locateFile }), f6 = b6.filter(function(n4) {
-              return void 0 !== n4.data;
-            }), h5 = b6.filter(function(n4) {
-              return void 0 === n4.data;
-            }), k5 = Promise.all(f6.map(function(n4) {
-              var q4 = gd(a14, n4.url);
-              if (void 0 !== n4.path) {
-                var t4 = n4.path;
-                q4 = q4.then(function(w4) {
-                  a14.overrideFile(t4, w4);
-                  return Promise.resolve(w4);
+            c7 = p7.i;
+            if ("object" === typeof window) return bd("createMediapipeSolutionsWasm", { locateFile: a15.locateFile }), bd("createMediapipeSolutionsPackedAssets", { locateFile: a15.locateFile }), f7 = b7.filter(function(n6) {
+              return void 0 !== n6.data;
+            }), h7 = b7.filter(function(n6) {
+              return void 0 === n6.data;
+            }), k6 = Promise.all(f7.map(function(n6) {
+              var q5 = gd(a15, n6.url);
+              if (void 0 !== n6.path) {
+                var t5 = n6.path;
+                q5 = q5.then(function(w5) {
+                  a15.overrideFile(t5, w5);
+                  return Promise.resolve(w5);
                 });
               }
-              return q4;
-            })), l5 = Promise.all(h5.map(function(n4) {
-              return void 0 === n4.simd || n4.simd && c6 || !n4.simd && !c6 ? cd(a14.locateFile(n4.url, a14.ha)) : Promise.resolve();
+              return q5;
+            })), l6 = Promise.all(h7.map(function(n6) {
+              return void 0 === n6.simd || n6.simd && c7 || !n6.simd && !c7 ? cd(a15.locateFile(n6.url, a15.ha)) : Promise.resolve();
             })).then(function() {
-              var n4, q4, t4;
-              return E4(function(w4) {
-                if (1 == w4.h) return n4 = window.createMediapipeSolutionsWasm, q4 = window.createMediapipeSolutionsPackedAssets, t4 = a14, D4(w4, n4(q4), 2);
-                t4.i = w4.i;
-                w4.h = 0;
+              var n6, q5, t5;
+              return E4(function(w5) {
+                if (1 == w5.h) return n6 = window.createMediapipeSolutionsWasm, q5 = window.createMediapipeSolutionsPackedAssets, t5 = a15, D4(w5, n6(q5), 2);
+                t5.i = w5.i;
+                w5.h = 0;
               });
             }), m6 = (function() {
-              return E4(function(n4) {
-                a14.h.graph && a14.h.graph.url ? n4 = D4(
-                  n4,
-                  gd(a14, a14.h.graph.url),
+              return E4(function(n6) {
+                a15.h.graph && a15.h.graph.url ? n6 = D4(
+                  n6,
+                  gd(a15, a15.h.graph.url),
                   0
-                ) : (n4.h = 0, n4 = void 0);
-                return n4;
+                ) : (n6.h = 0, n6 = void 0);
+                return n6;
               });
-            })(), D4(p6, Promise.all([l5, k5, m6]), 7);
+            })(), D4(p7, Promise.all([l6, k6, m6]), 7);
             if ("function" !== typeof importScripts) throw Error("solutions can only be loaded on a web page or in a web worker");
-            d6 = b6.filter(function(n4) {
-              return void 0 === n4.simd || n4.simd && c6 || !n4.simd && !c6;
-            }).map(function(n4) {
-              return a14.locateFile(n4.url, a14.ha);
+            d7 = b7.filter(function(n6) {
+              return void 0 === n6.simd || n6.simd && c7 || !n6.simd && !c7;
+            }).map(function(n6) {
+              return a15.locateFile(n6.url, a15.ha);
             });
-            importScripts.apply(null, ea(d6));
-            e6 = a14;
-            return D4(p6, createMediapipeSolutionsWasm(Module), 6);
+            importScripts.apply(null, ea(d7));
+            e7 = a15;
+            return D4(p7, createMediapipeSolutionsWasm(Module), 6);
           case 6:
-            e6.i = p6.i;
-            a14.m = new OffscreenCanvas(1, 1);
-            a14.i.canvas = a14.m;
-            g5 = a14.i.GL.createContext(a14.m, {
+            e7.i = p7.i;
+            a15.m = new OffscreenCanvas(1, 1);
+            a15.i.canvas = a15.m;
+            g7 = a15.i.GL.createContext(a15.m, {
               antialias: false,
               alpha: false,
               va: "undefined" !== typeof WebGL2RenderingContext ? 2 : 1
             });
-            a14.i.GL.makeContextCurrent(g5);
-            p6.h = 4;
+            a15.i.GL.makeContextCurrent(g7);
+            p7.h = 4;
             break;
           case 7:
-            a14.m = document.createElement("canvas");
-            r5 = a14.m.getContext("webgl2", {});
-            if (!r5 && (r5 = a14.m.getContext("webgl", {}), !r5)) return alert("Failed to create WebGL canvas context when passing video frame."), p6.return();
-            a14.K = r5;
-            a14.i.canvas = a14.m;
-            a14.i.createContext(a14.m, true, true, {});
+            a15.m = document.createElement("canvas");
+            r7 = a15.m.getContext("webgl2", {});
+            if (!r7 && (r7 = a15.m.getContext("webgl", {}), !r7)) return alert("Failed to create WebGL canvas context when passing video frame."), p7.return();
+            a15.K = r7;
+            a15.i.canvas = a15.m;
+            a15.i.createContext(a15.m, true, true, {});
           case 4:
-            a14.j = new a14.i.SolutionWasm(), a14.ga = false, p6.h = 0;
+            a15.j = new a15.i.SolutionWasm(), a15.ga = false, p7.h = 0;
         }
       });
     }
-    function hd(a14) {
-      var b6, c6, d6, e6, g5, f6, h5, k5;
-      return E4(function(l5) {
-        if (1 == l5.h) {
-          if (a14.h.graph && a14.h.graph.url && a14.fa === a14.h.graph.url) return l5.return();
-          a14.u = true;
-          if (!a14.h.graph || !a14.h.graph.url) {
-            l5.h = 2;
+    function hd(a15) {
+      var b7, c7, d7, e7, g7, f7, h7, k6;
+      return E4(function(l6) {
+        if (1 == l6.h) {
+          if (a15.h.graph && a15.h.graph.url && a15.fa === a15.h.graph.url) return l6.return();
+          a15.u = true;
+          if (!a15.h.graph || !a15.h.graph.url) {
+            l6.h = 2;
             return;
           }
-          a14.fa = a14.h.graph.url;
-          return D4(l5, gd(a14, a14.h.graph.url), 3);
+          a15.fa = a15.h.graph.url;
+          return D4(l6, gd(a15, a15.h.graph.url), 3);
         }
-        2 != l5.h && (b6 = l5.i, a14.j.loadGraph(b6));
-        c6 = A4(Object.keys(a14.D));
-        for (d6 = c6.next(); !d6.done; d6 = c6.next()) e6 = d6.value, a14.j.overrideFile(e6, a14.D[e6]);
-        a14.D = {};
-        if (a14.h.listeners) for (g5 = A4(a14.h.listeners), f6 = g5.next(); !f6.done; f6 = g5.next()) h5 = f6.value, id(a14, h5);
-        k5 = a14.l;
-        a14.l = {};
-        a14.setOptions(k5);
-        l5.h = 0;
+        2 != l6.h && (b7 = l6.i, a15.j.loadGraph(b7));
+        c7 = A4(Object.keys(a15.D));
+        for (d7 = c7.next(); !d7.done; d7 = c7.next()) e7 = d7.value, a15.j.overrideFile(e7, a15.D[e7]);
+        a15.D = {};
+        if (a15.h.listeners) for (g7 = A4(a15.h.listeners), f7 = g7.next(); !f7.done; f7 = g7.next()) h7 = f7.value, id(a15, h7);
+        k6 = a15.l;
+        a15.l = {};
+        a15.setOptions(k6);
+        l6.h = 0;
       });
     }
     x4.reset = function() {
-      var a14 = this;
-      return E4(function(b6) {
-        a14.j && (a14.j.reset(), a14.s = {}, a14.v = {});
-        b6.h = 0;
+      var a15 = this;
+      return E4(function(b7) {
+        a15.j && (a15.j.reset(), a15.s = {}, a15.v = {});
+        b7.h = 0;
       });
     };
-    x4.setOptions = function(a14, b6) {
-      var c6 = this;
-      if (b6 = b6 || this.h.options) {
-        for (var d6 = [], e6 = [], g5 = {}, f6 = A4(Object.keys(a14)), h5 = f6.next(); !h5.done; g5 = { X: g5.X, Y: g5.Y }, h5 = f6.next()) if (h5 = h5.value, !(h5 in this.l && this.l[h5] === a14[h5])) {
-          this.l[h5] = a14[h5];
-          var k5 = b6[h5];
-          void 0 !== k5 && (k5.onChange && (g5.X = k5.onChange, g5.Y = a14[h5], d6.push(/* @__PURE__ */ (function(l5) {
+    x4.setOptions = function(a15, b7) {
+      var c7 = this;
+      if (b7 = b7 || this.h.options) {
+        for (var d7 = [], e7 = [], g7 = {}, f7 = A4(Object.keys(a15)), h7 = f7.next(); !h7.done; g7 = { X: g7.X, Y: g7.Y }, h7 = f7.next()) if (h7 = h7.value, !(h7 in this.l && this.l[h7] === a15[h7])) {
+          this.l[h7] = a15[h7];
+          var k6 = b7[h7];
+          void 0 !== k6 && (k6.onChange && (g7.X = k6.onChange, g7.Y = a15[h7], d7.push(/* @__PURE__ */ (function(l6) {
             return function() {
               var m6;
-              return E4(function(r5) {
-                if (1 == r5.h) return D4(r5, l5.X(l5.Y), 2);
-                m6 = r5.i;
-                true === m6 && (c6.u = true);
-                r5.h = 0;
+              return E4(function(r7) {
+                if (1 == r7.h) return D4(r7, l6.X(l6.Y), 2);
+                m6 = r7.i;
+                true === m6 && (c7.u = true);
+                r7.h = 0;
               });
             };
-          })(g5))), k5.graphOptionXref && (h5 = Object.assign(
+          })(g7))), k6.graphOptionXref && (h7 = Object.assign(
             {},
             { calculatorName: "", calculatorIndex: 0 },
-            k5.graphOptionXref,
-            { valueNumber: 1 === k5.type ? a14[h5] : 0, valueBoolean: 0 === k5.type ? a14[h5] : false, valueString: 2 === k5.type ? a14[h5] : "" }
-          ), e6.push(h5)));
+            k6.graphOptionXref,
+            { valueNumber: 1 === k6.type ? a15[h7] : 0, valueBoolean: 0 === k6.type ? a15[h7] : false, valueString: 2 === k6.type ? a15[h7] : "" }
+          ), e7.push(h7)));
         }
-        if (0 !== d6.length || 0 !== e6.length) this.u = true, this.H = (void 0 === this.H ? [] : this.H).concat(e6), this.F = (void 0 === this.F ? [] : this.F).concat(d6);
+        if (0 !== d7.length || 0 !== e7.length) this.u = true, this.H = (void 0 === this.H ? [] : this.H).concat(e7), this.F = (void 0 === this.F ? [] : this.F).concat(d7);
       }
     };
-    function jd(a14) {
-      var b6, c6, d6, e6, g5, f6, h5;
-      return E4(function(k5) {
-        switch (k5.h) {
+    function jd(a15) {
+      var b7, c7, d7, e7, g7, f7, h7;
+      return E4(function(k6) {
+        switch (k6.h) {
           case 1:
-            if (!a14.u) return k5.return();
-            if (!a14.F) {
-              k5.h = 2;
+            if (!a15.u) return k6.return();
+            if (!a15.F) {
+              k6.h = 2;
               break;
             }
-            b6 = A4(a14.F);
-            c6 = b6.next();
+            b7 = A4(a15.F);
+            c7 = b7.next();
           case 3:
-            if (c6.done) {
-              k5.h = 5;
+            if (c7.done) {
+              k6.h = 5;
               break;
             }
-            d6 = c6.value;
-            return D4(k5, d6(), 4);
+            d7 = c7.value;
+            return D4(k6, d7(), 4);
           case 4:
-            c6 = b6.next();
-            k5.h = 3;
+            c7 = b7.next();
+            k6.h = 3;
             break;
           case 5:
-            a14.F = void 0;
+            a15.F = void 0;
           case 2:
-            if (a14.H) {
-              e6 = new a14.i.GraphOptionChangeRequestList();
-              g5 = A4(a14.H);
-              for (f6 = g5.next(); !f6.done; f6 = g5.next()) h5 = f6.value, e6.push_back(h5);
-              a14.j.changeOptions(e6);
-              e6.delete();
-              a14.H = void 0;
+            if (a15.H) {
+              e7 = new a15.i.GraphOptionChangeRequestList();
+              g7 = A4(a15.H);
+              for (f7 = g7.next(); !f7.done; f7 = g7.next()) h7 = f7.value, e7.push_back(h7);
+              a15.j.changeOptions(e7);
+              e7.delete();
+              a15.H = void 0;
             }
-            a14.u = false;
-            k5.h = 0;
+            a15.u = false;
+            k6.h = 0;
         }
       });
     }
     x4.initialize = function() {
-      var a14 = this;
-      return E4(function(b6) {
-        return 1 == b6.h ? D4(b6, fd(a14), 2) : 3 != b6.h ? D4(b6, hd(a14), 3) : D4(b6, jd(a14), 0);
+      var a15 = this;
+      return E4(function(b7) {
+        return 1 == b7.h ? D4(b7, fd(a15), 2) : 3 != b7.h ? D4(b7, hd(a15), 3) : D4(b7, jd(a15), 0);
       });
     };
-    function gd(a14, b6) {
-      var c6, d6;
-      return E4(function(e6) {
-        if (b6 in a14.L) return e6.return(a14.L[b6]);
-        c6 = a14.locateFile(b6, "");
-        d6 = fetch(c6).then(function(g5) {
-          return g5.arrayBuffer();
+    function gd(a15, b7) {
+      var c7, d7;
+      return E4(function(e7) {
+        if (b7 in a15.L) return e7.return(a15.L[b7]);
+        c7 = a15.locateFile(b7, "");
+        d7 = fetch(c7).then(function(g7) {
+          return g7.arrayBuffer();
         });
-        a14.L[b6] = d6;
-        return e6.return(d6);
+        a15.L[b7] = d7;
+        return e7.return(d7);
       });
     }
-    x4.overrideFile = function(a14, b6) {
-      this.j ? this.j.overrideFile(a14, b6) : this.D[a14] = b6;
+    x4.overrideFile = function(a15, b7) {
+      this.j ? this.j.overrideFile(a15, b7) : this.D[a15] = b7;
     };
     x4.clearOverriddenFiles = function() {
       this.D = {};
       this.j && this.j.clearOverriddenFiles();
     };
-    x4.send = function(a14, b6) {
-      var c6 = this, d6, e6, g5, f6, h5, k5, l5, m6, r5;
-      return E4(function(p6) {
-        switch (p6.h) {
+    x4.send = function(a15, b7) {
+      var c7 = this, d7, e7, g7, f7, h7, k6, l6, m6, r7;
+      return E4(function(p7) {
+        switch (p7.h) {
           case 1:
-            if (!c6.h.inputs) return p6.return();
-            d6 = 1e3 * (void 0 === b6 || null === b6 ? performance.now() : b6);
-            return D4(p6, c6.I, 2);
+            if (!c7.h.inputs) return p7.return();
+            d7 = 1e3 * (void 0 === b7 || null === b7 ? performance.now() : b7);
+            return D4(p7, c7.I, 2);
           case 2:
-            return D4(p6, c6.initialize(), 3);
+            return D4(p7, c7.initialize(), 3);
           case 3:
-            e6 = new c6.i.PacketDataList();
-            g5 = A4(Object.keys(a14));
-            for (f6 = g5.next(); !f6.done; f6 = g5.next()) if (h5 = f6.value, k5 = c6.h.inputs[h5]) {
+            e7 = new c7.i.PacketDataList();
+            g7 = A4(Object.keys(a15));
+            for (f7 = g7.next(); !f7.done; f7 = g7.next()) if (h7 = f7.value, k6 = c7.h.inputs[h7]) {
               a: {
-                var n4 = a14[h5];
-                switch (k5.type) {
+                var n6 = a15[h7];
+                switch (k6.type) {
                   case "video":
-                    var q4 = c6.s[k5.stream];
-                    q4 || (q4 = new Wc(c6.i, c6.K), c6.s[k5.stream] = q4);
-                    0 === q4.m && (q4.m = q4.i.createTexture());
-                    if ("undefined" !== typeof HTMLVideoElement && n4 instanceof HTMLVideoElement) {
-                      var t4 = n4.videoWidth;
-                      var w4 = n4.videoHeight;
-                    } else "undefined" !== typeof HTMLImageElement && n4 instanceof HTMLImageElement ? (t4 = n4.naturalWidth, w4 = n4.naturalHeight) : (t4 = n4.width, w4 = n4.height);
-                    w4 = { glName: q4.m, width: t4, height: w4 };
-                    t4 = q4.h;
-                    t4.canvas.width = w4.width;
-                    t4.canvas.height = w4.height;
-                    t4.activeTexture(t4.TEXTURE0);
-                    q4.i.bindTexture2d(q4.m);
-                    t4.texImage2D(t4.TEXTURE_2D, 0, t4.RGBA, t4.RGBA, t4.UNSIGNED_BYTE, n4);
-                    q4.i.bindTexture2d(0);
-                    q4 = w4;
+                    var q5 = c7.s[k6.stream];
+                    q5 || (q5 = new Wc(c7.i, c7.K), c7.s[k6.stream] = q5);
+                    0 === q5.m && (q5.m = q5.i.createTexture());
+                    if ("undefined" !== typeof HTMLVideoElement && n6 instanceof HTMLVideoElement) {
+                      var t5 = n6.videoWidth;
+                      var w5 = n6.videoHeight;
+                    } else "undefined" !== typeof HTMLImageElement && n6 instanceof HTMLImageElement ? (t5 = n6.naturalWidth, w5 = n6.naturalHeight) : (t5 = n6.width, w5 = n6.height);
+                    w5 = { glName: q5.m, width: t5, height: w5 };
+                    t5 = q5.h;
+                    t5.canvas.width = w5.width;
+                    t5.canvas.height = w5.height;
+                    t5.activeTexture(t5.TEXTURE0);
+                    q5.i.bindTexture2d(q5.m);
+                    t5.texImage2D(t5.TEXTURE_2D, 0, t5.RGBA, t5.RGBA, t5.UNSIGNED_BYTE, n6);
+                    q5.i.bindTexture2d(0);
+                    q5 = w5;
                     break a;
                   case "detections":
-                    q4 = c6.s[k5.stream];
-                    q4 || (q4 = new Zc(c6.i), c6.s[k5.stream] = q4);
-                    q4.data || (q4.data = new q4.h.DetectionListData());
-                    q4.data.reset(n4.length);
-                    for (w4 = 0; w4 < n4.length; ++w4) {
-                      t4 = n4[w4];
-                      var v5 = q4.data, B4 = v5.setBoundingBox, J3 = w4;
-                      var I3 = t4.la;
+                    q5 = c7.s[k6.stream];
+                    q5 || (q5 = new Zc(c7.i), c7.s[k6.stream] = q5);
+                    q5.data || (q5.data = new q5.h.DetectionListData());
+                    q5.data.reset(n6.length);
+                    for (w5 = 0; w5 < n6.length; ++w5) {
+                      t5 = n6[w5];
+                      var v6 = q5.data, B5 = v6.setBoundingBox, J4 = w5;
+                      var I4 = t5.la;
                       var u5 = new Qc();
-                      V3(u5, 1, I3.sa);
-                      V3(u5, 2, I3.ta);
-                      V3(u5, 3, I3.height);
-                      V3(u5, 4, I3.width);
-                      V3(u5, 5, I3.rotation);
-                      U3(u5, 6, I3.pa);
-                      I3 = u5.l();
-                      B4.call(v5, J3, I3);
-                      if (t4.ea) for (v5 = 0; v5 < t4.ea.length; ++v5) {
-                        u5 = t4.ea[v5];
-                        B4 = q4.data;
-                        J3 = B4.addNormalizedLandmark;
-                        I3 = w4;
+                      V5(u5, 1, I4.sa);
+                      V5(u5, 2, I4.ta);
+                      V5(u5, 3, I4.height);
+                      V5(u5, 4, I4.width);
+                      V5(u5, 5, I4.rotation);
+                      U4(u5, 6, I4.pa);
+                      I4 = u5.l();
+                      B5.call(v6, J4, I4);
+                      if (t5.ea) for (v6 = 0; v6 < t5.ea.length; ++v6) {
+                        u5 = t5.ea[v6];
+                        B5 = q5.data;
+                        J4 = B5.addNormalizedLandmark;
+                        I4 = w5;
                         u5 = Object.assign({}, u5, { visibility: u5.visibility ? u5.visibility : 0 });
-                        var C4 = new Lc();
-                        V3(C4, 1, u5.x);
-                        V3(C4, 2, u5.y);
-                        V3(C4, 3, u5.z);
-                        u5.visibility && V3(C4, 4, u5.visibility);
-                        u5 = C4.l();
-                        J3.call(
-                          B4,
-                          I3,
+                        var C5 = new Lc();
+                        V5(C5, 1, u5.x);
+                        V5(C5, 2, u5.y);
+                        V5(C5, 3, u5.z);
+                        u5.visibility && V5(C5, 4, u5.visibility);
+                        u5 = C5.l();
+                        J4.call(
+                          B5,
+                          I4,
                           u5
                         );
                       }
-                      if (t4.ba) for (v5 = 0; v5 < t4.ba.length; ++v5) B4 = q4.data, J3 = B4.addClassification, I3 = w4, u5 = t4.ba[v5], C4 = new Z3(), V3(C4, 2, u5.qa), u5.index && U3(C4, 1, u5.index), u5.label && U3(C4, 3, u5.label), u5.displayName && U3(C4, 4, u5.displayName), u5 = C4.l(), J3.call(B4, I3, u5);
+                      if (t5.ba) for (v6 = 0; v6 < t5.ba.length; ++v6) B5 = q5.data, J4 = B5.addClassification, I4 = w5, u5 = t5.ba[v6], C5 = new Z3(), V5(C5, 2, u5.qa), u5.index && U4(C5, 1, u5.index), u5.label && U4(C5, 3, u5.label), u5.displayName && U4(C5, 4, u5.displayName), u5 = C5.l(), J4.call(B5, I4, u5);
                     }
-                    q4 = q4.data;
+                    q5 = q5.data;
                     break a;
                   default:
-                    q4 = {};
+                    q5 = {};
                 }
               }
-              l5 = q4;
-              m6 = k5.stream;
-              switch (k5.type) {
+              l6 = q5;
+              m6 = k6.stream;
+              switch (k6.type) {
                 case "video":
-                  e6.pushTexture2d(Object.assign({}, l5, { stream: m6, timestamp: d6 }));
+                  e7.pushTexture2d(Object.assign({}, l6, { stream: m6, timestamp: d7 }));
                   break;
                 case "detections":
-                  r5 = l5;
-                  r5.stream = m6;
-                  r5.timestamp = d6;
-                  e6.pushDetectionList(r5);
+                  r7 = l6;
+                  r7.stream = m6;
+                  r7.timestamp = d7;
+                  e7.pushDetectionList(r7);
                   break;
                 default:
-                  throw Error("Unknown input config type: '" + k5.type + "'");
+                  throw Error("Unknown input config type: '" + k6.type + "'");
               }
             }
-            c6.j.send(e6);
-            return D4(p6, c6.I, 4);
+            c7.j.send(e7);
+            return D4(p7, c7.I, 4);
           case 4:
-            e6.delete(), p6.h = 0;
+            e7.delete(), p7.h = 0;
         }
       });
     };
-    function kd(a14, b6, c6) {
-      var d6, e6, g5, f6, h5, k5, l5, m6, r5, p6, n4, q4, t4, w4;
-      return E4(function(v5) {
-        switch (v5.h) {
+    function kd(a15, b7, c7) {
+      var d7, e7, g7, f7, h7, k6, l6, m6, r7, p7, n6, q5, t5, w5;
+      return E4(function(v6) {
+        switch (v6.h) {
           case 1:
-            if (!c6) return v5.return(b6);
-            d6 = {};
-            e6 = 0;
-            g5 = A4(Object.keys(c6));
-            for (f6 = g5.next(); !f6.done; f6 = g5.next()) h5 = f6.value, k5 = c6[h5], "string" !== typeof k5 && "texture" === k5.type && void 0 !== b6[k5.stream] && ++e6;
-            1 < e6 && (a14.M = false);
-            l5 = A4(Object.keys(c6));
-            f6 = l5.next();
+            if (!c7) return v6.return(b7);
+            d7 = {};
+            e7 = 0;
+            g7 = A4(Object.keys(c7));
+            for (f7 = g7.next(); !f7.done; f7 = g7.next()) h7 = f7.value, k6 = c7[h7], "string" !== typeof k6 && "texture" === k6.type && void 0 !== b7[k6.stream] && ++e7;
+            1 < e7 && (a15.M = false);
+            l6 = A4(Object.keys(c7));
+            f7 = l6.next();
           case 2:
-            if (f6.done) {
-              v5.h = 4;
+            if (f7.done) {
+              v6.h = 4;
               break;
             }
-            m6 = f6.value;
-            r5 = c6[m6];
-            if ("string" === typeof r5) return t4 = d6, w4 = m6, D4(v5, ld(a14, m6, b6[r5]), 14);
-            p6 = b6[r5.stream];
-            if ("detection_list" === r5.type) {
-              if (p6) {
-                var B4 = p6.getRectList();
-                for (var J3 = p6.getLandmarksList(), I3 = p6.getClassificationsList(), u5 = [], C4 = 0; C4 < B4.size(); ++C4) {
-                  var T3 = Sc(B4.get(C4)), od = W2(T3, 1), pd = W2(T3, 2), qd = W2(T3, 3), rd = W2(T3, 4), sd = W2(T3, 5, 0), za = void 0;
+            m6 = f7.value;
+            r7 = c7[m6];
+            if ("string" === typeof r7) return t5 = d7, w5 = m6, D4(v6, ld(a15, m6, b7[r7]), 14);
+            p7 = b7[r7.stream];
+            if ("detection_list" === r7.type) {
+              if (p7) {
+                var B5 = p7.getRectList();
+                for (var J4 = p7.getLandmarksList(), I4 = p7.getClassificationsList(), u5 = [], C5 = 0; C5 < B5.size(); ++C5) {
+                  var T4 = Sc(B5.get(C5)), od = W4(T4, 1), pd = W4(T4, 2), qd = W4(T4, 3), rd = W4(T4, 4), sd = W4(T4, 5, 0), za = void 0;
                   za = void 0 === za ? 0 : za;
-                  T3 = { la: { sa: od, ta: pd, height: qd, width: rd, rotation: sd, pa: Rb(S3(T3, 6), za) }, ea: Ob(Pc(J3.get(C4)), Lc, 1).map(Vc), ba: Uc(Kc(I3.get(C4))) };
-                  u5.push(T3);
+                  T4 = { la: { sa: od, ta: pd, height: qd, width: rd, rotation: sd, pa: Rb(S4(T4, 6), za) }, ea: Ob(Pc(J4.get(C5)), Lc, 1).map(Vc), ba: Uc(Kc(I4.get(C5))) };
+                  u5.push(T4);
                 }
-                B4 = u5;
-              } else B4 = [];
-              d6[m6] = B4;
-              v5.h = 7;
+                B5 = u5;
+              } else B5 = [];
+              d7[m6] = B5;
+              v6.h = 7;
               break;
             }
-            if ("proto_list" === r5.type) {
-              if (p6) {
-                B4 = Array(p6.size());
-                for (J3 = 0; J3 < p6.size(); J3++) B4[J3] = p6.get(J3);
-                p6.delete();
-              } else B4 = [];
-              d6[m6] = B4;
-              v5.h = 7;
+            if ("proto_list" === r7.type) {
+              if (p7) {
+                B5 = Array(p7.size());
+                for (J4 = 0; J4 < p7.size(); J4++) B5[J4] = p7.get(J4);
+                p7.delete();
+              } else B5 = [];
+              d7[m6] = B5;
+              v6.h = 7;
               break;
             }
-            if (void 0 === p6) {
-              v5.h = 3;
+            if (void 0 === p7) {
+              v6.h = 3;
               break;
             }
-            if ("float_list" === r5.type) {
-              d6[m6] = p6;
-              v5.h = 7;
+            if ("float_list" === r7.type) {
+              d7[m6] = p7;
+              v6.h = 7;
               break;
             }
-            if ("proto" === r5.type) {
-              d6[m6] = p6;
-              v5.h = 7;
+            if ("proto" === r7.type) {
+              d7[m6] = p7;
+              v6.h = 7;
               break;
             }
-            if ("texture" !== r5.type) throw Error("Unknown output config type: '" + r5.type + "'");
-            n4 = a14.v[m6];
-            n4 || (n4 = new Wc(a14.i, a14.K), a14.v[m6] = n4);
-            return D4(v5, Xc(n4, p6, a14.M), 13);
+            if ("texture" !== r7.type) throw Error("Unknown output config type: '" + r7.type + "'");
+            n6 = a15.v[m6];
+            n6 || (n6 = new Wc(a15.i, a15.K), a15.v[m6] = n6);
+            return D4(v6, Xc(n6, p7, a15.M), 13);
           case 13:
-            q4 = v5.i, d6[m6] = q4;
+            q5 = v6.i, d7[m6] = q5;
           case 7:
-            r5.transform && d6[m6] && (d6[m6] = r5.transform(d6[m6]));
-            v5.h = 3;
+            r7.transform && d7[m6] && (d7[m6] = r7.transform(d7[m6]));
+            v6.h = 3;
             break;
           case 14:
-            t4[w4] = v5.i;
+            t5[w5] = v6.i;
           case 3:
-            f6 = l5.next();
-            v5.h = 2;
+            f7 = l6.next();
+            v6.h = 2;
             break;
           case 4:
-            return v5.return(d6);
+            return v6.return(d7);
         }
       });
     }
-    function ld(a14, b6, c6) {
-      var d6;
-      return E4(function(e6) {
-        return "number" === typeof c6 || c6 instanceof Uint8Array || c6 instanceof a14.i.Uint8BlobList ? e6.return(c6) : c6 instanceof a14.i.Texture2dDataOut ? (d6 = a14.v[b6], d6 || (d6 = new Wc(a14.i, a14.K), a14.v[b6] = d6), e6.return(Xc(d6, c6, a14.M))) : e6.return(void 0);
+    function ld(a15, b7, c7) {
+      var d7;
+      return E4(function(e7) {
+        return "number" === typeof c7 || c7 instanceof Uint8Array || c7 instanceof a15.i.Uint8BlobList ? e7.return(c7) : c7 instanceof a15.i.Texture2dDataOut ? (d7 = a15.v[b7], d7 || (d7 = new Wc(a15.i, a15.K), a15.v[b7] = d7), e7.return(Xc(d7, c7, a15.M))) : e7.return(void 0);
       });
     }
-    function id(a14, b6) {
-      for (var c6 = b6.name || "$", d6 = [].concat(ea(b6.wants)), e6 = new a14.i.StringList(), g5 = A4(b6.wants), f6 = g5.next(); !f6.done; f6 = g5.next()) e6.push_back(f6.value);
-      g5 = a14.i.PacketListener.implement({ onResults: function(h5) {
-        for (var k5 = {}, l5 = 0; l5 < b6.wants.length; ++l5) k5[d6[l5]] = h5.get(l5);
-        var m6 = a14.listeners[c6];
-        m6 && (a14.I = kd(a14, k5, b6.outs).then(function(r5) {
-          r5 = m6(r5);
-          for (var p6 = 0; p6 < b6.wants.length; ++p6) {
-            var n4 = k5[d6[p6]];
-            "object" === typeof n4 && n4.hasOwnProperty && n4.hasOwnProperty("delete") && n4.delete();
+    function id(a15, b7) {
+      for (var c7 = b7.name || "$", d7 = [].concat(ea(b7.wants)), e7 = new a15.i.StringList(), g7 = A4(b7.wants), f7 = g7.next(); !f7.done; f7 = g7.next()) e7.push_back(f7.value);
+      g7 = a15.i.PacketListener.implement({ onResults: function(h7) {
+        for (var k6 = {}, l6 = 0; l6 < b7.wants.length; ++l6) k6[d7[l6]] = h7.get(l6);
+        var m6 = a15.listeners[c7];
+        m6 && (a15.I = kd(a15, k6, b7.outs).then(function(r7) {
+          r7 = m6(r7);
+          for (var p7 = 0; p7 < b7.wants.length; ++p7) {
+            var n6 = k6[d7[p7]];
+            "object" === typeof n6 && n6.hasOwnProperty && n6.hasOwnProperty("delete") && n6.delete();
           }
-          r5 && (a14.I = r5);
+          r7 && (a15.I = r7);
         }));
       } });
-      a14.j.attachMultiListener(e6, g5);
-      e6.delete();
+      a15.j.attachMultiListener(e7, g7);
+      e7.delete();
     }
-    x4.onResults = function(a14, b6) {
-      this.listeners[b6 || "$"] = a14;
+    x4.onResults = function(a15, b7) {
+      this.listeners[b7 || "$"] = a15;
     };
     Aa("Solution", ed);
     Aa("OptionType", { BOOL: 0, NUMBER: 1, ua: 2, 0: "BOOL", 1: "NUMBER", 2: "STRING" });
-    function md(a14) {
-      void 0 === a14 && (a14 = 0);
-      switch (a14) {
+    function md(a15) {
+      void 0 === a15 && (a15 = 0);
+      switch (a15) {
         case 1:
           return "selfie_segmentation_landscape.tflite";
         default:
           return "selfie_segmentation.tflite";
       }
     }
-    function nd(a14) {
-      var b6 = this;
-      a14 = a14 || {};
-      this.h = new ed({ locateFile: a14.locateFile, files: function(c6) {
-        return [{ simd: true, url: "selfie_segmentation_solution_simd_wasm_bin.js" }, { simd: false, url: "selfie_segmentation_solution_wasm_bin.js" }, { data: true, url: md(c6.modelSelection) }];
+    function nd(a15) {
+      var b7 = this;
+      a15 = a15 || {};
+      this.h = new ed({ locateFile: a15.locateFile, files: function(c7) {
+        return [{ simd: true, url: "selfie_segmentation_solution_simd_wasm_bin.js" }, { simd: false, url: "selfie_segmentation_solution_wasm_bin.js" }, { data: true, url: md(c7.modelSelection) }];
       }, graph: { url: "selfie_segmentation.binarypb" }, listeners: [{ wants: ["segmentation_mask", "image_transformed"], outs: { image: { type: "texture", stream: "image_transformed" }, segmentationMask: { type: "texture", stream: "segmentation_mask" } } }], inputs: { image: {
         type: "video",
         stream: "input_frames_gpu"
       } }, options: { useCpuInference: { type: 0, graphOptionXref: { calculatorType: "InferenceCalculator", fieldName: "use_cpu_inference" }, default: "object" !== typeof window || void 0 === window.navigator ? false : "iPad Simulator;iPhone Simulator;iPod Simulator;iPad;iPhone;iPod".split(";").includes(navigator.platform) || navigator.userAgent.includes("Mac") && "ontouchend" in document }, selfieMode: { type: 0, graphOptionXref: { calculatorType: "GlScalerCalculator", calculatorIndex: 1, fieldName: "flip_horizontal" } }, modelSelection: {
         type: 1,
         graphOptionXref: { calculatorType: "ConstantSidePacketCalculator", calculatorName: "ConstantSidePacketCalculatorModelSelection", fieldName: "int_value" },
-        onChange: function(c6) {
-          var d6, e6, g5;
-          return E4(function(f6) {
-            if (1 == f6.h) return d6 = md(c6), e6 = "third_party/mediapipe/modules/selfie_segmentation/" + d6, D4(f6, gd(b6.h, d6), 2);
-            g5 = f6.i;
-            b6.h.overrideFile(e6, g5);
-            return f6.return(true);
+        onChange: function(c7) {
+          var d7, e7, g7;
+          return E4(function(f7) {
+            if (1 == f7.h) return d7 = md(c7), e7 = "third_party/mediapipe/modules/selfie_segmentation/" + d7, D4(f7, gd(b7.h, d7), 2);
+            g7 = f7.i;
+            b7.h.overrideFile(e7, g7);
+            return f7.return(true);
           });
         }
       } } });
@@ -2256,26 +2256,26 @@ function requireSelfie_segmentation() {
       this.h.close();
       return Promise.resolve();
     };
-    x4.onResults = function(a14) {
-      this.h.onResults(a14);
+    x4.onResults = function(a15) {
+      this.h.onResults(a15);
     };
     x4.initialize = function() {
-      var a14 = this;
-      return E4(function(b6) {
-        return D4(b6, a14.h.initialize(), 0);
+      var a15 = this;
+      return E4(function(b7) {
+        return D4(b7, a15.h.initialize(), 0);
       });
     };
     x4.reset = function() {
       this.h.reset();
     };
-    x4.send = function(a14) {
-      var b6 = this;
-      return E4(function(c6) {
-        return D4(c6, b6.h.send(a14), 0);
+    x4.send = function(a15) {
+      var b7 = this;
+      return E4(function(c7) {
+        return D4(c7, b7.h.send(a15), 0);
       });
     };
-    x4.setOptions = function(a14) {
-      this.h.setOptions(a14);
+    x4.setOptions = function(a15) {
+      this.h.setOptions(a15);
     };
     Aa("SelfieSegmentation", nd);
     Aa("VERSION", "0.1.1675465747");
@@ -2288,6 +2288,86 @@ const DEFAULT_BACKGROUND_BLUR_PIXELS = 16;
 function isVirtualBackgroundBlur(value) {
   return value === VIRTUAL_BACKGROUND_BLUR;
 }
+function getVirtualBackgroundFrameSize(source) {
+  const frame = source;
+  if (!frame) return { width: 0, height: 0 };
+  const width = Number(frame.videoWidth || frame.displayWidth || frame.naturalWidth || frame.width) || 0;
+  const height = Number(frame.videoHeight || frame.displayHeight || frame.naturalHeight || frame.height) || 0;
+  return width > 0 && height > 0 ? { width, height } : { width: 0, height: 0 };
+}
+function syncVirtualBackgroundCanvasSize(canvas, source, fallbackSource) {
+  let { width, height } = getVirtualBackgroundFrameSize(source);
+  if (!width || !height) ({ width, height } = getVirtualBackgroundFrameSize(fallbackSource));
+  if (!width || !height || canvas.width === width && canvas.height === height) return false;
+  canvas.width = width;
+  canvas.height = height;
+  return true;
+}
+function selectSegmentationModel(width, height) {
+  return width > height ? 1 : 0;
+}
+const segmentationModels = /* @__PURE__ */ new WeakMap();
+function updateSegmentationModelForFrame(segmentation, width, height) {
+  const model = selectSegmentationModel(width, height);
+  if (!segmentation || !width || !height || segmentationModels.get(segmentation) === model) return model;
+  segmentationModels.set(segmentation, model);
+  segmentation.setOptions({ modelSelection: model, selfieMode: false });
+  return model;
+}
+let canvasFilterSupport = null;
+function supportsCanvasFilter() {
+  if (canvasFilterSupport !== null) return canvasFilterSupport;
+  canvasFilterSupport = false;
+  try {
+    if (typeof document === "undefined") return canvasFilterSupport;
+    const canvas = document.createElement("canvas");
+    canvas.width = 9;
+    canvas.height = 9;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx || !("filter" in ctx)) return canvasFilterSupport;
+    ctx.filter = "blur(2px)";
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(4, 4, 1, 1);
+    canvasFilterSupport = ctx.getImageData(1, 4, 1, 1).data[3] > 0;
+  } catch {
+    canvasFilterSupport = false;
+  }
+  return canvasFilterSupport;
+}
+const scratchCanvases = /* @__PURE__ */ new WeakMap();
+function getScratchCanvas(owner) {
+  let canvas = scratchCanvases.get(owner) || null;
+  if (!canvas) {
+    if (typeof OffscreenCanvas !== "undefined") canvas = new OffscreenCanvas(1, 1);
+    else if (typeof document !== "undefined") canvas = document.createElement("canvas");
+    if (canvas) scratchCanvases.set(owner, canvas);
+  }
+  return canvas;
+}
+function drawDownscaledBlur(ctx, sourceImage, width, height, blurPixels) {
+  const scratch = getScratchCanvas(ctx);
+  const scratchCtx = scratch?.getContext("2d");
+  if (!scratch || !scratchCtx) return false;
+  const steps = Math.max(1, Math.min(6, Math.round(Math.log2(Math.max(2, blurPixels * 2)))));
+  let w5 = Math.max(1, Math.round(width / 2));
+  let h7 = Math.max(1, Math.round(height / 2));
+  if (scratch.width !== w5 || scratch.height !== h7) {
+    scratch.width = w5;
+    scratch.height = h7;
+  }
+  scratchCtx.imageSmoothingEnabled = true;
+  scratchCtx.imageSmoothingQuality = "high";
+  scratchCtx.drawImage(sourceImage, 0, 0, w5, h7);
+  for (let i7 = 1; i7 < steps; i7 += 1) {
+    const nextW = Math.max(1, Math.round(w5 / 2));
+    const nextH = Math.max(1, Math.round(h7 / 2));
+    scratchCtx.drawImage(scratch, 0, 0, w5, h7, 0, 0, nextW, nextH);
+    w5 = nextW;
+    h7 = nextH;
+  }
+  ctx.drawImage(scratch, 0, 0, w5, h7, 0, 0, width, height);
+  return true;
+}
 function compositeVirtualBackgroundFrame({
   ctx,
   segmentationMask,
@@ -2296,14 +2376,21 @@ function compositeVirtualBackgroundFrame({
   width,
   height,
   repeatPattern = "repeat",
-  blurFallbackPixels = 0
+  blurFallbackPixels = 0,
+  maskFeatherPixels,
+  canvasFilterSupported
 }) {
-  const previousFilter = ctx.filter;
+  const filterSupported = canvasFilterSupported ?? supportsCanvasFilter();
+  const feather = Math.max(0, maskFeatherPixels ?? Math.round(Math.min(width, height) / 240));
   ctx.save();
   try {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = "source-over";
+    if (filterSupported && feather > 0) ctx.filter = `blur(${feather}px)`;
     ctx.drawImage(segmentationMask, 0, 0, width, height);
+    if (filterSupported) ctx.filter = "none";
     ctx.globalCompositeOperation = "source-in";
     ctx.drawImage(sourceImage, 0, 0, width, height);
     ctx.globalCompositeOperation = "destination-over";
@@ -2312,25 +2399,31 @@ function compositeVirtualBackgroundFrame({
       ctx.fillStyle = pattern || "transparent";
       ctx.fillRect(0, 0, width, height);
     } else if (blurFallbackPixels > 0) {
-      ctx.filter = `blur(${blurFallbackPixels}px)`;
-      const bleed = Math.max(2, blurFallbackPixels * 2);
-      ctx.drawImage(
-        sourceImage,
-        -bleed,
-        -bleed,
-        width + bleed * 2,
-        height + bleed * 2
-      );
+      if (filterSupported) {
+        ctx.filter = `blur(${blurFallbackPixels}px)`;
+        ctx.drawImage(sourceImage, 0, 0, width, height);
+        ctx.filter = "none";
+        if (!drawDownscaledBlur(ctx, sourceImage, width, height, blurFallbackPixels)) {
+          ctx.drawImage(sourceImage, 0, 0, width, height);
+        }
+      } else if (!drawDownscaledBlur(ctx, sourceImage, width, height, blurFallbackPixels)) {
+        ctx.drawImage(sourceImage, 0, 0, width, height);
+      }
     }
   } finally {
-    ctx.filter = previousFilter || "none";
+    if (filterSupported) ctx.filter = "none";
     ctx.globalCompositeOperation = "source-over";
     ctx.restore();
   }
 }
 const activeLoops = /* @__PURE__ */ new WeakMap();
 const activeFrames = /* @__PURE__ */ new WeakMap();
-function startVirtualBackgroundFrameLoop({ owner, processFrame, shouldContinue, keepProcessingWhenHidden = true }) {
+function startVirtualBackgroundFrameLoop({
+  owner,
+  processFrame,
+  shouldContinue,
+  keepProcessingWhenHidden = true
+}) {
   activeLoops.get(owner)?.();
   let stopped = false;
   let inFlight = false;
@@ -2355,12 +2448,15 @@ function startVirtualBackgroundFrameLoop({ owner, processFrame, shouldContinue, 
       stop();
       return;
     }
-    if (document.hidden && keepProcessingWhenHidden) timeoutId = setTimeout(() => {
-      void runFrame();
-    }, 200);
-    else animationFrameId = requestAnimationFrame(() => {
-      void runFrame();
-    });
+    if (document.hidden && keepProcessingWhenHidden) {
+      timeoutId = setTimeout(() => {
+        void runFrame();
+      }, 200);
+    } else {
+      animationFrameId = requestAnimationFrame(() => {
+        void runFrame();
+      });
+    }
   };
   const runFrame = async () => {
     animationFrameId = null;
@@ -2411,11 +2507,28 @@ function loadImage(src) {
     image.src = src;
   });
 }
+function waitForVideoFrameSize(video, timeoutMs = 3e3) {
+  if (video.videoWidth > 0 && video.videoHeight > 0) return Promise.resolve();
+  return new Promise((resolve) => {
+    const done = () => {
+      if (video.videoWidth > 0 && video.videoHeight > 0 || Date.now() >= deadline) {
+        clearInterval(poll);
+        video.removeEventListener("loadedmetadata", done);
+        video.removeEventListener("resize", done);
+        resolve();
+      }
+    };
+    const deadline = Date.now() + timeoutMs;
+    const poll = setInterval(done, 50);
+    video.addEventListener("loadedmetadata", done);
+    video.addEventListener("resize", done);
+  });
+}
 async function applyVirtualBackground({
   parameters,
   image,
   frameRate = 30,
-  modelSelection = 1,
+  modelSelection,
   publish = true,
   assetPath = MEDIAPIPE_CDN,
   blurPixels = 0,
@@ -2436,9 +2549,6 @@ async function applyVirtualBackground({
   const previousSession = session;
   let candidateStop = null;
   try {
-    const settings = sourceTrack.getSettings ? sourceTrack.getSettings() : {};
-    const width = Number(settings.width) || 640;
-    const height = Number(settings.height) || 360;
     const resolvedBlurPixels = Math.max(0, Number(blurPixels) || 0);
     const backgroundImage = resolvedBlurPixels > 0 ? null : typeof image === "string" ? await loadImage(image) : image;
     const producer = publish ? live.videoProducer || live.localVideoProducer : null;
@@ -2456,19 +2566,28 @@ async function applyVirtualBackground({
     video.srcObject = new MediaStream([processingTrack]);
     await video.play().catch(() => {
     });
+    await waitForVideoFrameSize(video);
     const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
+    const { width, height } = getVirtualBackgroundFrameSize(video);
+    canvas.width = width || 640;
+    canvas.height = height || 360;
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("This browser cannot composite a background.");
     const base = assetPath.endsWith("/") ? assetPath.slice(0, -1) : assetPath;
     const segmentation = new selfie_segmentationExports.SelfieSegmentation({
       locateFile: (file) => `${base}/${file}`
     });
-    segmentation.setOptions({ modelSelection, selfieMode: false });
+    if (modelSelection === void 0) {
+      updateSegmentationModelForFrame(segmentation, canvas.width, canvas.height);
+    } else {
+      segmentation.setOptions({ modelSelection, selfieMode: false });
+    }
     await segmentation.initialize();
     segmentation.onResults((results) => {
       try {
+        if (syncVirtualBackgroundCanvasSize(canvas, results.image, video) && modelSelection === void 0) {
+          updateSegmentationModelForFrame(segmentation, canvas.width, canvas.height);
+        }
         if (!canvas.width || !canvas.height) return;
         compositeVirtualBackgroundFrame({
           ctx,
@@ -2579,19 +2698,43 @@ function isVirtualBackgroundRunning() {
   return session !== null;
 }
 export {
+  AUTO_DETECT_LANGUAGES,
+  o as BREAKOUT_DURATION_CHOICES,
+  B as BREAKOUT_WARNING_MS,
   COMMON_LANGUAGE_CODES,
+  C3 as CONSUMER_BACKUP_PREFER_DELAY_MS,
+  C as CONSUME_REJECTION_COOLDOWN_MS,
   DEFAULT_BACKGROUND_BLUR_PIXELS,
+  LANGUAGE_CAPABILITIES,
+  LANGUAGE_CAPABILITIES_MEASURED_AT,
+  LANGUAGE_CAPABILITY_PRESET_STACKS,
+  LISTENER_GROUP_LABELS,
+  LISTENER_GROUP_NOTES,
+  MEASURED_LANGUAGE_CODES,
+  M3 as MEDIA_CONNECTION_REJECTION_REASONS,
+  a12 as MediaSocketConnectError,
   MediaStream2 as MediaStream,
   MediaStreamTrack,
+  PROVIDER_CAPABILITIES,
   Q2 as QnHDCons,
   u3 as QnHDConsNeu,
   m3 as QnHDConsPort,
   A2 as QnHDFrameRate,
+  R2 as REJOIN_CREDENTIAL_MAX_AGE_MS,
   RTCView,
+  ad as SCREEN_AUDIO_CODEC_OPTIONS,
+  ac as SCREEN_AUDIO_MEDIA_TAG,
+  G2 as SESSION_REPLACED_EVENT,
+  S2 as SESSION_REPLACED_MESSAGE,
   SUPPORTED_LANGUAGE_CODES,
   SoundPlayer,
   TTS_PROVIDERS,
+  V as VIDEO_QUALITY_ORDER,
   VIRTUAL_BACKGROUND_BLUR,
+  T2 as WAITING_ROOM_DECLINED_MESSAGE,
+  U2 as WAITING_ROOM_ENDED_MESSAGE,
+  W2 as WAITING_ROOM_MESSAGE,
+  V3 as WAITING_ROOM_UNSUPPORTED_MESSAGE,
   f3 as aParams,
   addPanelist,
   a as addVideosGrid,
@@ -2601,304 +2744,360 @@ export {
   allWaitingRoomMembers,
   applyBackgroundBlur,
   applyVirtualBackground,
-  aD as assignParticipantToBreakoutRoom,
-  aR as attachPlayback,
-  Y as autoAdjust,
+  aE as assignParticipantToBreakoutRoom,
+  aT as attachPlayback,
+  Z as autoAdjust,
   banParticipant,
+  i as breakoutRemainingMs,
   b as breakoutRoomUpdated,
   b4 as buildAddVideosGridPlan,
+  ak as buildDisplayMediaOptions,
   e4 as buildMainHostCardPlan,
   d4 as buildMainScreenState,
-  g3 as buildPrepopulateUserMediaPlan,
+  g4 as buildPrepopulateUserMediaPlan,
   f4 as buildScreenShareHostCardPlan,
   bulkUpdateParticipantPermissions,
-  Z as calculateRowsAndColumns,
+  _ as calculateRowsAndColumns,
+  ai as canCaptureDisplayAudio,
+  capabilityTtsSupport,
   e3 as captureCanvasStream,
   a2 as changeVids,
-  _ as checkGrid,
+  $ as checkGrid,
   a10 as checkLimitsAndMakeRequest,
   c3 as checkLimitsAndMakeRequestWithStorage,
   d as checkMediasfuURL,
-  w3 as checkPauseState,
-  $ as checkPermission,
+  w4 as checkPauseState,
+  a0 as checkPermission,
   x3 as checkResumeState,
   b2 as checkScreenShare,
+  g as clearBreakoutTimer,
+  I2 as clearSessionReplaced,
   clearVirtualBackground,
   b3 as clickAudio,
   clickChat,
   d3 as clickScreenShare,
-  W as clickVideo,
+  X as clickVideo,
   d2 as closeAndResize,
   e2 as compareActiveNames,
   f2 as compareScreenStates,
   compositeVirtualBackgroundFrame,
-  f5 as confirmExit,
+  f6 as confirmExit,
   y3 as confirmRecording,
-  aP as confirmStillHere,
-  g as connectIps,
-  h as connectLocalIps,
-  aa as connectLocalSocket,
-  i as connectRecvTransport,
+  aQ as confirmStillHere,
+  g2 as connectIps,
+  h2 as connectLocalIps,
+  ar as connectLocalSocket,
+  i2 as connectRecvTransport,
   j2 as connectSendTransport,
-  k as connectSendTransportAudio,
-  l as connectSendTransportScreen,
+  k2 as connectSendTransportAudio,
+  l2 as connectSendTransportScreen,
+  ab as connectSendTransportScreenAudio,
   m2 as connectSendTransportVideo,
-  a8 as connectSocket,
+  ap as connectSocket,
+  c5 as consumerBackupPreferDelay,
   c2 as consumerResume,
-  a0 as controlMedia,
+  a1 as controlMedia,
   controlMediaHost,
   c as createDeviceClient,
   createLiveSubtitle,
+  L2 as createMemoryRejoinCredentialStorage,
   createResponseJoinRoom,
   createRoomOnMediaSFU,
-  ar as createRoomPoll,
-  n as createSendTransport,
-  aU as createViewerSession,
-  aS as detachPlayback,
-  ab as disableParticipantVideo,
+  as as createRoomPoll,
+  n2 as createSendTransport,
+  aW as createViewerSession,
+  b5 as currentOnlineState,
+  h5 as describeMediaSocketError,
+  aU as detachPlayback,
+  ac2 as disableParticipantVideo,
   disconnect,
-  o as disconnectSendTransportAudio,
+  o2 as disconnectSendTransportAudio,
   p2 as disconnectSendTransportScreen,
-  q as disconnectSendTransportVideo,
-  a9 as disconnectSocket,
+  a9 as disconnectSendTransportScreenAudio,
+  q2 as disconnectSendTransportVideo,
+  aq as disconnectSocket,
   disconnectUserSelf,
-  r as dispStreams,
-  at as endRoomPoll,
+  r2 as dispStreams,
+  au as endRoomPoll,
+  q as extendBreakoutTimer,
   fetchLanguagesViaSocket,
   fetchVoicesViaSocket,
-  l2 as fhdCons,
+  l3 as fhdCons,
   y2 as fhdConsNeu,
   p3 as fhdConsPort,
   D2 as fhdFrameRate,
-  l3 as findOriginalProducerForSpeaker,
-  aI as flipCamera,
+  filterSpeakerLanguages,
+  l4 as findOriginalProducerForSpeaker,
+  aJ as flipCamera,
   focusPanelists,
+  f5 as forgetConsumerBackups,
+  P2 as forgetRejoinCredential,
+  af as forgetScreenAudioProducer,
+  l as formatBreakoutRemaining,
+  d5 as formatMediaSocketError,
   formatNumber,
-  s as generatePageContent,
+  s2 as generatePageContent,
   generateRandomMessages,
   generateRandomParticipants,
   generateRandomPolls,
   generateRandomRequestList,
   generateRandomWaitingRoomList,
-  a42 as getActiveSpeaker,
-  k3 as getActiveTranslationConsumers,
-  Z2 as getAudioGridComponents,
+  a52 as getActiveSpeaker,
+  k4 as getActiveTranslationConsumers,
+  _2 as getAudioGridComponents,
   getAvailableVoices,
-  au as getBreakoutState,
-  aV as getCaptureLimits,
-  aL as getChatMessages,
+  av as getBreakoutState,
+  h as getBreakoutTimer,
+  aX as getCaptureLimits,
+  aM as getChatMessages,
   getCommonLanguages,
   getCurrentParams,
   getDomains,
-  a1 as getEstimate,
-  az as getFocusModeState,
+  a22 as getEstimate,
+  aA as getFocusModeState,
+  aS as getHlsPlaybackCandidates,
+  getLanguageCapability,
   getLanguageMetadata,
   getLanguageName,
   getLanguageNativeName,
-  X2 as getLocalAudioStream,
+  Y2 as getLocalAudioStream,
   getLocalVideoStream,
-  aG as getLocallyPausedProducerIds,
-  a72 as getMediaPermissions,
-  N2 as getModalPosition,
-  a82 as getModerationPermissions,
+  aH as getLocallyPausedProducerIds,
+  a82 as getMediaPermissions,
+  N3 as getModalPosition,
+  a92 as getModerationPermissions,
   getOverlayPosition,
-  b0 as getParticipantMedia,
-  a23 as getParticipantMediaState,
-  aM as getPendingApprovals,
-  a22 as getPipedProducersAlt,
-  aQ as getPlaybackSources,
-  aq as getPollState,
-  aO as getPresenceCheck,
-  a3 as getProducersPiped,
-  aw as getRecordingCapabilities,
-  av as getRecordingNotice,
-  ai as getRecordingState,
-  V2 as getRemoteAudioStreams,
-  U2 as getRemoteVideoStreams,
-  T2 as getRoomReadiness,
-  Y2 as getScreenShareStream,
-  a62 as getSelectedDevices,
-  aN as getSessionTimer,
+  b22 as getParticipantMedia,
+  a32 as getParticipantMediaState,
+  aN as getPendingApprovals,
+  a3 as getPipedProducersAlt,
+  aR as getPlaybackSources,
+  ar2 as getPollState,
+  aP as getPresenceCheck,
+  a4 as getProducersPiped,
+  ax as getRecordingCapabilities,
+  aw as getRecordingNotice,
+  aj2 as getRecordingState,
+  W3 as getRemoteAudioStreams,
+  V4 as getRemoteVideoStreams,
+  U3 as getRoomReadiness,
+  Z2 as getScreenShareStream,
+  a72 as getSelectedDevices,
+  aO as getSessionTimer,
   getSubtitleForSpeaker,
   getSupportedLanguages,
-  ax as getTranslationState,
-  t as getVideos,
-  aA as getVirtualBackgroundState,
-  an as getWhiteboardState,
-  g2 as hParams,
-  q3 as handleCreatePoll,
+  ay as getTranslationState,
+  t2 as getVideos,
+  getVirtualBackgroundFrameSize,
+  aB as getVirtualBackgroundState,
+  ao2 as getWhiteboardState,
+  groupListenerLanguages,
+  g3 as hParams,
+  q4 as handleCreatePoll,
   handleCreateRoom,
-  t3 as handleEndPoll,
+  t4 as handleEndPoll,
   handleJoinRoom,
-  h4 as handleStartBreakout,
-  Q3 as handleStartWhiteboard,
-  a12 as handleStopBreakout,
-  R2 as handleStopWhiteboard,
+  h6 as handleStartBreakout,
+  R3 as handleStartWhiteboard,
+  a13 as handleStopBreakout,
+  S3 as handleStopWhiteboard,
   u4 as handleVotePoll,
   handleWelcomeRequest,
-  k2 as hdCons,
+  k3 as hdCons,
   x2 as hdConsNeu,
-  o2 as hdConsPort,
+  o3 as hdConsPort,
   C2 as hdFrameRate,
-  h2 as hostRequestResponse,
+  h3 as hostRequestResponse,
   initialValuesState,
   j4 as isConsumingTranslationForSpeaker,
+  isLanguageMeasured,
   isLanguageSupported,
-  i3 as isSpeakerInMyBreakoutRoom,
+  i5 as isMediaSocketConnectError,
+  e5 as isNetworkOnlyMediaSocketError,
+  g5 as isRetryableMediaSocketError,
+  ag as isScreenAudioProducer,
+  i4 as isSpeakerInMyBreakoutRoom,
   isSubtitleExpired,
   isVirtualBackgroundBlur,
   isVirtualBackgroundRunning,
-  X as joinConRoom,
-  T as joinConsumeRoom,
+  Y as joinConRoom,
+  U as joinConsumeRoom,
   e as joinLocalRoom,
   f as joinRoom,
   j as joinRoomClient,
   j3 as joinRoomOnMediaSFU,
-  l4 as launchBackground,
-  b5 as launchBreakoutRooms,
-  c5 as launchCoHost,
-  S2 as launchConfigureWhiteboard,
-  g4 as launchConfirmExit,
-  d5 as launchDisplaySettings,
-  i4 as launchMediaSettings,
+  l5 as launchBackground,
+  b6 as launchBreakoutRooms,
+  c6 as launchCoHost,
+  T3 as launchConfigureWhiteboard,
+  g6 as launchConfirmExit,
+  d6 as launchDisplaySettings,
+  i6 as launchMediaSettings,
   j5 as launchMenuModal,
-  k4 as launchMessages,
+  k5 as launchMessages,
   launchPanelists,
-  n3 as launchParticipants,
+  n5 as launchParticipants,
   launchPermissions,
-  v3 as launchPoll,
+  v5 as launchPoll,
   z3 as launchRecording,
-  H2 as launchRequests,
-  J2 as launchSettings,
-  O2 as launchWaiting,
-  $2 as leaveRoom,
-  a52 as listMediaDevices,
-  a32 as listParticipantMediaStates,
+  H3 as launchRequests,
+  J3 as launchSettings,
+  P3 as launchWaiting,
+  a02 as leaveRoom,
+  a62 as listMediaDevices,
+  a42 as listParticipantMediaStates,
+  listenerGroup,
+  ae as markScreenAudioProducer,
   mediaDevices,
   meetingEnded,
   meetingStillThere,
   meetingTimeRemaining,
-  o3 as messageParticipants,
-  v as mixStreams,
+  o4 as messageParticipants,
+  v2 as mixStreams,
   m5 as modifyCoHostSettings,
-  e5 as modifyDisplaySettings,
+  e6 as modifyDisplaySettings,
   m as modifySettings,
-  ad as muteEveryone,
-  aa2 as muteParticipant,
-  p5 as muteParticipants,
-  U as newPipeProducer,
+  ae2 as muteEveryone,
+  ab2 as muteParticipant,
+  p6 as muteParticipants,
+  V2 as newPipeProducer,
   normalizeLanguageCode,
-  w as onScreenChanges,
+  n4 as normalizeRejectionReason,
+  r as normalizeVideoQuality,
+  w2 as onScreenChanges,
   panelistControlMedia,
   panelistFocusChanged,
   panelistsUpdated,
+  O3 as participantLabel,
   participantRequested,
   p4 as pauseOriginalProducer,
-  ak as pauseRoomRecording,
+  al2 as pauseRoomRecording,
   permissionConfigUpdated,
   permissionUpdated,
   personJoined,
   pollUpdated,
+  p5 as preferredConsumerBackup,
   p as prepopulateUserMedia,
   x as processConsumerTransports,
   y as processConsumerTransportsAudio,
-  aY as produceCanvas,
-  a_ as produceDisplay,
-  aZ as produceElement,
-  aW as produceMedia,
-  V as producerClosed,
+  a_ as produceCanvas,
+  b0 as produceDisplay,
+  a$ as produceElement,
+  aY as produceMedia,
+  W as producerClosed,
   producerMediaClosed,
   producerMediaPaused,
   producerMediaResumed,
   pruneExpiredSubtitles,
-  aT as publishWhip,
-  q2 as qhdCons,
+  aV as publishWhip,
+  q3 as qhdCons,
   z2 as qhdConsNeu,
-  r2 as qhdConsPort,
+  r3 as qhdConsPort,
   E2 as qhdFrameRate,
   reInitiateRecording,
-  C as rePort,
-  G as reUpdateInter,
+  D as rePort,
+  H as reUpdateInter,
+  N2 as readRejoinCredential,
+  O2 as readRejoinCredentialAsync,
   z as readjust,
-  aF as reapplyLocalPlayback,
+  aG as reapplyLocalPlayback,
+  am as recallScreenAudioProducer,
   A as receiveAllPipedTransports,
   receiveMessage,
-  a4 as receiveRoomMessages,
+  a5 as receiveRoomMessages,
   A3 as recordPauseTimer,
-  B3 as recordResumeTimer,
-  C3 as recordStartTimer,
+  B4 as recordResumeTimer,
+  C4 as recordStartTimer,
   D3 as recordUpdateTimer,
   recordingNotice,
   registerGlobals,
+  r5 as rememberConsumerBackups,
+  M2 as rememberRejoinCredential,
+  al as rememberScreenAudioProducer,
   removePanelist,
-  ae as removeParticipant,
-  r4 as removeParticipants,
+  af2 as removeParticipant,
+  r6 as removeParticipants,
   removedFromPanelists,
-  B as reorderStreams,
-  a$ as replaceProducerTrack,
-  D as requestScreenShare,
+  B2 as reorderStreams,
+  b1 as replaceProducerTrack,
+  E as requestScreenShare,
   c4 as resolveHostVideoStream,
   a11 as resolveMainHostRenderMode,
-  r3 as resolveSidePanelForceFullDisplay,
-  ag as respondToParticipantRequest,
-  I2 as respondToRequests,
-  P2 as respondToWaiting,
-  af as respondToWaitingParticipant,
-  h3 as resumeOriginalProducer,
-  E as resumePauseAudioStreams,
-  F as resumePauseStreams,
-  al as resumeRoomRecording,
-  a5 as resumeSendTransportAudio,
+  r4 as resolveSidePanelForceFullDisplay,
+  ah2 as respondToParticipantRequest,
+  I3 as respondToRequests,
+  Q3 as respondToWaiting,
+  ag2 as respondToWaitingParticipant,
+  h4 as resumeOriginalProducer,
+  F as resumePauseAudioStreams,
+  G as resumePauseStreams,
+  am2 as resumeRoomRecording,
+  a6 as resumeSendTransportAudio,
   roomRecordParams,
-  a13 as runMediaControl,
+  a23 as runMediaControl,
+  n as scheduleBreakoutWarning,
   F2 as screenFrameRate,
-  s2 as screenParams,
+  s3 as screenParams,
   screenProducerId,
-  i2 as sdCons,
-  w2 as sdConsNeu,
-  n2 as sdConsPort,
-  B2 as sdFrameRate,
-  N as selectVideoProducerCodec,
-  a02 as sendChatMessage,
-  s4 as sendMessage,
-  aC as setBreakoutRooms,
-  ah as setCoHost,
-  a92 as setParticipantMedia,
-  aB as setParticipantPlayback,
-  aK as setRoomMediaPolicy,
-  ay as setTranslationPreference,
-  H as signalNewConsumerTransport,
+  i3 as sdCons,
+  w3 as sdConsNeu,
+  n3 as sdConsPort,
+  B3 as sdFrameRate,
+  selectSegmentationModel,
+  O as selectVideoProducerCodec,
+  a14 as sendChatMessage,
+  s5 as sendMessage,
+  J2 as sessionReplaced,
+  aD as setBreakoutRooms,
+  s as setBreakoutTimer,
+  ai2 as setCoHost,
+  aa2 as setParticipantMedia,
+  aC as setParticipantPlayback,
+  K2 as setRejoinCredentialStorage,
+  aL as setRoomMediaPolicy,
+  aj as setScreenAudioPaused,
+  an as setScreenAudioVolume,
+  az as setTranslationPreference,
+  ah as shouldShareScreenAudio,
+  I as signalNewConsumerTransport,
   sleep,
+  speakerListing,
   startMeetingProgressTimer,
   E3 as startRecording,
   startRecords,
-  aj as startRoomRecording,
-  I as startShareScreen,
+  ak2 as startRoomRecording,
+  J as startShareScreen,
   startVirtualBackgroundFrameLoop,
-  ao as startWhiteboard,
-  aE as stopBreakoutRooms,
-  s3 as stopConsumingTranslation,
-  ac as stopParticipantScreenShare,
-  aX as stopProducing,
+  ap2 as startWhiteboard,
+  aF as stopBreakoutRooms,
+  s4 as stopConsumingTranslation,
+  ad2 as stopParticipantScreenShare,
+  aZ as stopProducing,
+  ao as stopReconnectingWhenRefused,
   F3 as stopRecording,
-  am as stopRoomRecording,
-  J as stopShareScreen,
-  ap as stopWhiteboard,
+  an2 as stopRoomRecording,
+  K as stopShareScreen,
+  aq2 as stopWhiteboard,
   stoppedRecording,
-  K as streamSuccessAudio,
-  L as streamSuccessAudioSwitch,
-  M as streamSuccessScreen,
-  O as streamSuccessVideo,
-  K2 as switchAudio,
-  aH as switchCamera,
-  aJ as switchMicrophone,
-  P as switchUserAudio,
-  Q as switchUserVideo,
-  R as switchUserVideoAlt,
-  L2 as switchVideo,
-  M2 as switchVideoAlt,
+  L as streamSuccessAudio,
+  M as streamSuccessAudioSwitch,
+  N as streamSuccessScreen,
+  P as streamSuccessVideo,
+  k as subscribeBreakoutTimer,
+  supportsAutoDetect,
+  supportsCanvasFilter,
+  K3 as switchAudio,
+  aI as switchCamera,
+  aK as switchMicrophone,
+  Q as switchUserAudio,
+  R as switchUserVideo,
+  S as switchUserVideoAlt,
+  L3 as switchVideo,
+  M4 as switchVideoAlt,
   m4 as syncTranslationStateAfterBreakoutChange,
-  t2 as timeLeftRecording,
+  syncVirtualBackgroundCanvasSize,
+  t3 as timeLeftRecording,
+  aa as toggleScreenAudio,
   translationChannelsAvailable,
   translationConfigUpdated,
   translationError,
@@ -2911,25 +3110,31 @@ export {
   translationSubscribed,
   translationTranscript,
   translationUnsubscribed,
-  S as trigger,
+  T as trigger,
   unfocusPanelists,
   updateConsumingDomains,
   updateLiveSubtitlesFromTranscript,
   updateMediaSettings,
   u2 as updateMicLevel,
-  a6 as updateMiniCardsGrid,
+  a7 as updateMiniCardsGrid,
   updatePanelists,
-  a7 as updateParticipantAudioDecibels,
+  a8 as updateParticipantAudioDecibels,
   updateParticipantPermission,
   updatePermissionConfig,
-  G2 as updateRecording,
+  G3 as updateRecording,
   u as updateRoomParametersClient,
+  updateSegmentationModelForFrame,
   updatedCoHost,
   userWaiting,
-  v2 as vParams,
+  v3 as vParams,
   v4 as validateAlphanumeric,
+  v as validateBreakoutRooms,
   validateWelcomeAlphanumeric,
   validateWelcomeInputs,
-  as as voteInRoomPoll
+  t as videoQualityRank,
+  at as voteInRoomPoll,
+  X2 as waitForRoomAdmission,
+  H2 as wasSessionReplaced,
+  w as withServerVideoQualities
 };
 //# sourceMappingURL=index.js.map

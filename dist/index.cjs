@@ -1,12 +1,12 @@
 "use strict";
 Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-const joinLocalRoom = require("./joinLocalRoom-DwY-3ZsH.cjs");
-const updateParticipantAudioDecibels = require("./updateParticipantAudioDecibels-BJ2PxJJD.cjs");
-const joinRoomOnMediaSFU = require("./joinRoomOnMediaSFU-D2C7q1GK.cjs");
+const joinLocalRoom = require("./joinLocalRoom-DRf1Pr8Z.cjs");
+const updateParticipantAudioDecibels = require("./updateParticipantAudioDecibels-Dwi1wEVt.cjs");
+const joinRoomOnMediaSFU = require("./joinRoomOnMediaSFU-DanIjklG.cjs");
 const translationConsumerSwitch = require("./translationConsumerSwitch-BAsQUpH6.cjs");
-const getParticipantMedia = require("./getParticipantMedia-c2bbdT5f.cjs");
+const audioProcessing = require("./audioProcessing-VCbu70Jt.cjs");
+const getParticipantMedia = require("./getParticipantMedia-CCe5pYeg.cjs");
 const methods_index = require("./methods/index.cjs");
-const audioProcessing = require("./audioProcessing-BpbrdCk-.cjs");
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 var selfie_segmentation = {};
 var hasRequiredSelfie_segmentation;
@@ -2289,6 +2289,86 @@ const DEFAULT_BACKGROUND_BLUR_PIXELS = 16;
 function isVirtualBackgroundBlur(value) {
   return value === VIRTUAL_BACKGROUND_BLUR;
 }
+function getVirtualBackgroundFrameSize(source) {
+  const frame = source;
+  if (!frame) return { width: 0, height: 0 };
+  const width = Number(frame.videoWidth || frame.displayWidth || frame.naturalWidth || frame.width) || 0;
+  const height = Number(frame.videoHeight || frame.displayHeight || frame.naturalHeight || frame.height) || 0;
+  return width > 0 && height > 0 ? { width, height } : { width: 0, height: 0 };
+}
+function syncVirtualBackgroundCanvasSize(canvas, source, fallbackSource) {
+  let { width, height } = getVirtualBackgroundFrameSize(source);
+  if (!width || !height) ({ width, height } = getVirtualBackgroundFrameSize(fallbackSource));
+  if (!width || !height || canvas.width === width && canvas.height === height) return false;
+  canvas.width = width;
+  canvas.height = height;
+  return true;
+}
+function selectSegmentationModel(width, height) {
+  return width > height ? 1 : 0;
+}
+const segmentationModels = /* @__PURE__ */ new WeakMap();
+function updateSegmentationModelForFrame(segmentation, width, height) {
+  const model = selectSegmentationModel(width, height);
+  if (!segmentation || !width || !height || segmentationModels.get(segmentation) === model) return model;
+  segmentationModels.set(segmentation, model);
+  segmentation.setOptions({ modelSelection: model, selfieMode: false });
+  return model;
+}
+let canvasFilterSupport = null;
+function supportsCanvasFilter() {
+  if (canvasFilterSupport !== null) return canvasFilterSupport;
+  canvasFilterSupport = false;
+  try {
+    if (typeof document === "undefined") return canvasFilterSupport;
+    const canvas = document.createElement("canvas");
+    canvas.width = 9;
+    canvas.height = 9;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx || !("filter" in ctx)) return canvasFilterSupport;
+    ctx.filter = "blur(2px)";
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(4, 4, 1, 1);
+    canvasFilterSupport = ctx.getImageData(1, 4, 1, 1).data[3] > 0;
+  } catch {
+    canvasFilterSupport = false;
+  }
+  return canvasFilterSupport;
+}
+const scratchCanvases = /* @__PURE__ */ new WeakMap();
+function getScratchCanvas(owner) {
+  let canvas = scratchCanvases.get(owner) || null;
+  if (!canvas) {
+    if (typeof OffscreenCanvas !== "undefined") canvas = new OffscreenCanvas(1, 1);
+    else if (typeof document !== "undefined") canvas = document.createElement("canvas");
+    if (canvas) scratchCanvases.set(owner, canvas);
+  }
+  return canvas;
+}
+function drawDownscaledBlur(ctx, sourceImage, width, height, blurPixels) {
+  const scratch = getScratchCanvas(ctx);
+  const scratchCtx = scratch?.getContext("2d");
+  if (!scratch || !scratchCtx) return false;
+  const steps = Math.max(1, Math.min(6, Math.round(Math.log2(Math.max(2, blurPixels * 2)))));
+  let w = Math.max(1, Math.round(width / 2));
+  let h = Math.max(1, Math.round(height / 2));
+  if (scratch.width !== w || scratch.height !== h) {
+    scratch.width = w;
+    scratch.height = h;
+  }
+  scratchCtx.imageSmoothingEnabled = true;
+  scratchCtx.imageSmoothingQuality = "high";
+  scratchCtx.drawImage(sourceImage, 0, 0, w, h);
+  for (let i = 1; i < steps; i += 1) {
+    const nextW = Math.max(1, Math.round(w / 2));
+    const nextH = Math.max(1, Math.round(h / 2));
+    scratchCtx.drawImage(scratch, 0, 0, w, h, 0, 0, nextW, nextH);
+    w = nextW;
+    h = nextH;
+  }
+  ctx.drawImage(scratch, 0, 0, w, h, 0, 0, width, height);
+  return true;
+}
 function compositeVirtualBackgroundFrame({
   ctx,
   segmentationMask,
@@ -2297,14 +2377,21 @@ function compositeVirtualBackgroundFrame({
   width,
   height,
   repeatPattern = "repeat",
-  blurFallbackPixels = 0
+  blurFallbackPixels = 0,
+  maskFeatherPixels,
+  canvasFilterSupported
 }) {
-  const previousFilter = ctx.filter;
+  const filterSupported = canvasFilterSupported ?? supportsCanvasFilter();
+  const feather = Math.max(0, maskFeatherPixels ?? Math.round(Math.min(width, height) / 240));
   ctx.save();
   try {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = "source-over";
+    if (filterSupported && feather > 0) ctx.filter = `blur(${feather}px)`;
     ctx.drawImage(segmentationMask, 0, 0, width, height);
+    if (filterSupported) ctx.filter = "none";
     ctx.globalCompositeOperation = "source-in";
     ctx.drawImage(sourceImage, 0, 0, width, height);
     ctx.globalCompositeOperation = "destination-over";
@@ -2313,25 +2400,31 @@ function compositeVirtualBackgroundFrame({
       ctx.fillStyle = pattern || "transparent";
       ctx.fillRect(0, 0, width, height);
     } else if (blurFallbackPixels > 0) {
-      ctx.filter = `blur(${blurFallbackPixels}px)`;
-      const bleed = Math.max(2, blurFallbackPixels * 2);
-      ctx.drawImage(
-        sourceImage,
-        -bleed,
-        -bleed,
-        width + bleed * 2,
-        height + bleed * 2
-      );
+      if (filterSupported) {
+        ctx.filter = `blur(${blurFallbackPixels}px)`;
+        ctx.drawImage(sourceImage, 0, 0, width, height);
+        ctx.filter = "none";
+        if (!drawDownscaledBlur(ctx, sourceImage, width, height, blurFallbackPixels)) {
+          ctx.drawImage(sourceImage, 0, 0, width, height);
+        }
+      } else if (!drawDownscaledBlur(ctx, sourceImage, width, height, blurFallbackPixels)) {
+        ctx.drawImage(sourceImage, 0, 0, width, height);
+      }
     }
   } finally {
-    ctx.filter = previousFilter || "none";
+    if (filterSupported) ctx.filter = "none";
     ctx.globalCompositeOperation = "source-over";
     ctx.restore();
   }
 }
 const activeLoops = /* @__PURE__ */ new WeakMap();
 const activeFrames = /* @__PURE__ */ new WeakMap();
-function startVirtualBackgroundFrameLoop({ owner, processFrame, shouldContinue, keepProcessingWhenHidden = true }) {
+function startVirtualBackgroundFrameLoop({
+  owner,
+  processFrame,
+  shouldContinue,
+  keepProcessingWhenHidden = true
+}) {
   activeLoops.get(owner)?.();
   let stopped = false;
   let inFlight = false;
@@ -2356,12 +2449,15 @@ function startVirtualBackgroundFrameLoop({ owner, processFrame, shouldContinue, 
       stop();
       return;
     }
-    if (document.hidden && keepProcessingWhenHidden) timeoutId = setTimeout(() => {
-      void runFrame();
-    }, 200);
-    else animationFrameId = requestAnimationFrame(() => {
-      void runFrame();
-    });
+    if (document.hidden && keepProcessingWhenHidden) {
+      timeoutId = setTimeout(() => {
+        void runFrame();
+      }, 200);
+    } else {
+      animationFrameId = requestAnimationFrame(() => {
+        void runFrame();
+      });
+    }
   };
   const runFrame = async () => {
     animationFrameId = null;
@@ -2412,11 +2508,28 @@ function loadImage(src) {
     image.src = src;
   });
 }
+function waitForVideoFrameSize(video, timeoutMs = 3e3) {
+  if (video.videoWidth > 0 && video.videoHeight > 0) return Promise.resolve();
+  return new Promise((resolve) => {
+    const done = () => {
+      if (video.videoWidth > 0 && video.videoHeight > 0 || Date.now() >= deadline) {
+        clearInterval(poll);
+        video.removeEventListener("loadedmetadata", done);
+        video.removeEventListener("resize", done);
+        resolve();
+      }
+    };
+    const deadline = Date.now() + timeoutMs;
+    const poll = setInterval(done, 50);
+    video.addEventListener("loadedmetadata", done);
+    video.addEventListener("resize", done);
+  });
+}
 async function applyVirtualBackground({
   parameters,
   image,
   frameRate = 30,
-  modelSelection = 1,
+  modelSelection,
   publish = true,
   assetPath = MEDIAPIPE_CDN,
   blurPixels = 0,
@@ -2437,9 +2550,6 @@ async function applyVirtualBackground({
   const previousSession = session;
   let candidateStop = null;
   try {
-    const settings = sourceTrack.getSettings ? sourceTrack.getSettings() : {};
-    const width = Number(settings.width) || 640;
-    const height = Number(settings.height) || 360;
     const resolvedBlurPixels = Math.max(0, Number(blurPixels) || 0);
     const backgroundImage = resolvedBlurPixels > 0 ? null : typeof image === "string" ? await loadImage(image) : image;
     const producer = publish ? live.videoProducer || live.localVideoProducer : null;
@@ -2457,19 +2567,28 @@ async function applyVirtualBackground({
     video.srcObject = new MediaStream([processingTrack]);
     await video.play().catch(() => {
     });
+    await waitForVideoFrameSize(video);
     const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
+    const { width, height } = getVirtualBackgroundFrameSize(video);
+    canvas.width = width || 640;
+    canvas.height = height || 360;
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("This browser cannot composite a background.");
     const base = assetPath.endsWith("/") ? assetPath.slice(0, -1) : assetPath;
     const segmentation = new selfie_segmentationExports.SelfieSegmentation({
       locateFile: (file) => `${base}/${file}`
     });
-    segmentation.setOptions({ modelSelection, selfieMode: false });
+    if (modelSelection === void 0) {
+      updateSegmentationModelForFrame(segmentation, canvas.width, canvas.height);
+    } else {
+      segmentation.setOptions({ modelSelection, selfieMode: false });
+    }
     await segmentation.initialize();
     segmentation.onResults((results) => {
       try {
+        if (syncVirtualBackgroundCanvasSize(canvas, results.image, video) && modelSelection === void 0) {
+          updateSegmentationModelForFrame(segmentation, canvas.width, canvas.height);
+        }
         if (!canvas.width || !canvas.height) return;
         compositeVirtualBackgroundFrame({
           ctx,
@@ -2579,18 +2698,38 @@ async function clearVirtualBackground({
 function isVirtualBackgroundRunning() {
   return session !== null;
 }
+exports.BREAKOUT_DURATION_CHOICES = joinLocalRoom.BREAKOUT_DURATION_CHOICES;
+exports.BREAKOUT_WARNING_MS = joinLocalRoom.BREAKOUT_WARNING_MS;
+exports.VIDEO_QUALITY_ORDER = joinLocalRoom.VIDEO_QUALITY_ORDER;
 exports.addVideosGrid = joinLocalRoom.addVideosGrid;
+exports.breakoutRemainingMs = joinLocalRoom.breakoutRemainingMs;
 exports.breakoutRoomUpdated = joinLocalRoom.breakoutRoomUpdated;
 exports.checkMediasfuURL = joinLocalRoom.checkMediasfuURL;
+exports.clearBreakoutTimer = joinLocalRoom.clearBreakoutTimer;
 exports.createDeviceClient = joinLocalRoom.createDeviceClient;
+exports.extendBreakoutTimer = joinLocalRoom.extendBreakoutTimer;
+exports.formatBreakoutRemaining = joinLocalRoom.formatBreakoutRemaining;
+exports.getBreakoutTimer = joinLocalRoom.getBreakoutTimer;
 exports.joinLocalRoom = joinLocalRoom.joinLocalRoom;
 exports.joinRoom = joinLocalRoom.joinRoom;
 exports.joinRoomClient = joinLocalRoom.joinRoomClient;
 exports.modifySettings = joinLocalRoom.modifySettings;
+exports.normalizeVideoQuality = joinLocalRoom.normalizeVideoQuality;
 exports.prepopulateUserMedia = joinLocalRoom.prepopulateUserMedia;
+exports.scheduleBreakoutWarning = joinLocalRoom.scheduleBreakoutWarning;
+exports.setBreakoutTimer = joinLocalRoom.setBreakoutTimer;
+exports.subscribeBreakoutTimer = joinLocalRoom.subscribeBreakoutTimer;
 exports.updateRoomParametersClient = joinLocalRoom.updateRoomParametersClient;
+exports.validateBreakoutRooms = joinLocalRoom.validateBreakoutRooms;
+exports.videoQualityRank = joinLocalRoom.videoQualityRank;
+exports.withServerVideoQualities = joinLocalRoom.withServerVideoQualities;
+exports.CONSUME_REJECTION_COOLDOWN_MS = updateParticipantAudioDecibels.CONSUME_REJECTION_COOLDOWN_MS;
+exports.SCREEN_AUDIO_CODEC_OPTIONS = updateParticipantAudioDecibels.SCREEN_AUDIO_CODEC_OPTIONS;
+exports.SCREEN_AUDIO_MEDIA_TAG = updateParticipantAudioDecibels.SCREEN_AUDIO_MEDIA_TAG;
 exports.autoAdjust = updateParticipantAudioDecibels.autoAdjust;
+exports.buildDisplayMediaOptions = updateParticipantAudioDecibels.buildDisplayMediaOptions;
 exports.calculateRowsAndColumns = updateParticipantAudioDecibels.calculateRowsAndColumns;
+exports.canCaptureDisplayAudio = updateParticipantAudioDecibels.canCaptureDisplayAudio;
 exports.changeVids = updateParticipantAudioDecibels.changeVids;
 exports.checkGrid = updateParticipantAudioDecibels.checkGrid;
 exports.checkPermission = updateParticipantAudioDecibels.checkPermission;
@@ -2606,6 +2745,7 @@ exports.connectRecvTransport = updateParticipantAudioDecibels.connectRecvTranspo
 exports.connectSendTransport = updateParticipantAudioDecibels.connectSendTransport;
 exports.connectSendTransportAudio = updateParticipantAudioDecibels.connectSendTransportAudio;
 exports.connectSendTransportScreen = updateParticipantAudioDecibels.connectSendTransportScreen;
+exports.connectSendTransportScreenAudio = updateParticipantAudioDecibels.connectSendTransportScreenAudio;
 exports.connectSendTransportVideo = updateParticipantAudioDecibels.connectSendTransportVideo;
 exports.connectSocket = updateParticipantAudioDecibels.connectSocket;
 exports.consumerResume = updateParticipantAudioDecibels.consumerResume;
@@ -2613,16 +2753,20 @@ exports.controlMedia = updateParticipantAudioDecibels.controlMedia;
 exports.createSendTransport = updateParticipantAudioDecibels.createSendTransport;
 exports.disconnectSendTransportAudio = updateParticipantAudioDecibels.disconnectSendTransportAudio;
 exports.disconnectSendTransportScreen = updateParticipantAudioDecibels.disconnectSendTransportScreen;
+exports.disconnectSendTransportScreenAudio = updateParticipantAudioDecibels.disconnectSendTransportScreenAudio;
 exports.disconnectSendTransportVideo = updateParticipantAudioDecibels.disconnectSendTransportVideo;
 exports.disconnectSocket = updateParticipantAudioDecibels.disconnectSocket;
 exports.dispStreams = updateParticipantAudioDecibels.dispStreams;
+exports.forgetScreenAudioProducer = updateParticipantAudioDecibels.forgetScreenAudioProducer;
 exports.generatePageContent = updateParticipantAudioDecibels.generatePageContent;
 exports.getEstimate = updateParticipantAudioDecibels.getEstimate;
 exports.getPipedProducersAlt = updateParticipantAudioDecibels.getPipedProducersAlt;
 exports.getProducersPiped = updateParticipantAudioDecibels.getProducersPiped;
 exports.getVideos = updateParticipantAudioDecibels.getVideos;
+exports.isScreenAudioProducer = updateParticipantAudioDecibels.isScreenAudioProducer;
 exports.joinConRoom = updateParticipantAudioDecibels.joinConRoom;
 exports.joinConsumeRoom = updateParticipantAudioDecibels.joinConsumeRoom;
+exports.markScreenAudioProducer = updateParticipantAudioDecibels.markScreenAudioProducer;
 exports.mixStreams = updateParticipantAudioDecibels.mixStreams;
 exports.newPipeProducer = updateParticipantAudioDecibels.newPipeProducer;
 exports.onScreenChanges = updateParticipantAudioDecibels.onScreenChanges;
@@ -2632,16 +2776,22 @@ exports.producerClosed = updateParticipantAudioDecibels.producerClosed;
 exports.rePort = updateParticipantAudioDecibels.rePort;
 exports.reUpdateInter = updateParticipantAudioDecibels.reUpdateInter;
 exports.readjust = updateParticipantAudioDecibels.readjust;
+exports.recallScreenAudioProducer = updateParticipantAudioDecibels.recallScreenAudioProducer;
 exports.receiveAllPipedTransports = updateParticipantAudioDecibels.receiveAllPipedTransports;
 exports.receiveRoomMessages = updateParticipantAudioDecibels.receiveRoomMessages;
+exports.rememberScreenAudioProducer = updateParticipantAudioDecibels.rememberScreenAudioProducer;
 exports.reorderStreams = updateParticipantAudioDecibels.reorderStreams;
 exports.requestScreenShare = updateParticipantAudioDecibels.requestScreenShare;
 exports.resumePauseAudioStreams = updateParticipantAudioDecibels.resumePauseAudioStreams;
 exports.resumePauseStreams = updateParticipantAudioDecibels.resumePauseStreams;
 exports.resumeSendTransportAudio = updateParticipantAudioDecibels.resumeSendTransportAudio;
 exports.selectVideoProducerCodec = updateParticipantAudioDecibels.selectVideoProducerCodec;
+exports.setScreenAudioPaused = updateParticipantAudioDecibels.setScreenAudioPaused;
+exports.setScreenAudioVolume = updateParticipantAudioDecibels.setScreenAudioVolume;
+exports.shouldShareScreenAudio = updateParticipantAudioDecibels.shouldShareScreenAudio;
 exports.signalNewConsumerTransport = updateParticipantAudioDecibels.signalNewConsumerTransport;
 exports.startShareScreen = updateParticipantAudioDecibels.startShareScreen;
+exports.stopReconnectingWhenRefused = updateParticipantAudioDecibels.stopReconnectingWhenRefused;
 exports.stopShareScreen = updateParticipantAudioDecibels.stopShareScreen;
 exports.streamSuccessAudio = updateParticipantAudioDecibels.streamSuccessAudio;
 exports.streamSuccessAudioSwitch = updateParticipantAudioDecibels.streamSuccessAudioSwitch;
@@ -2650,6 +2800,7 @@ exports.streamSuccessVideo = updateParticipantAudioDecibels.streamSuccessVideo;
 exports.switchUserAudio = updateParticipantAudioDecibels.switchUserAudio;
 exports.switchUserVideo = updateParticipantAudioDecibels.switchUserVideo;
 exports.switchUserVideoAlt = updateParticipantAudioDecibels.switchUserVideoAlt;
+exports.toggleScreenAudio = updateParticipantAudioDecibels.toggleScreenAudio;
 exports.trigger = updateParticipantAudioDecibels.trigger;
 exports.updateMicLevel = updateParticipantAudioDecibels.updateMicLevel;
 exports.updateMiniCardsGrid = updateParticipantAudioDecibels.updateMiniCardsGrid;
@@ -2658,16 +2809,26 @@ exports.QnHDCons = joinRoomOnMediaSFU.QnHDCons;
 exports.QnHDConsNeu = joinRoomOnMediaSFU.QnHDConsNeu;
 exports.QnHDConsPort = joinRoomOnMediaSFU.QnHDConsPort;
 exports.QnHDFrameRate = joinRoomOnMediaSFU.QnHDFrameRate;
+exports.REJOIN_CREDENTIAL_MAX_AGE_MS = joinRoomOnMediaSFU.REJOIN_CREDENTIAL_MAX_AGE_MS;
+exports.SESSION_REPLACED_EVENT = joinRoomOnMediaSFU.SESSION_REPLACED_EVENT;
+exports.SESSION_REPLACED_MESSAGE = joinRoomOnMediaSFU.SESSION_REPLACED_MESSAGE;
+exports.WAITING_ROOM_DECLINED_MESSAGE = joinRoomOnMediaSFU.WAITING_ROOM_DECLINED_MESSAGE;
+exports.WAITING_ROOM_ENDED_MESSAGE = joinRoomOnMediaSFU.WAITING_ROOM_ENDED_MESSAGE;
+exports.WAITING_ROOM_MESSAGE = joinRoomOnMediaSFU.WAITING_ROOM_MESSAGE;
+exports.WAITING_ROOM_UNSUPPORTED_MESSAGE = joinRoomOnMediaSFU.WAITING_ROOM_UNSUPPORTED_MESSAGE;
 exports.aParams = joinRoomOnMediaSFU.aParams;
 exports.captureCanvasStream = joinRoomOnMediaSFU.captureCanvasStream;
 exports.checkLimitsAndMakeRequest = joinRoomOnMediaSFU.checkLimitsAndMakeRequest;
 exports.checkLimitsAndMakeRequestWithStorage = joinRoomOnMediaSFU.checkLimitsAndMakeRequestWithStorage;
+exports.clearSessionReplaced = joinRoomOnMediaSFU.clearSessionReplaced;
 exports.clickAudio = joinRoomOnMediaSFU.clickAudio;
 exports.clickScreenShare = joinRoomOnMediaSFU.clickScreenShare;
+exports.createMemoryRejoinCredentialStorage = joinRoomOnMediaSFU.createMemoryRejoinCredentialStorage;
 exports.fhdCons = joinRoomOnMediaSFU.fhdCons;
 exports.fhdConsNeu = joinRoomOnMediaSFU.fhdConsNeu;
 exports.fhdConsPort = joinRoomOnMediaSFU.fhdConsPort;
 exports.fhdFrameRate = joinRoomOnMediaSFU.fhdFrameRate;
+exports.forgetRejoinCredential = joinRoomOnMediaSFU.forgetRejoinCredential;
 exports.hParams = joinRoomOnMediaSFU.hParams;
 exports.hdCons = joinRoomOnMediaSFU.hdCons;
 exports.hdConsNeu = joinRoomOnMediaSFU.hdConsNeu;
@@ -2679,14 +2840,21 @@ exports.qhdCons = joinRoomOnMediaSFU.qhdCons;
 exports.qhdConsNeu = joinRoomOnMediaSFU.qhdConsNeu;
 exports.qhdConsPort = joinRoomOnMediaSFU.qhdConsPort;
 exports.qhdFrameRate = joinRoomOnMediaSFU.qhdFrameRate;
+exports.readRejoinCredential = joinRoomOnMediaSFU.readRejoinCredential;
+exports.readRejoinCredentialAsync = joinRoomOnMediaSFU.readRejoinCredentialAsync;
+exports.rememberRejoinCredential = joinRoomOnMediaSFU.rememberRejoinCredential;
 exports.screenFrameRate = joinRoomOnMediaSFU.screenFrameRate;
 exports.screenParams = joinRoomOnMediaSFU.screenParams;
 exports.sdCons = joinRoomOnMediaSFU.sdCons;
 exports.sdConsNeu = joinRoomOnMediaSFU.sdConsNeu;
 exports.sdConsPort = joinRoomOnMediaSFU.sdConsPort;
 exports.sdFrameRate = joinRoomOnMediaSFU.sdFrameRate;
+exports.sessionReplaced = joinRoomOnMediaSFU.sessionReplaced;
+exports.setRejoinCredentialStorage = joinRoomOnMediaSFU.setRejoinCredentialStorage;
 exports.timeLeftRecording = joinRoomOnMediaSFU.timeLeftRecording;
 exports.vParams = joinRoomOnMediaSFU.vParams;
+exports.waitForRoomAdmission = joinRoomOnMediaSFU.waitForRoomAdmission;
+exports.wasSessionReplaced = joinRoomOnMediaSFU.wasSessionReplaced;
 exports.buildAddVideosGridPlan = translationConsumerSwitch.buildAddVideosGridPlan;
 exports.buildMainHostCardPlan = translationConsumerSwitch.buildMainHostCardPlan;
 exports.buildMainScreenState = translationConsumerSwitch.buildMainScreenState;
@@ -2703,6 +2871,21 @@ exports.resolveSidePanelForceFullDisplay = translationConsumerSwitch.resolveSide
 exports.resumeOriginalProducer = translationConsumerSwitch.resumeOriginalProducer;
 exports.stopConsumingTranslation = translationConsumerSwitch.stopConsumingTranslation;
 exports.syncTranslationStateAfterBreakoutChange = translationConsumerSwitch.syncTranslationStateAfterBreakoutChange;
+exports.CONSUMER_BACKUP_PREFER_DELAY_MS = audioProcessing.CONSUMER_BACKUP_PREFER_DELAY_MS;
+exports.MEDIA_CONNECTION_REJECTION_REASONS = audioProcessing.MEDIA_CONNECTION_REJECTION_REASONS;
+exports.MediaSocketConnectError = audioProcessing.MediaSocketConnectError;
+exports.consumerBackupPreferDelay = audioProcessing.consumerBackupPreferDelay;
+exports.currentOnlineState = audioProcessing.currentOnlineState;
+exports.describeMediaSocketError = audioProcessing.describeMediaSocketError;
+exports.forgetConsumerBackups = audioProcessing.forgetConsumerBackups;
+exports.formatMediaSocketError = audioProcessing.formatMediaSocketError;
+exports.isMediaSocketConnectError = audioProcessing.isMediaSocketConnectError;
+exports.isNetworkOnlyMediaSocketError = audioProcessing.isNetworkOnlyMediaSocketError;
+exports.isRetryableMediaSocketError = audioProcessing.isRetryableMediaSocketError;
+exports.normalizeRejectionReason = audioProcessing.normalizeRejectionReason;
+exports.preferredConsumerBackup = audioProcessing.preferredConsumerBackup;
+exports.rememberConsumerBackups = audioProcessing.rememberConsumerBackups;
+exports.validateAlphanumeric = audioProcessing.validateAlphanumeric;
 exports.assignParticipantToBreakoutRoom = getParticipantMedia.assignParticipantToBreakoutRoom;
 exports.attachPlayback = getParticipantMedia.attachPlayback;
 exports.checkPauseState = getParticipantMedia.checkPauseState;
@@ -2723,6 +2906,7 @@ exports.getCaptureLimits = getParticipantMedia.getCaptureLimits;
 exports.getChatMessages = getParticipantMedia.getChatMessages;
 exports.getCurrentParams = getParticipantMedia.getCurrentParams;
 exports.getFocusModeState = getParticipantMedia.getFocusModeState;
+exports.getHlsPlaybackCandidates = getParticipantMedia.getHlsPlaybackCandidates;
 exports.getLocalAudioStream = getParticipantMedia.getLocalAudioStream;
 exports.getLocalVideoStream = getParticipantMedia.getLocalVideoStream;
 exports.getLocallyPausedProducerIds = getParticipantMedia.getLocallyPausedProducerIds;
@@ -2778,6 +2962,7 @@ exports.modifyDisplaySettings = getParticipantMedia.modifyDisplaySettings;
 exports.muteEveryone = getParticipantMedia.muteEveryone;
 exports.muteParticipant = getParticipantMedia.muteParticipant;
 exports.muteParticipants = getParticipantMedia.muteParticipants;
+exports.participantLabel = getParticipantMedia.participantLabel;
 exports.pauseRoomRecording = getParticipantMedia.pauseRoomRecording;
 exports.produceCanvas = getParticipantMedia.produceCanvas;
 exports.produceDisplay = getParticipantMedia.produceDisplay;
@@ -2822,9 +3007,17 @@ exports.switchVideo = getParticipantMedia.switchVideo;
 exports.switchVideoAlt = getParticipantMedia.switchVideoAlt;
 exports.updateRecording = getParticipantMedia.updateRecording;
 exports.voteInRoomPoll = getParticipantMedia.voteInRoomPoll;
+exports.AUTO_DETECT_LANGUAGES = methods_index.AUTO_DETECT_LANGUAGES;
 exports.COMMON_LANGUAGE_CODES = methods_index.COMMON_LANGUAGE_CODES;
+exports.LANGUAGE_CAPABILITIES = methods_index.LANGUAGE_CAPABILITIES;
+exports.LANGUAGE_CAPABILITIES_MEASURED_AT = methods_index.LANGUAGE_CAPABILITIES_MEASURED_AT;
+exports.LANGUAGE_CAPABILITY_PRESET_STACKS = methods_index.LANGUAGE_CAPABILITY_PRESET_STACKS;
+exports.LISTENER_GROUP_LABELS = methods_index.LISTENER_GROUP_LABELS;
+exports.LISTENER_GROUP_NOTES = methods_index.LISTENER_GROUP_NOTES;
+exports.MEASURED_LANGUAGE_CODES = methods_index.MEASURED_LANGUAGE_CODES;
 exports.MediaStream = methods_index.MediaStream;
 exports.MediaStreamTrack = methods_index.MediaStreamTrack;
+exports.PROVIDER_CAPABILITIES = methods_index.PROVIDER_CAPABILITIES;
 exports.RTCView = methods_index.RTCView;
 exports.SUPPORTED_LANGUAGE_CODES = methods_index.SUPPORTED_LANGUAGE_CODES;
 exports.SoundPlayer = methods_index.SoundPlayer;
@@ -2836,6 +3029,7 @@ exports.allMembersRest = methods_index.allMembersRest;
 exports.allWaitingRoomMembers = methods_index.allWaitingRoomMembers;
 exports.banParticipant = methods_index.banParticipant;
 exports.bulkUpdateParticipantPermissions = methods_index.bulkUpdateParticipantPermissions;
+exports.capabilityTtsSupport = methods_index.capabilityTtsSupport;
 exports.clickChat = methods_index.clickChat;
 exports.controlMediaHost = methods_index.controlMediaHost;
 exports.createLiveSubtitle = methods_index.createLiveSubtitle;
@@ -2845,6 +3039,7 @@ exports.disconnect = methods_index.disconnect;
 exports.disconnectUserSelf = methods_index.disconnectUserSelf;
 exports.fetchLanguagesViaSocket = methods_index.fetchLanguagesViaSocket;
 exports.fetchVoicesViaSocket = methods_index.fetchVoicesViaSocket;
+exports.filterSpeakerLanguages = methods_index.filterSpeakerLanguages;
 exports.focusPanelists = methods_index.focusPanelists;
 exports.formatNumber = methods_index.formatNumber;
 exports.generateRandomMessages = methods_index.generateRandomMessages;
@@ -2855,20 +3050,24 @@ exports.generateRandomWaitingRoomList = methods_index.generateRandomWaitingRoomL
 exports.getAvailableVoices = methods_index.getAvailableVoices;
 exports.getCommonLanguages = methods_index.getCommonLanguages;
 exports.getDomains = methods_index.getDomains;
+exports.getLanguageCapability = methods_index.getLanguageCapability;
 exports.getLanguageMetadata = methods_index.getLanguageMetadata;
 exports.getLanguageName = methods_index.getLanguageName;
 exports.getLanguageNativeName = methods_index.getLanguageNativeName;
 exports.getOverlayPosition = methods_index.getOverlayPosition;
 exports.getSubtitleForSpeaker = methods_index.getSubtitleForSpeaker;
 exports.getSupportedLanguages = methods_index.getSupportedLanguages;
+exports.groupListenerLanguages = methods_index.groupListenerLanguages;
 exports.handleCreateRoom = methods_index.handleCreateRoom;
 exports.handleJoinRoom = methods_index.handleJoinRoom;
 exports.handleWelcomeRequest = methods_index.handleWelcomeRequest;
 exports.initialValuesState = methods_index.initialValuesState;
+exports.isLanguageMeasured = methods_index.isLanguageMeasured;
 exports.isLanguageSupported = methods_index.isLanguageSupported;
 exports.isSubtitleExpired = methods_index.isSubtitleExpired;
 exports.launchPanelists = methods_index.launchPanelists;
 exports.launchPermissions = methods_index.launchPermissions;
+exports.listenerGroup = methods_index.listenerGroup;
 exports.mediaDevices = methods_index.mediaDevices;
 exports.meetingEnded = methods_index.meetingEnded;
 exports.meetingStillThere = methods_index.meetingStillThere;
@@ -2895,9 +3094,11 @@ exports.removedFromPanelists = methods_index.removedFromPanelists;
 exports.roomRecordParams = methods_index.roomRecordParams;
 exports.screenProducerId = methods_index.screenProducerId;
 exports.sleep = methods_index.sleep;
+exports.speakerListing = methods_index.speakerListing;
 exports.startMeetingProgressTimer = methods_index.startMeetingProgressTimer;
 exports.startRecords = methods_index.startRecords;
 exports.stoppedRecording = methods_index.stoppedRecording;
+exports.supportsAutoDetect = methods_index.supportsAutoDetect;
 exports.translationChannelsAvailable = methods_index.translationChannelsAvailable;
 exports.translationConfigUpdated = methods_index.translationConfigUpdated;
 exports.translationError = methods_index.translationError;
@@ -2921,14 +3122,18 @@ exports.updatedCoHost = methods_index.updatedCoHost;
 exports.userWaiting = methods_index.userWaiting;
 exports.validateWelcomeAlphanumeric = methods_index.validateWelcomeAlphanumeric;
 exports.validateWelcomeInputs = methods_index.validateWelcomeInputs;
-exports.validateAlphanumeric = audioProcessing.validateAlphanumeric;
 exports.DEFAULT_BACKGROUND_BLUR_PIXELS = DEFAULT_BACKGROUND_BLUR_PIXELS;
 exports.VIRTUAL_BACKGROUND_BLUR = VIRTUAL_BACKGROUND_BLUR;
 exports.applyBackgroundBlur = applyBackgroundBlur;
 exports.applyVirtualBackground = applyVirtualBackground;
 exports.clearVirtualBackground = clearVirtualBackground;
 exports.compositeVirtualBackgroundFrame = compositeVirtualBackgroundFrame;
+exports.getVirtualBackgroundFrameSize = getVirtualBackgroundFrameSize;
 exports.isVirtualBackgroundBlur = isVirtualBackgroundBlur;
 exports.isVirtualBackgroundRunning = isVirtualBackgroundRunning;
+exports.selectSegmentationModel = selectSegmentationModel;
 exports.startVirtualBackgroundFrameLoop = startVirtualBackgroundFrameLoop;
+exports.supportsCanvasFilter = supportsCanvasFilter;
+exports.syncVirtualBackgroundCanvasSize = syncVirtualBackgroundCanvasSize;
+exports.updateSegmentationModelForFrame = updateSegmentationModelForFrame;
 //# sourceMappingURL=index.cjs.map

@@ -1,6 +1,7 @@
 import type { CreateMediaSFURoomOptions, JoinMediaSFURoomOptions } from '../../types/types';
 import { resolveMediaSFURoomApi } from './resolveMediaSFURoomApi';
 import { waitForRoomAdmission, WAITING_ROOM_DECLINED_MESSAGE } from './waitForRoomAdmission';
+import { readRejoinCredentialAsync, rememberRejoinCredential } from './rejoinCredentialStore';
 
 export type CreateJoinRoomType = (options: {
   payload: CreateMediaSFURoomOptions | JoinMediaSFURoomOptions;
@@ -37,11 +38,13 @@ export type JoinRoomOnMediaSFUType = (options: {
   success: boolean;
 }>;
 
-const readResponseError = async (response: Response): Promise<string> => {
+const readResponseError = async (response: Response, responseText?: string): Promise<string> => {
   const fallbackMessage = `HTTP error! Status: ${response.status}`;
 
   try {
-    const responseText = await response.text();
+    if (responseText === undefined) {
+      responseText = await response.text();
+    }
 
     if (!responseText) {
       return fallbackMessage;
@@ -96,23 +99,45 @@ export const joinRoomOnMediaSFU: CreateJoinRoomType = async ({
 
     const finalLink = resolveMediaSFURoomApi(localLink, 'joinRoom');
 
+    // participant-rejoin-v1: after a reload or restart, prove this client is the same participant with the credential
+    // it last received for this room and name. Older servers ignore the extra field.
+    const join = payload as JoinMediaSFURoomOptions & { rejoinSecret?: string };
+    const isJoin = join?.action === 'join';
+    const stored = isJoin ? await readRejoinCredentialAsync(join.meetingID, join.userName) : null;
+    const body = stored && !join.rejoinSecret ? { ...join, rejoinSecret: stored.secret } : payload;
+
     const response = await fetch(finalLink, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiUserName}:${apiKey}`,
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(body),
     });
 
     if (!response.ok) {
-      throw new Error(await readResponseError(response));
+      const refusalText = await response.text().catch(() => '');
+      // The server still refuses the name (an older server, or the proof was not accepted): the stored credential
+      // stays valid for the same participant, so reuse it. A revoked one (kick, ban) is refused when connecting.
+      if (stored && /already taken/i.test(refusalText)) {
+        return {
+          data: {
+            message: 'Room joined successfully',
+            roomName: stored.roomName,
+            publicURL: stored.publicURL || stored.link || '',
+            link: stored.link || '',
+            secret: stored.secret,
+            success: true,
+          },
+          success: true,
+        };
+      }
+      throw new Error(await readResponseError(response, refusalText));
     }
 
     let data = await response.json();
     // wait-room-api-v1: the room has a waiting room; wait here until the host decides, then continue the normal join.
-    const join = payload as JoinMediaSFURoomOptions;
-    if (join.action === 'join' && data?.waiting === true && data?.secret) {
+    if (isJoin && data?.waiting === true && data?.secret) {
       const admission = await waitForRoomAdmission({
         roomName: data.roomName || join.meetingID,
         userName: data.userName || join.userName,
@@ -125,6 +150,15 @@ export const joinRoomOnMediaSFU: CreateJoinRoomType = async ({
         return { data: { error: admission.error || WAITING_ROOM_DECLINED_MESSAGE }, success: false };
       }
       data = { ...data, ...admission.data, waiting: false, message: 'Room joined successfully', success: true };
+    }
+    if (data?.secret && (isJoin || data?.roomName)) {
+      rememberRejoinCredential({
+        roomName: data.roomName || join.meetingID,
+        userName: data.userName || join.userName || '',
+        secret: data.secret,
+        link: data.link,
+        publicURL: data.publicURL,
+      });
     }
     return { data, success: true };
   } catch (error) {

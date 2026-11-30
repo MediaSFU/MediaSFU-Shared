@@ -1,5 +1,6 @@
 import { Socket } from 'socket.io-client';
 import type { ShowAlert } from '../../types/types';
+import { setBreakoutTimer, validateBreakoutRooms } from './breakoutTimer';
 
 
 
@@ -17,6 +18,12 @@ export interface HandleStartBreakoutOptions {
   onBreakoutRoomsClose: () => void;
   meetingDisplayType: string;
   updateMeetingDisplayType: (displayType: string) => void;
+  /** breakout-rooms-v2: keeps the display type to restore when breakouts end. */
+  updatePrevMeetingDisplayType?: (displayType: string) => void;
+  /** breakout-rooms-v2: timer length for a new start, in seconds (0 or unset: no timer; server bounds 60 s to 8 h). */
+  durationSeconds?: number;
+  /** breakout-rooms-v2: when set, the plan is checked first with the server's rules and reasons. */
+  itemPageLimit?: number;
 }
 
 export type HandleStartBreakoutType = (options: HandleStartBreakoutOptions) => void;
@@ -54,18 +61,37 @@ export const handleStartBreakout = ({
   onBreakoutRoomsClose,
   meetingDisplayType,
   updateMeetingDisplayType,
+  updatePrevMeetingDisplayType,
+  durationSeconds,
+  itemPageLimit,
 }: HandleStartBreakoutOptions): void => {
   const emitName = breakOutRoomStarted && !breakOutRoomEnded ? 'updateBreakout' : 'startBreakout';
+  if (itemPageLimit !== undefined) {
+    const check = validateBreakoutRooms({ rooms: breakoutRooms, itemPageLimit, allowEmptyRooms: emitName === 'updateBreakout' });
+    if (!check.ok) {
+      showAlert?.({ message: check.reason || 'Rooms validation failed', type: 'danger' });
+      return;
+    }
+  }
   const filteredBreakoutRooms = breakoutRooms.map((room) =>
     room.map(({ name, breakRoom }) => ({ name, breakRoom }))
   );
 
+  const payload: Record<string, unknown> = { breakoutRooms: filteredBreakoutRooms, newParticipantAction, roomName };
+  const timerSeconds = typeof durationSeconds === 'number' && durationSeconds > 0 ? durationSeconds : 0;
+  if (emitName === 'startBreakout' && timerSeconds > 0) payload.durationSeconds = timerSeconds;
+
   socket.emit(
     emitName,
-    { breakoutRooms: filteredBreakoutRooms, newParticipantAction, roomName },
-    (response: { success: boolean; reason: string }) => {
+    payload,
+    (response: { success: boolean; reason: string; endsAt?: number; serverNow?: number }) => {
       if (response.success) {
         showAlert?.({ message: 'Breakout rooms active', type: 'success' });
+        if (emitName === 'startBreakout') {
+          // The broadcast that follows sees breakouts already started, so keep the display type here.
+          updatePrevMeetingDisplayType?.(meetingDisplayType);
+          if (response.endsAt) setBreakoutTimer({ endsAt: response.endsAt, serverNow: response.serverNow, timerSeconds });
+        }
         updateBreakOutRoomStarted(true);
         updateBreakOutRoomEnded(false);
         onBreakoutRoomsClose();

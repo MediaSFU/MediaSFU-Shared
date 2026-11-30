@@ -5,6 +5,7 @@ import type {
 } from '../../types/types';
 import type { CreateJoinRoomError, CreateJoinRoomResponse } from './joinRoomOnMediaSFU';
 import { resolveMediaSFURoomApi } from './resolveMediaSFURoomApi';
+import { rememberRejoinCredential } from './rejoinCredentialStore';
 
 const readResponseError = async (response: Response): Promise<string> => {
   const fallbackMessage = `HTTP error! Status: ${response.status}`;
@@ -141,6 +142,16 @@ export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
     const data: CreateJoinRoomResponse = await response.json();
     if (storage) {
       await storage.removeItem(pendingKey);
+    }
+    // The host's own credential, so a reload or restart rejoins as the same host.
+    if (data?.secret && data?.roomName) {
+      rememberRejoinCredential({
+        roomName: data.roomName,
+        userName: (data as { userName?: string }).userName || (payload as { userName?: string }).userName || '',
+        secret: data.secret,
+        link: data.link,
+        publicURL: data.publicURL,
+      });
     }
     return { data, success: true };
   } catch (error) {

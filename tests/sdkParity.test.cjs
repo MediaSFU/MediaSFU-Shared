@@ -288,6 +288,100 @@ test('network-only join failures do not count toward the attempt limit', () => {
   assert.equal(isNetworkOnlyMediaSocketError(new Error('Request timed out')), false);
 });
 
+// Send transport: a fake device/socket pair that answers createWebRtcTransport after a delay.
+const sendRig = ({ ackDelay = 20 } = {}) => {
+  const emits = [];
+  const produced = [];
+  const connects = [];
+  const state = { transportCreated: false, producerTransport: null, audioProducer: null, videoProducer: null, screenProducer: null };
+  const socket = {
+    id: 'sock-' + Math.random(),
+    emit(event, data, ack) {
+      emits.push(event);
+      if (event === 'createWebRtcTransport') setTimeout(() => ack({ params: { id: 't' + emits.length } }), ackDelay);
+    },
+  };
+  const device = {
+    createSendTransport: async (params) => ({
+      id: params.id, closed: false, handlers: {},
+      on(event, fn) { this.handlers[event] = fn; },
+      async produce(options) { await tick(); const p = { id: 'p' + produced.length, kind: options.kind, closed: false }; produced.push([params.id, options.kind]); return p; },
+    }),
+  };
+  const params = {
+    islevel: '1', member: 'm', socket, device, ...state,
+    updateProducerTransport: (t) => { params.producerTransport = t; },
+    updateTransportCreated: (v) => { params.transportCreated = v; },
+    connectSendTransport: async ({ option, targetOption, parameters }) => {
+      connects.push([option, targetOption, parameters.producerTransport && parameters.producerTransport.id]);
+      await tick();
+      if (option === 'audio') params.audioProducer = { closed: false };
+      if (option === 'video') params.videoProducer = { closed: false };
+    },
+  };
+  params.getUpdatedAllParams = () => params;
+  return { params, emits, connects, produced };
+};
+
+test('concurrent send-transport requests share one transport (one createWebRtcTransport per socket)', async () => {
+  const { createSendTransport } = load('src/consumers/createSendTransport.ts');
+  const rig = sendRig();
+  // Microphone and camera started together, both seeing transportCreated === false.
+  await Promise.all([
+    createSendTransport({ option: 'audio', parameters: rig.params }),
+    createSendTransport({ option: 'video', parameters: { ...rig.params } }),
+  ]);
+  assert.equal(rig.emits.filter((e) => e === 'createWebRtcTransport').length, 1);
+  assert.equal(rig.params.transportCreated, true);
+  const transportId = rig.params.producerTransport.id;
+  assert.deepEqual(rig.connects.map(([o, , t]) => o + '@' + t).sort(), ['audio@' + transportId, 'video@' + transportId]);
+
+  // A caller with a stale transportCreated=false snapshot reuses the live transport too.
+  await createSendTransport({ option: 'screen', parameters: { ...rig.params, transportCreated: false } });
+  assert.equal(rig.emits.filter((e) => e === 'createWebRtcTransport').length, 1);
+  assert.deepEqual(rig.connects[rig.connects.length - 1], ['screen', 'all', transportId]);
+
+  // The same media requested twice at once is produced once.
+  const twin = sendRig();
+  await Promise.all([
+    createSendTransport({ option: 'audio', parameters: twin.params }),
+    createSendTransport({ option: 'audio', parameters: twin.params }),
+  ]);
+  assert.equal(twin.emits.filter((e) => e === 'createWebRtcTransport').length, 1);
+  assert.equal(twin.connects.length, 1);
+
+  // A closed transport is replaced (one new creation).
+  rig.params.producerTransport.closed = true;
+  rig.params.transportCreated = false;
+  await createSendTransport({ option: 'audio', parameters: rig.params });
+  assert.equal(rig.emits.filter((e) => e === 'createWebRtcTransport').length, 2);
+});
+
+test('concurrent produces of the same kind on one transport create one producer', async () => {
+  const { connectSendTransportAudio } = load('src/consumers/connectSendTransportAudio.ts');
+  const { connectSendTransportVideo } = load('src/consumers/connectSendTransportVideo.ts');
+  let produces = 0;
+  const transport = { closed: false, async produce(o) { produces += 1; await tick(); return { id: 'p' + produces, kind: o.kind, rtpSender: null }; } };
+  const updates = [];
+  const parameters = {
+    producerTransport: transport, audioProducer: null, videoProducer: null, islevel: '1', updateMainWindow: false,
+    updateAudioProducer: (p) => updates.push(p && p.id), updateVideoProducer: (p) => updates.push(p && p.id),
+    updateProducerTransport() {}, updateUpdateMainWindow() {}, updateAudioLevel() {},
+    getUpdatedAllParams: () => parameters,
+  };
+  await Promise.all([
+    connectSendTransportAudio({ parameters, audioParams: { kind: 'audio' }, targetOption: 'remote' }),
+    connectSendTransportAudio({ parameters, audioParams: { kind: 'audio' }, targetOption: 'remote' }),
+  ]);
+  assert.equal(produces, 1);
+  assert.deepEqual(updates, ['p1', 'p1']);
+  await Promise.all([
+    connectSendTransportVideo({ parameters, videoParams: { kind: 'video' }, targetOption: 'remote' }),
+    connectSendTransportAudio({ parameters, audioParams: { kind: 'audio' }, targetOption: 'remote' }),
+  ]);
+  assert.equal(produces, 3, 'different kinds are not merged; a later audio after the first settled is a new produce');
+});
+
 (async () => {
   let failed = 0;
   for (const [name, fn] of tests) {

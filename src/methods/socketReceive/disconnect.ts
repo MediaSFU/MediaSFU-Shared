@@ -1,4 +1,5 @@
 import type { ShowAlert } from '../../types/types';
+import { wasSessionReplaced } from './sessionReplaced';
 
 export interface DisconnectOptions {
   showAlert?: ShowAlert;
@@ -28,6 +29,10 @@ export const disconnect = async ({
   redirectURL,
   onWeb,
 }: DisconnectOptions): Promise<void> => {
+  // The server closed this connection because another tab or device took over: sessionReplaced already explained it,
+  // and redirecting or alerting here would hide the "Use this one" choice.
+  if (wasSessionReplaced()) return;
+
   if (onWeb && redirectURL && typeof window !== 'undefined') {
     window.location.href = redirectURL;
   } else {
