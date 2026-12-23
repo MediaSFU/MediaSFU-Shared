@@ -82,7 +82,8 @@ const respond = (status, body) => ({ status, ok: status < 300, json: async () =>
       payload: { action: 'join', meetingID: 's123abc', userName: 'guest1' }, apiUserName: 'acct123', apiKey,
     });
     assert.equal(calls, 1);
-    assert.equal(JSON.stringify(result), JSON.stringify({ data, success: true }));
+    // The server's reply also comes back whole as raw (mediasfu-request-extra-v1).
+    assert.equal(JSON.stringify(result), JSON.stringify({ data, success: true, raw: data }));
   }
   console.log('waitingRoom.test: 3 scenarios passed');
 })().catch((error) => { console.error(error); process.exit(1); });

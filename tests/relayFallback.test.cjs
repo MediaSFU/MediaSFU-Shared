@@ -285,6 +285,133 @@ test('shows the blocked message once per socket', () => {
   assert.equal(showAlert.calls.length, 2, 'a new media socket may warn again');
 });
 
+test('fallback mode: relay up front where ICE servers cannot change later (Firefox, React Native), not on Chrome', () => {
+  const { transportOptionsWithRelay, relayNeedsUpFront } = makeLoader(fakeClock())('src/consumers/relayFallback.ts');
+  const p = { id: 'x' };
+  const fallback = { iceServers: servers, iceRelayMode: 'fallback' };
+  same(plain(transportOptionsWithRelay(p, fallback, { handlerName: 'Firefox120' })), { id: 'x', iceServers: servers });
+  same(plain(transportOptionsWithRelay(p, fallback, 'Firefox60')), { id: 'x', iceServers: servers });
+  same(plain(transportOptionsWithRelay(p, fallback, { handlerName: 'ReactNative106' })), { id: 'x', iceServers: servers });
+  same(plain(transportOptionsWithRelay(p, fallback, { handlerName: 'Chrome111' })), { id: 'x' });
+  same(plain(transportOptionsWithRelay(p, fallback, { handlerName: 'Safari12' })), { id: 'x' });
+  same(plain(transportOptionsWithRelay(p, fallback)), { id: 'x' }, 'unknown platform: unchanged');
+  same(plain(transportOptionsWithRelay(p, { iceServers: [], iceRelayMode: 'fallback' }, 'Firefox120')), { id: 'x' });
+  same(plain(transportOptionsWithRelay(p, {}, 'Firefox120')), { id: 'x' }, 'no relay offered: nothing added');
+  same(plain(transportOptionsWithRelay(p, { iceServers: servers, iceRelayMode: 'always' }, 'Chrome111')), { id: 'x', iceServers: servers });
+  assert.equal(relayNeedsUpFront({ handler: { name: 'Firefox120' } }), true, 'a transport carries the name on its handler');
+  assert.equal(relayNeedsUpFront({ handler: { name: 'Chrome111' } }), false);
+});
+
+test('Firefox handler: canUpdateIceServers is false even though its peer connection has both methods', () => {
+  const { canUpdateIceServers } = makeLoader(fakeClock())('src/consumers/relayFallback.ts');
+  const transport = fakeTransport();
+  transport.handler = { name: 'Firefox120', _pc: { getConfiguration() { return {}; }, setConfiguration() {} } };
+  assert.equal(canUpdateIceServers(transport), false);
+  transport.handler.name = 'Chrome111';
+  assert.equal(canUpdateIceServers(transport), true);
+});
+
+function firefoxTransport(id = 't1') {
+  const transport = fakeTransport(id);
+  transport.handler = { name: 'Firefox120', _pc: { getConfiguration() { return {}; }, setConfiguration() {} } };
+  // mediasoup-client's Firefox handlers: updateIceServers always throws.
+  transport.updateIceServers = async (...args) => { transport.updateIceServers.calls.push(args); throw new Error('UnsupportedError: not supported'); };
+  transport.updateIceServers.calls = [];
+  return transport;
+}
+
+test('Firefox fallback: never asks for a relay restart or calls updateIceServers; reports the relay it connected over', async () => {
+  const clock = fakeClock();
+  const { attachRelayFallback } = makeLoader(clock)('src/consumers/relayFallback.ts');
+  const { socket, reports } = fixture();
+  const transport = firefoxTransport();
+  const restart = calls();
+  socket.on('transport-restart-ice', restart);
+  const onBlocked = calls();
+  attachRelayFallback(transport, socket, { iceServers: servers, iceRelayMode: 'fallback', iceRelayAfterMs: 8000 }, { direction: 'send', onBlocked });
+  setState(transport, 'connecting');
+  clock.advance(3000);
+  setState(transport, 'connected');
+  await flush(40);
+  clock.advance(60000);
+  await flush();
+  assert.equal(restart.calls.length, 0);
+  assert.equal(transport.updateIceServers.calls.length, 0);
+  assert.equal(transport.restartIce.calls.length, 0);
+  assert.equal(onBlocked.calls.length, 0);
+  same(reports.map((r) => [r.phase, r.candidateType, r.relayProtocol]), [['connected', 'relay', 'tls']]);
+});
+
+test('Firefox fallback: a direct connection is not reported', async () => {
+  const clock = fakeClock();
+  const { attachRelayFallback } = makeLoader(clock)('src/consumers/relayFallback.ts');
+  const { socket, reports } = fixture();
+  const transport = firefoxTransport();
+  transport.getStats = async () => new Map([
+    ['P', { id: 'P', type: 'candidate-pair', state: 'succeeded', selected: true, localCandidateId: 'L' }],
+    ['L', { id: 'L', type: 'local-candidate', candidateType: 'host', protocol: 'udp' }],
+  ]);
+  attachRelayFallback(transport, socket, { iceServers: servers, iceRelayMode: 'fallback' }, { direction: 'recv' });
+  setState(transport, 'checking');
+  setState(transport, 'connected');
+  await flush(40);
+  same(reports, []);
+});
+
+test('Firefox fallback: stuck with the relay already allowed says blocked once, with no restart and no updateIceServers', async () => {
+  const clock = fakeClock();
+  const { attachRelayFallback } = makeLoader(clock)('src/consumers/relayFallback.ts');
+  const { socket, reports } = fixture();
+  const transport = firefoxTransport();
+  const restart = calls();
+  socket.on('transport-restart-ice', restart);
+  const onBlocked = calls();
+  attachRelayFallback(transport, socket, { iceServers: servers, iceRelayMode: 'fallback' }, { direction: 'send', onBlocked });
+  setState(transport, 'connecting');
+  clock.advance(8000);
+  await flush();
+  clock.advance(12000);
+  await flush(40);
+  assert.equal(restart.calls.length, 0);
+  assert.equal(transport.updateIceServers.calls.length, 0);
+  assert.equal(onBlocked.calls.length, 1);
+  same(reports.map((r) => r.phase), ['blocked']);
+});
+
+test('Firefox fallback: a relay that connects during the extra wait is reported, not blocked', async () => {
+  const clock = fakeClock();
+  const { attachRelayFallback } = makeLoader(clock)('src/consumers/relayFallback.ts');
+  const { socket, reports } = fixture();
+  const transport = firefoxTransport();
+  const onBlocked = calls();
+  attachRelayFallback(transport, socket, { iceServers: servers, iceRelayMode: 'fallback' }, { direction: 'recv', onBlocked });
+  setState(transport, 'connecting');
+  clock.advance(8000);
+  await flush();
+  clock.advance(5000);
+  setState(transport, 'connected');
+  await flush(40);
+  clock.advance(30000);
+  await flush();
+  assert.equal(onBlocked.calls.length, 0);
+  same(reports.map((r) => [r.phase, r.candidateType, r.direction]), [['connected', 'relay', 'recv']]);
+});
+
+test('Chrome fallback is unchanged: relay restart with updateIceServers after 8 s', async () => {
+  const clock = fakeClock();
+  const { attachRelayFallback } = makeLoader(clock)('src/consumers/relayFallback.ts');
+  const { transport, socket } = fixture();
+  transport.handler = { name: 'Chrome111', _pc: { getConfiguration() { return {}; }, setConfiguration() {} } };
+  const restart = calls();
+  socket.on('transport-restart-ice', (req, ack) => { restart(req); ack({ iceParameters: { usernameFragment: 'n' }, iceServers: servers }); });
+  attachRelayFallback(transport, socket, { iceServers: servers, iceRelayMode: 'fallback' }, { direction: 'send' });
+  setState(transport, 'connecting');
+  clock.advance(8000);
+  await flush();
+  assert.equal(restart.calls.length, 1);
+  same(transport.updateIceServers.calls, [[{ iceServers: servers }]]);
+});
+
 // Call sites: the relay offer is read beside params and never leaks into params.
 function mediaSocket(answer) {
   const socket = new EventEmitter();
@@ -297,13 +424,13 @@ function mediaSocket(answer) {
   return socket;
 }
 
-async function consumeWith(answer) {
+async function consumeWith(answer, handlerName) {
   const clock = fakeClock();
   const load = makeLoader(clock);
   const { signalNewConsumerTransport } = load('src/consumers/signalNewConsumerTransport.ts');
   const created = [];
-  const transport = fakeTransport('recv-1');
-  const device = { createRecvTransport: (options) => { created.push(options); return transport; } };
+  const transport = handlerName === 'Firefox120' ? firefoxTransport('recv-1') : fakeTransport('recv-1');
+  const device = { handlerName, createRecvTransport: (options) => { created.push(options); return transport; } };
   const nsock = mediaSocket(answer);
   const alerts = [];
   const parameters = {
@@ -347,13 +474,13 @@ test('consumer transport: blocked network shows the message after 8 s + 12 s wit
   same(run.nsock.reports.map((r) => [r.phase, r.direction]), [['unavailable', 'recv'], ['blocked', 'recv']]);
 });
 
-async function sendWith(answer) {
+async function sendWith(answer, handlerName) {
   const clock = fakeClock();
   const load = makeLoader(clock);
   const { createSendTransport } = load('src/consumers/createSendTransport.ts');
   const created = [];
-  const transport = fakeTransport('send-1');
-  const device = { loaded: true, createSendTransport: (options) => { created.push(options); return transport; } };
+  const transport = handlerName === 'Firefox120' ? firefoxTransport('send-1') : fakeTransport('send-1');
+  const device = { loaded: true, handlerName, createSendTransport: (options) => { created.push(options); return transport; } };
   const socket = mediaSocket(answer);
   const alerts = [];
   const parameters = {
@@ -391,6 +518,41 @@ test('send transport: relay offer read beside params; fallback restart reported 
   same(run.socket.reports.map((r) => [r.phase, r.direction]), [['blocked', 'send']]);
   assert.equal(run.alerts.length, 1);
   assert.match(run.alerts[0].message, /network is blocking the call connection/);
+});
+
+test('consumer transport: Firefox device gets the relay at creation in fallback mode, Chrome does not', async () => {
+  const params = { id: 'recv-1', iceParameters: {}, iceCandidates: [], dtlsParameters: {} };
+  const firefox = await consumeWith({ params, iceServers: servers, iceRelayMode: 'fallback', iceRelayAfterMs: 8000 }, 'Firefox120');
+  same(plain(firefox.created[0].iceServers), servers);
+  const chrome = await consumeWith({ params, iceServers: servers, iceRelayMode: 'fallback', iceRelayAfterMs: 8000 }, 'Chrome111');
+  assert.equal(chrome.created[0].iceServers, undefined);
+  const restarts = [];
+  firefox.nsock.on('transport-restart-ice', (req) => restarts.push(req));
+  setState(firefox.transport, 'connecting');
+  firefox.clock.advance(20000);
+  await flush(40);
+  assert.equal(restarts.length, 0);
+  assert.equal(firefox.transport.updateIceServers.calls.length, 0);
+});
+
+test('send transport: Firefox device gets the relay at creation in fallback mode and never calls updateIceServers', async () => {
+  const params = { id: 'send-1', iceParameters: {}, iceCandidates: [], dtlsParameters: {} };
+  const run = await sendWith({ params, iceServers: servers, iceRelayMode: 'fallback', iceRelayAfterMs: 8000 }, 'Firefox120');
+  same(plain(run.created[0].iceServers), servers);
+  const restarts = [];
+  run.socket.on('transport-restart-ice', (req) => restarts.push(req));
+  setState(run.transport, 'connecting');
+  run.clock.advance(8000);
+  await flush();
+  run.clock.advance(12000);
+  await flush(40);
+  assert.equal(restarts.length, 0);
+  assert.equal(run.transport.updateIceServers.calls.length, 0);
+  same(run.socket.reports.map((r) => [r.phase, r.direction]), [['blocked', 'send']]);
+  assert.equal(run.alerts.length, 1);
+
+  const chrome = await sendWith({ params, iceServers: servers, iceRelayMode: 'fallback' }, 'Chrome111');
+  assert.equal(chrome.created[0].iceServers, undefined);
 });
 
 (async () => {

@@ -1,5 +1,7 @@
 import type { CreateMediaSFURoomOptions, JoinMediaSFURoomOptions } from '../../types/types';
+import type { SignAssistCreateResult } from '../../types/shared-base-types';
 import { resolveMediaSFURoomApi } from './resolveMediaSFURoomApi';
+import { buildMediaSFURequestBody, readMediaSFURefusal, readMediaSFUReply } from './mediaSFURequest';
 import { waitForRoomAdmission, WAITING_ROOM_DECLINED_MESSAGE } from './waitForRoomAdmission';
 import { readRejoinCredentialAsync, rememberRejoinCredential } from './rejoinCredentialStore';
 
@@ -11,6 +13,8 @@ export type CreateJoinRoomType = (options: {
 }) => Promise<{
   data: CreateJoinRoomResponse | CreateJoinRoomError | null;
   success: boolean;
+  /** The server's whole JSON reply, as received, on success and on refusal. */
+  raw?: Record<string, unknown>;
 }>;
 
 export interface CreateJoinRoomResponse {
@@ -21,11 +25,17 @@ export interface CreateJoinRoomResponse {
   link: string;
   secret: string;
   success: boolean;
+  /** The sign-language assistant's state, when the create asked for `signAssist`. */
+  signAssist?: SignAssistCreateResult;
 }
 
 export interface CreateJoinRoomError {
   error: string;
   success?: boolean;
+  /** The server's refusal code, when it sent one (for example `SIGN_CREDITS_REQUIRED`). */
+  code?: string;
+  /** The HTTP status of a refused request. */
+  status?: number;
 }
 
 export type JoinRoomOnMediaSFUType = (options: {
@@ -36,49 +46,22 @@ export type JoinRoomOnMediaSFUType = (options: {
 }) => Promise<{
   data: CreateJoinRoomResponse | CreateJoinRoomError | null;
   success: boolean;
+  /** The server's whole JSON reply, as received, on success and on refusal. */
+  raw?: Record<string, unknown>;
 }>;
 
-const readResponseError = async (response: Response, responseText?: string): Promise<string> => {
-  const fallbackMessage = `HTTP error! Status: ${response.status}`;
-
-  try {
-    if (responseText === undefined) {
-      responseText = await response.text();
-    }
-
-    if (!responseText) {
-      return fallbackMessage;
-    }
-
-    const parsedResponse = JSON.parse(responseText) as { error?: string; message?: string };
-    return parsedResponse.error || parsedResponse.message || responseText;
-  } catch {
-    return fallbackMessage;
+/** A refused join: the server's message and, when it sent them, its code and whole reply. */
+class RoomRequestRefused extends Error {
+  constructor(
+    message: string,
+    readonly code: string | undefined,
+    readonly status: number,
+    readonly raw: Record<string, unknown> | undefined,
+  ) {
+    super(message);
   }
-};
+}
 
-/**
- * Calls the MediaSFU join-room API and returns a normalized success/error result.
- *
- * This helper supports both cloud and self-hosted deployments through the
- * optional `localLink` override.
- *
- * @param options API request options including credentials and join payload.
- * @returns A result object containing either parsed response data or an error payload.
- *
- * @example
- * ```typescript
- * const result = await joinRoomOnMediaSFU({
- *   payload: { action: 'join', meetingID: 'room123', userName: 'Ada' },
- *   apiUserName: 'sampleuser',
- *   apiKey: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
- * });
- *
- * if (result.success) {
- *   console.log(result.data?.roomName);
- * }
- * ```
- */
 export const joinRoomOnMediaSFU: CreateJoinRoomType = async ({
   payload,
   apiUserName,
@@ -104,7 +87,9 @@ export const joinRoomOnMediaSFU: CreateJoinRoomType = async ({
     const join = payload as JoinMediaSFURoomOptions & { rejoinSecret?: string };
     const isJoin = join?.action === 'join';
     const stored = isJoin ? await readRejoinCredentialAsync(join.meetingID, join.userName) : null;
-    const body = stored && !join.rejoinSecret ? { ...join, rejoinSecret: stored.secret } : payload;
+    // Typed fields as given, plus `extra` fields the typed ones do not set.
+    const sent = buildMediaSFURequestBody(payload);
+    const body = stored && !join.rejoinSecret ? { ...sent, rejoinSecret: stored.secret } : sent;
 
     const response = await fetch(finalLink, {
       method: 'POST',
@@ -115,8 +100,9 @@ export const joinRoomOnMediaSFU: CreateJoinRoomType = async ({
       body: JSON.stringify(body),
     });
 
+    const reply = await readMediaSFUReply(response);
     if (!response.ok) {
-      const refusalText = await response.text().catch(() => '');
+      const refusalText = reply.text;
       // The server still refuses the name (an older server, or the proof was not accepted): the stored credential
       // stays valid for the same participant, so reuse it. A revoked one (kick, ban) is refused when connecting.
       if (stored && /already taken/i.test(refusalText)) {
@@ -130,12 +116,17 @@ export const joinRoomOnMediaSFU: CreateJoinRoomType = async ({
             success: true,
           },
           success: true,
+          ...(reply.raw ? { raw: reply.raw } : {}),
         };
       }
-      throw new Error(await readResponseError(response, refusalText));
+      const refusal = readMediaSFURefusal(reply, response.status);
+      throw new RoomRequestRefused(refusal.message, refusal.code, response.status, reply.raw);
+    }
+    if (!reply.body || typeof reply.body !== 'object') {
+      throw new Error('Room service returned an invalid response.');
     }
 
-    let data = await response.json();
+    let data = reply.body as Record<string, any>;
     // wait-room-api-v1: the room has a waiting room; wait here until the host decides, then continue the normal join.
     if (isJoin && data?.waiting === true && data?.secret) {
       const admission = await waitForRoomAdmission({
@@ -147,7 +138,11 @@ export const joinRoomOnMediaSFU: CreateJoinRoomType = async ({
         endpoint: finalLink,
       });
       if (admission.status !== 'admitted' || !admission.data) {
-        return { data: { error: admission.error || WAITING_ROOM_DECLINED_MESSAGE }, success: false };
+        return {
+          data: { error: admission.error || WAITING_ROOM_DECLINED_MESSAGE },
+          success: false,
+          ...(reply.raw ? { raw: reply.raw } : {}),
+        };
       }
       data = { ...data, ...admission.data, waiting: false, message: 'Room joined successfully', success: true };
     }
@@ -160,15 +155,23 @@ export const joinRoomOnMediaSFU: CreateJoinRoomType = async ({
         publicURL: data.publicURL,
       });
     }
-    return { data, success: true };
+    return reply.raw
+      ? { data: data as CreateJoinRoomResponse, success: true, raw: reply.raw }
+      : { data: data as CreateJoinRoomResponse, success: true };
   } catch (error) {
     const errorMessage = (
       error as { reason?: string; message?: string }
     ).reason || (
       error as { reason?: string; message?: string }
     ).message || 'unknown error';
+    const refused: CreateJoinRoomError = { error: `Unable to join room, ${errorMessage}` };
+    if (error instanceof RoomRequestRefused) {
+      refused.status = error.status;
+      if (error.code) refused.code = error.code;
+      if (error.raw) return { data: refused, success: false, raw: error.raw };
+    }
     return {
-      data: { error: `Unable to join room, ${errorMessage}` },
+      data: refused,
       success: false,
     };
   }

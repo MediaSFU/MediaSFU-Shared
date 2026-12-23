@@ -1,6 +1,6 @@
 {
   "name": "mediasfu-shared",
-  "version": "1.6.0",
+  "version": "1.8.0",
   "description": "mediasfu-shared – framework-agnostic WebRTC runtime for MediaSFU. Room helpers, mediasoup signaling, socket management, media state, and TypeScript types for React, Vue, Angular, Svelte, and plain TS.",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
@@ -49,6 +49,8 @@
     "test:sdk-parity": "node tests/sdkParity.test.cjs",
     "test:audio-only-mic": "node tests/audioOnlyMic.test.cjs",
     "test:participant-rejoin": "node tests/participantRejoin.test.cjs",
+    "test:sign-assist": "node tests/signAssist.test.cjs",
+    "test:request-extra": "node tests/requestExtraRaw.test.cjs",
     "test:relay-fallback": "node tests/relayFallback.test.cjs",
     "test:breakout-rooms-v2": "node tests/breakoutRoomsV2.test.cjs",
     "test:virtual-background": "node tests/virtualBackgroundCompositor.test.cjs",

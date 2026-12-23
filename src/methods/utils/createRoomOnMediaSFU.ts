@@ -5,24 +5,20 @@ import type {
 } from '../../types/types';
 import type { CreateJoinRoomError, CreateJoinRoomResponse } from './joinRoomOnMediaSFU';
 import { resolveMediaSFURoomApi } from './resolveMediaSFURoomApi';
+import { buildMediaSFURequestBody, readMediaSFURefusal, readMediaSFUReply } from './mediaSFURequest';
 import { rememberRejoinCredential } from './rejoinCredentialStore';
 
-const readResponseError = async (response: Response): Promise<string> => {
-  const fallbackMessage = `HTTP error! Status: ${response.status}`;
-
-  try {
-    const responseText = await response.text();
-
-    if (!responseText) {
-      return fallbackMessage;
-    }
-
-    const parsedResponse = JSON.parse(responseText) as { error?: string; message?: string };
-    return parsedResponse.error || parsedResponse.message || responseText;
-  } catch {
-    return fallbackMessage;
+/** A refused create: the server's message and, when it sent one, its code (for example SIGN_CREDITS_REQUIRED). */
+class RoomRequestRefused extends Error {
+  constructor(
+    message: string,
+    readonly code: string | undefined,
+    readonly status: number,
+    readonly raw: Record<string, unknown> | undefined,
+  ) {
+    super(message);
   }
-};
+}
 
 const createBrowserPendingRequestStorage = (): PendingRequestStorage | undefined => {
   if (typeof localStorage === 'undefined') {
@@ -63,6 +59,15 @@ const createBrowserPendingRequestStorage = (): PendingRequestStorage | undefined
  * });
  *
  * console.log(created.success);
+ *
+ * // With the sign-language assistant (MediaSFU Cloud, billed from sign credit):
+ * const signed = await createRoomOnMediaSFU({
+ *   payload: { action: 'create', userName: 'Ada', duration: 60, capacity: 10, signAssist: { avatar: true, required: false } },
+ *   apiUserName: 'sampleuser',
+ *   apiKey: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+ * });
+ * if (!signed.success && signed.data && 'code' in signed.data) console.log(signed.data.code); // e.g. SIGN_CREDITS_REQUIRED
+ * else if (signed.data && 'signAssist' in signed.data) console.log(signed.data.signAssist?.state);
  * ```
  */
 export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
@@ -74,6 +79,7 @@ export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
 }: CreateRoomOnMediaSFUOptions): Promise<{
   data: CreateJoinRoomResponse | CreateJoinRoomError | null;
   success: boolean;
+  raw?: Record<string, unknown>;
 }> => {
   const storage = pendingRequestStorage ?? createBrowserPendingRequestStorage();
   const roomIdentifier = `create_${payload.userName}_${payload.duration}_${payload.capacity}`;
@@ -132,14 +138,21 @@ export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiUserName}:${apiKey}`,
       },
-      body: JSON.stringify(payload),
+      // Typed fields as given, plus `extra` fields the typed ones do not set.
+      body: JSON.stringify(buildMediaSFURequestBody(payload)),
     });
 
+    const reply = await readMediaSFUReply(response);
     if (!response.ok) {
-      throw new Error(await readResponseError(response));
+      // The server's own message and code (for example 402 SIGN_CREDITS_REQUIRED), not just the status.
+      const refusal = readMediaSFURefusal(reply, response.status);
+      throw new RoomRequestRefused(refusal.message, refusal.code, response.status, reply.raw);
+    }
+    if (!reply.body || typeof reply.body !== 'object') {
+      throw new Error('Room service returned an invalid response.');
     }
 
-    const data: CreateJoinRoomResponse = await response.json();
+    const data = reply.body as CreateJoinRoomResponse;
     if (storage) {
       await storage.removeItem(pendingKey);
     }
@@ -153,7 +166,7 @@ export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
         publicURL: data.publicURL,
       });
     }
-    return { data, success: true };
+    return reply.raw ? { data, success: true, raw: reply.raw } : { data, success: true };
   } catch (error) {
     if (storage) {
       try {
@@ -163,8 +176,14 @@ export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
     }
 
     const errorMessage = (error as Error).message || 'unknown error';
+    const refused: CreateJoinRoomError = { error: `Unable to create room, ${errorMessage}` };
+    if (error instanceof RoomRequestRefused) {
+      refused.status = error.status;
+      if (error.code) refused.code = error.code;
+      if (error.raw) return { data: refused, success: false, raw: error.raw };
+    }
     return {
-      data: { error: `Unable to create room, ${errorMessage}` },
+      data: refused,
       success: false,
     };
   }

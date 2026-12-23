@@ -388,6 +388,137 @@ export interface CreateMediaSFURoomOptions {
   regionStrict?: boolean;
   /** Turn the room's waiting room on: participants wait until the host admits them. Default false. */
   waitRoom?: boolean;
+  /**
+   * Ask for the sign-language assistant in this room (MediaSFU Cloud, production API key). `true` reads the creating
+   * user's signing; an object picks who is read and what the assistant adds. Billed per started minute from the
+   * account's sign credit only. Without enough credit the create is refused (`code: 'SIGN_CREDITS_REQUIRED'`) unless
+   * `required: false`, in which case the room opens and `signAssist.state` is `'refused'` with the reason.
+   */
+  signAssist?: SignAssistRequest;
+  /**
+   * Fields to send beside the typed ones, for server fields this SDK does not type yet. Typed fields that are set win;
+   * `action`, `userName`, `meetingID` and the credentials can never be set here. The server validates them.
+   */
+  extra?: Record<string, unknown>;
+}
+
+/** What a room create may ask of the sign-language assistant. */
+export interface SignAssistOptions {
+  /**
+   * Participant names (2-10 letters or digits, starting with a letter; at most 4) whose signing is read. Defaults to
+   * the creating `userName`. An empty list with the avatar on is avatar-only: speech is captioned and signed by the avatar.
+   */
+  signers?: string[];
+  /** Show the signing avatar. Default true. */
+  avatar?: boolean;
+  /** Speak what the signers sign into the room as the assistant's own audio. Needs at least one signer. Default false. */
+  voice?: boolean;
+  /** Refuse the whole create when the assistant cannot come. Default true; `false` opens the room without it. */
+  required?: boolean;
+  /**
+   * The sign language the avatar signs in (ISO 639-3): `'ase'` American Sign Language (the default) or another code
+   * MediaSFU lists now (`getSignAssistLanguagesOnMediaSFU`). A language whose `readsSigning` is false is avatar only:
+   * leave `signers` empty and `voice` off. A code MediaSFU does not list is refused (`SIGN_LANGUAGE_NOT_SUPPORTED`).
+   */
+  signLanguage?: string;
+  /**
+   * The language sign readings come out in: the captions from signing, the spoken voice and the caption stream (not the
+   * sign language the avatar signs in). A code such as `'fr'`, `'es'` or `'pt-BR'`; unset or `''` is English. A code
+   * MediaSFU does not support is refused (`SIGN_ASSIST_LANGUAGE_UNSUPPORTED`). No change to the price.
+   */
+  outputLanguage?: string;
+}
+
+/** A sign language MediaSFU offers now (`GET /v1/sign-assist/languages`). */
+export interface SignAssistLanguage {
+  /** ISO 639-3 code, for example `'ase'` (ASL) or `'bfi'` (BSL). */
+  code: string;
+  /** For people, for example "British Sign Language (BSL)". */
+  label: string;
+  /** Short name, for example "BSL". */
+  short?: string;
+  /** False: the avatar signs what is said, and nobody's signing is read (no signers, no voice, no captions from signing). */
+  readsSigning: boolean;
+  /** The language a create gets without `signLanguage`. */
+  default?: boolean;
+}
+
+/** What MediaSFU says about an assistant's sign language, in a create answer and a status read. */
+export interface SignAssistLanguageFields {
+  /** ISO 639-3 code (`'ase'` unless the create asked for another). */
+  signLanguage?: string;
+  signLanguageLabel?: string;
+  /** False: this assistant reads nobody's signing, so screens hide "Who signs" and the captions from signing. */
+  readsSigning?: boolean;
+  /**
+   * The language sign readings come out in: `''` is English, else a code such as `'fr'`. Missing from an older server,
+   * where readings are in English and the language cannot be changed.
+   */
+  outputLanguage?: string;
+}
+
+/** `signAssist` on a room create: `true` (read the creating user's signing) or the options. */
+export type SignAssistRequest = true | SignAssistOptions;
+
+/** Codes MediaSFU answers when it refuses sign assist (HTTP `code`, or `signAssist.reason` when `required: false`). */
+export type SignAssistRefusalCode =
+  | 'SIGN_ASSIST_INVALID'
+  | 'SIGN_ASSIST_UNAVAILABLE'
+  | 'SIGN_ASSIST_BUSY'
+  | 'SIGN_ASSIST_KEY_NOT_ALLOWED'
+  | 'SIGN_ASSIST_PRODUCTION_ONLY'
+  | 'SIGN_ASSIST_NOT_ENABLED'
+  | 'SIGN_ASSIST_SUBSCRIPTION_REQUIRED'
+  | 'SIGN_ASSIST_NAME_RESERVED'
+  | 'SIGN_LANGUAGE_NOT_SUPPORTED'
+  | 'SIGN_ASSIST_LANGUAGE_UNSUPPORTED'
+  | 'SIGN_ASSIST_LANGUAGE_UNAVAILABLE'
+  | 'SIGN_CREDITS_REQUIRED';
+
+/** The assistant's state in a create answer. */
+export type SignAssistCreateState = 'joining' | 'joined' | 'ended' | 'refused';
+
+/** `signAssist` in a create answer, as MediaSFU returns it. A refused assistant carries only `state` and `reason`. */
+export interface SignAssistCreateResult extends SignAssistLanguageFields {
+  state: SignAssistCreateState;
+  /** The assistant's participant name in the room (`capsign`). */
+  member?: string;
+  /** Per started minute, in US dollars, from sign credit. */
+  ratePerMinuteUsd?: number;
+  /** Most minutes the held sign credit covers. */
+  maxMinutes?: number;
+  avatar?: boolean;
+  signers?: string[];
+  voice?: boolean;
+  /** Why the assistant did not come (state `'refused'`). */
+  reason?: SignAssistRefusalCode | (string & {});
+}
+
+/** Where to read the assistant's captions: send `token` as a Bearer header, never in the URL. */
+export interface SignAssistCaptionStream {
+  url: string;
+  token: string;
+  /** ISO time the token stops working; read the status again for a fresh one. */
+  expiresAt: string;
+}
+
+/** `GET /v1/rooms/:roomName/sign-assist` and `.../sign-assist/stop` answer `{ signAssist: SignAssistStatus }`. */
+export interface SignAssistStatus extends SignAssistLanguageFields {
+  state: 'starting' | 'joining' | 'joined' | 'ended';
+  room: string;
+  /** Minutes billed so far. */
+  minutes: number;
+  chargedUsd: number;
+  ratePerMinuteUsd: number;
+  maxMinutes: number;
+  avatar: boolean;
+  signers: string[];
+  voice: boolean;
+  stopReason: string | null;
+  startedAt: string | null;
+  endedAt: string | null;
+  /** Present on the status read while the assistant is in the room; `null` once it has ended. */
+  captions?: SignAssistCaptionStream | null;
 }
 
 export interface JoinMediaSFURoomOptions {
@@ -395,6 +526,8 @@ export interface JoinMediaSFURoomOptions {
   meetingID: string;
   userName: string;
   secureCode?: string;
+  /** Fields to send beside the typed ones (see `CreateMediaSFURoomOptions.extra`). */
+  extra?: Record<string, unknown>;
 }
 
 export interface ResponseJoinLocalRoom {
@@ -709,16 +842,27 @@ export interface CreateJoinRoomResponse {
   link: string;
   secret: string;
   success: boolean;
+  /** The sign-language assistant's state, when the create asked for `signAssist`. */
+  signAssist?: SignAssistCreateResult;
 }
 
 export interface CreateJoinRoomError {
   error: string;
   success?: boolean;
+  /** The server's refusal code, when it sent one (for example `SIGN_CREDITS_REQUIRED`). */
+  code?: string;
+  /** The HTTP status of a refused request. */
+  status?: number;
 }
 
 export interface CreateJoinRoomResult {
   data: CreateJoinRoomResponse | CreateJoinRoomError | null;
   success: boolean;
+  /**
+   * The server's whole JSON reply, as received, on success and on refusal: read reply fields this SDK does not type
+   * yet. Absent when the request never reached the server or the reply was not a JSON object.
+   */
+  raw?: Record<string, unknown>;
 }
 
 export interface PendingRequestStorage {

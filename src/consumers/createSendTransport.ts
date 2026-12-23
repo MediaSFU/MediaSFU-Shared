@@ -112,7 +112,7 @@ const createLocalSendTransport = async ({
 
         // Create local send transport
         // turn-relay-v1: TURN credentials, when the server offers them, come beside params.
-        const createdLocalTransport = await resolvedDevice.createSendTransport(transportOptionsWithRelay(params, relayOffer));
+        const createdLocalTransport = await resolvedDevice.createSendTransport(transportOptionsWithRelay(params, relayOffer, resolvedDevice));
         if (updateLocalProducerTransport) {
           updateLocalProducerTransport(createdLocalTransport);
         }
@@ -293,7 +293,7 @@ const createSendTransportNow = async ({
 
         // Create a WebRTC send transport
         // turn-relay-v1: TURN credentials, when the server offers them, come beside params.
-        const createdProducerTransport = await resolvedDevice.createSendTransport(transportOptionsWithRelay(params, relayOffer));
+        const createdProducerTransport = await resolvedDevice.createSendTransport(transportOptionsWithRelay(params, relayOffer, resolvedDevice));
         updateProducerTransport(createdProducerTransport);
 
         // Handle 'connect' event

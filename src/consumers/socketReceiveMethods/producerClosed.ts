@@ -62,17 +62,23 @@ export const producerClosed = async ({
   remoteProducerId,
   parameters,
 }: ProducerClosedOptions): Promise<void> => {
-  let { consumerTransports, closeAndResize, screenId, updateConsumerTransports } = parameters;
+  // The handler that calls this was registered with the parameters of the moment the consume
+  // socket connected. Read the current state so producers consumed later are found and their
+  // transports closed; a stale list leaves them open until ICE fails on a closed server side.
+  const live = ((parameters as any).getCurrentParams?.() ??
+    parameters.getUpdatedAllParams?.() ??
+    parameters) as ProducerClosedParameters;
+  let { consumerTransports, closeAndResize, screenId, updateConsumerTransports } = live;
 
   forgetScreenAudioProducer(remoteProducerId);
 
-  const activeTranslationProducerIds = parameters.activeTranslationProducerIds;
+  const activeTranslationProducerIds = live.activeTranslationProducerIds;
   const isTranslationProducer = activeTranslationProducerIds?.has?.(remoteProducerId);
 
   if (isTranslationProducer) {
     activeTranslationProducerIds?.delete?.(remoteProducerId);
 
-    const removeTranslationStream = parameters.removeTranslationStream as ((producerId: string) => void) | undefined;
+    const removeTranslationStream = live.removeTranslationStream as ((producerId: string) => void) | undefined;
 
     if (removeTranslationStream) {
       removeTranslationStream(remoteProducerId);
@@ -80,7 +86,7 @@ export const producerClosed = async ({
   }
 
   // Handle producer closed
-  const producerToClose = consumerTransports.find(
+  const producerToClose = (consumerTransports || []).find(
     (transportData: any) => transportData.producerId === remoteProducerId
   );
 
@@ -114,5 +120,5 @@ export const producerClosed = async ({
   updateConsumerTransports(consumerTransports);
 
   // Close and resize the videos
-  await closeAndResize({ producerId: remoteProducerId, kind, parameters });
+  await closeAndResize({ producerId: remoteProducerId, kind, parameters: live });
 };
