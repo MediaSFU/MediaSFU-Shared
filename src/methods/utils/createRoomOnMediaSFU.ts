@@ -24,7 +24,11 @@ class RoomRequestRefused extends Error {
 }
 
 const createBrowserPendingRequestStorage = (): PendingRequestStorage | undefined => {
-  if (typeof localStorage === 'undefined') {
+  // Node 25 and later have a `localStorage` that can't store anything, and a page may forbid it. A create goes on without.
+  try {
+    if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') return undefined;
+    localStorage.getItem('mediasfu_probe');
+  } catch {
     return undefined;
   }
 

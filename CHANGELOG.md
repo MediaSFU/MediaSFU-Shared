@@ -4,6 +4,7 @@
 - **No endless loading screen when your own server is not reached.** `handleCreateRoom` and `handleJoinRoom` now say that there is no connection to `localLink`.
 - **Each error says its reason once.** "Unable to create room." no longer appears twice in one message.
 - New for SDK authors: `reportPreJoinError`, `hintOnce`, `hintCredentials`, `hintHeadlessStart` and the types `PreJoinError` and `OnPreJoinErrorType`.
+- **Works on a server with Node 25 and later.** `createRoomOnMediaSFU` failed there with "localStorage.getItem is not a function".
 - **Every create is its own room.** Two hosts with the same name who start a room in the same minute no longer land in one room. When the connection drops before the answer arrives, trying again gives you the room that was already made, not a second one. For retries of your own, `createRoomOnMediaSFU` takes an optional `idempotencyKey`: the same key returns the same room for 24 hours.
 
 ## 1.8.0 — 2026-12-11
