@@ -883,8 +883,8 @@ export interface CreateRoomOnMediaSFUOptions {
   apiUserName: string;
   apiKey: string;
   /**
-   * Makes a retry safe: the same key returns the same room for 24 hours. 8 to 128 characters, no spaces. Use a new one
-   * for every new room, for example `crypto.randomUUID()`.
+   * Makes a retry of your own safe: the same key returns the same room for 24 hours. 8 to 128 characters, no spaces.
+   * Without one, the SDK sends a new key with every create, and the same key again when the answer was lost.
    */
   idempotencyKey?: string;
   localLink?: string;

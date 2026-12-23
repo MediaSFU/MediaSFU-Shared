@@ -8,6 +8,8 @@ import type { CreateJoinRoomError, CreateJoinRoomResponse } from './joinRoomOnMe
 import { resolveMediaSFURoomApi } from './resolveMediaSFURoomApi';
 import { buildMediaSFURequestBody, readMediaSFURefusal, readMediaSFUReply } from './mediaSFURequest';
 import { rememberRejoinCredential } from './rejoinCredentialStore';
+import { isDefiniteRoomAnswer, isMediaSFUCloudUrl, takeRoomRequestKey } from './roomRequestKey';
+import type { RoomRequestKey } from './roomRequestKey';
 
 /** A refused create: the server's message and, when it sent one, its code (for example SIGN_CREDITS_REQUIRED). */
 class RoomRequestRefused extends Error {
@@ -88,6 +90,7 @@ export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
 
   const pendingKey = `mediasfu_pending_${roomIdentifier}`;
   const pendingTimeout = 30 * 1000;
+  let requestKey: RoomRequestKey | undefined;
 
   try {
     const pendingRequest = storage ? await storage.getItem(pendingKey) : null;
@@ -135,19 +138,27 @@ export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
       }, pendingTimeout);
     }
 
+    // Typed fields as given, plus `extra` fields the typed ones do not set.
+    const body = buildMediaSFURequestBody(payload);
+    // Your own key as given; else one per new room, kept when the same request is repeated after a lost connection.
+    if (!idempotencyKey && isMediaSFUCloudUrl(finalLink)) {
+      requestKey = await takeRoomRequestKey({ url: finalLink, apiUserName, body, storage });
+    }
+    const sentKey = idempotencyKey || requestKey?.key;
+
     const response = await fetch(finalLink, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiUserName}:${apiKey}`,
-        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
+        ...(sentKey ? { 'Idempotency-Key': sentKey } : {}),
       },
-      // Typed fields as given, plus `extra` fields the typed ones do not set.
-      body: JSON.stringify(buildMediaSFURequestBody(payload)),
+      body: JSON.stringify(body),
     });
 
     const reply = await readMediaSFUReply(response);
     if (!response.ok) {
+      if (isDefiniteRoomAnswer(response.status)) await requestKey?.settle();
       // The server's own message and code (for example 402 SIGN_CREDITS_REQUIRED), not just the status.
       const refusal = readMediaSFURefusal(reply, response.status);
       throw new RoomRequestRefused(refusal.message, refusal.code, response.status, reply.raw);
@@ -157,6 +168,7 @@ export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
     }
 
     const data = reply.body as CreateJoinRoomResponse;
+    await requestKey?.settle();
     if (storage) {
       await storage.removeItem(pendingKey);
     }
