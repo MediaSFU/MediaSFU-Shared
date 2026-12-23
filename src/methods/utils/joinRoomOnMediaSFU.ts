@@ -1,3 +1,4 @@
+import { hintCredentials } from './developerHints';
 import type { CreateMediaSFURoomOptions, JoinMediaSFURoomOptions } from '../../types/types';
 import type { SignAssistCreateResult } from '../../types/shared-base-types';
 import { resolveMediaSFURoomApi } from './resolveMediaSFURoomApi';
@@ -77,6 +78,7 @@ export const joinRoomOnMediaSFU: CreateJoinRoomType = async ({
       apiKey.length !== 64 ||
       apiUserName.length < 6
     ) {
+      hintCredentials();
       return { data: { error: 'Invalid credentials' }, success: false };
     }
 

@@ -10,6 +10,59 @@
 
 This package exposes framework-neutral room, media, participant, playback, and headless helpers. It does not render a room or provide a framework state controller. Choose a framework SDK when you want prebuilt UI, `ModernMediasfuGeneric`, UI overrides, or a framework-native headless hook or service.
 
+## Sign language in every conversation
+
+<a href="https://mediasfu.com/sign-language"><img align="right" width="220" src="https://mediasfu.com/images/usecases/sign-assist-signer-560.webp" alt="A woman signs hello to her camera"></a>
+
+Deaf and hearing people meet in the same room, each in their own language.
+
+- **Speech becomes signing.** A 3D avatar signs what people say, in American (ASL) or British Sign Language (BSL).
+- **Signing becomes captions and a voice (beta).** Someone signs ASL to an ordinary camera, one sign at a time for now. Everyone reads it, and can hear it, in English or over 90 other languages.
+- **One field on your server.** The app doesn't change: the room it already shows has the avatar and the captions.
+
+```ts
+// On your server, with your account's API key
+import {
+  createRoomOnMediaSFU,
+  getSignAssistOnMediaSFU,
+  stopSignAssistOnMediaSFU,
+} from 'mediasfu-shared/methods';
+
+const account = {
+  apiUserName: process.env.MEDIASFU_API_USERNAME!,
+  apiKey: process.env.MEDIASFU_API_KEY!,
+};
+
+const created = await createRoomOnMediaSFU({
+  payload: {
+    action: 'create', userName: 'dana', duration: 60, capacity: 10, eventType: 'conference',
+    signAssist: {
+      signers: ['dana'],
+      avatar: true,
+      voice: true, // also speak what is signed
+      outputLanguage: 'es', // captions and voice from signing; English when left out
+    },
+  },
+  ...account,
+});
+
+if (!created.success || !created.data || !('roomName' in created.data)) {
+  throw new Error(JSON.stringify(created.data)); // for example SIGN_ASSIST_NOT_ENABLED
+}
+const { roomName } = created.data;
+
+// While the room runs: state, minutes and charge so far. Or stop it early.
+await getSignAssistOnMediaSFU({ roomName, ...account });
+await stopSignAssistOnMediaSFU({ roomName, ...account });
+```
+
+`signers` are the user names whose signing is read. For BSL, use `signLanguage: 'bfi'` with `signers: []`: the avatar signs
+what is said.
+
+In meetings from $0.06 a minute, on any paid plan. We turn it on for your account when you ask.
+
+**[See it](https://mediasfu.com/sign-language)** · **[API](https://mediasfu.com/sign-language-api)** · **[Guide](https://mediasfu.com/docs/usage/sign-assist/)** · **[Request access](https://mediasfu.com/support)**
+
 ## When To Use This Package
 
 Use `mediasfu-shared` when you want to:
@@ -140,26 +193,6 @@ if (changed.success) console.log(changed.data.outputLanguage); // 'es'; '' is En
 
 The create answer and the status read carry `outputLanguage`. An unsupported code is refused with
 `SIGN_ASSIST_LANGUAGE_UNSUPPORTED`. An older MediaSFU sends no `outputLanguage`, and readings stay in English.
-
-### Let a participant turn it on for themself
-
-A participant can ask for "Sign for me" (an avatar only they see) and "Caption my signing" (their signing becomes room
-captions). Their own room credential is the auth, the `secret` the SDK holds after create or join, so no API key is
-needed. The room owner's sign credit pays, and members never get prices. Refusals resolve, they never throw.
-
-```ts
-import { requestPersonalSignAssistOnMediaSFU, readSignAvatarView } from 'mediasfu-shared';
-
-const result = await requestPersonalSignAssistOnMediaSFU({ roomName, secret, signForMe: true });
-if (!result.ok) console.log(result.code, result.message);
-else if (result.personal.avatarView) {
-  const stop = new AbortController();
-  await readSignAvatarView({ ...result.personal.avatarView, signal: stop.signal, onFrame: (jpeg) => showFrame(jpeg) });
-}
-// On leave: requestPersonalSignAssistOnMediaSFU({ roomName, secret, signForMe: false, captionMySigning: false, keepalive: true })
-```
-
-This needs the MediaSFU server release that adds personal sign assist. Until then the requests are refused.
 
 ### Send fields this SDK does not type yet, and read the whole reply
 

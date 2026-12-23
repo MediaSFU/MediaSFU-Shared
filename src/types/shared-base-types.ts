@@ -882,6 +882,11 @@ export interface CreateRoomOnMediaSFUOptions {
   payload: CreateMediaSFURoomOptions;
   apiUserName: string;
   apiKey: string;
+  /**
+   * Makes a retry safe: the same key returns the same room for 24 hours. 8 to 128 characters, no spaces. Use a new one
+   * for every new room, for example `crypto.randomUUID()`.
+   */
+  idempotencyKey?: string;
   localLink?: string;
   pendingRequestStorage?: PendingRequestStorage;
 }

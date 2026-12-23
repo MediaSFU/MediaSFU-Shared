@@ -96,7 +96,7 @@ export function validateWelcomeInputs({
  *   apiUserName: 'room123',
  *   apiToken: 'secret123',
  *   link: 'https://mediasfu.com/meeting',
- *   userName: 'John Doe',
+ *   userName: 'john',
  *   parameters,
  * });
  * ```

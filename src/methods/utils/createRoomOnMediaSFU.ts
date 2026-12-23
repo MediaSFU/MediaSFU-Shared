@@ -1,3 +1,4 @@
+import { hintCredentials } from './developerHints';
 import type {
   CreateRoomOnMediaSFUOptions,
   CreateRoomOnMediaSFUType,
@@ -55,7 +56,7 @@ const createBrowserPendingRequestStorage = (): PendingRequestStorage | undefined
  *     capacity: 10,
  *   } as CreateMediaSFURoomOptions,
  *   apiUserName: 'sampleuser',
- *   apiKey: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+ *   apiKey: 'your-64-character-api-key',
  * });
  *
  * console.log(created.success);
@@ -64,7 +65,7 @@ const createBrowserPendingRequestStorage = (): PendingRequestStorage | undefined
  * const signed = await createRoomOnMediaSFU({
  *   payload: { action: 'create', userName: 'Ada', duration: 60, capacity: 10, signAssist: { avatar: true, required: false } },
  *   apiUserName: 'sampleuser',
- *   apiKey: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+ *   apiKey: 'your-64-character-api-key',
  * });
  * if (!signed.success && signed.data && 'code' in signed.data) console.log(signed.data.code); // e.g. SIGN_CREDITS_REQUIRED
  * else if (signed.data && 'signAssist' in signed.data) console.log(signed.data.signAssist?.state);
@@ -76,6 +77,7 @@ export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
   apiKey,
   localLink = '',
   pendingRequestStorage,
+  idempotencyKey,
 }: CreateRoomOnMediaSFUOptions): Promise<{
   data: CreateJoinRoomResponse | CreateJoinRoomError | null;
   success: boolean;
@@ -111,6 +113,7 @@ export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
       apiKey.length !== 64 ||
       apiUserName.length < 6
     ) {
+      hintCredentials();
       return { data: { error: 'Invalid credentials' }, success: false };
     }
 
@@ -137,6 +140,7 @@ export const createRoomOnMediaSFU: CreateRoomOnMediaSFUType = async ({
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiUserName}:${apiKey}`,
+        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
       },
       // Typed fields as given, plus `extra` fields the typed ones do not set.
       body: JSON.stringify(buildMediaSFURequestBody(payload)),

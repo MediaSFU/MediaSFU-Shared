@@ -142,6 +142,7 @@ export * from './methods/utils/createRoomOnMediaSFU';
 export * from './methods/utils/signAssistOnMediaSFU';
 export * from './methods/utils/personalSignAssistOnMediaSFU';
 export * from './methods/utils/mediaSFURequest';
+export * from './methods/utils/developerHints';
 export * from './methods/utils/meetingTimer/startMeetingProgressTimer';
 export * from './methods/utils/meetingTimeRemaining';
 export * from './methods/utils/producer/aParams';

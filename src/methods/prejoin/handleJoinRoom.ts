@@ -53,7 +53,7 @@ export interface HandleJoinRoomOptions {
  *   payload: {
  *     action: 'join',
  *     meetingID: 'room123',
- *     userName: 'John Doe',
+ *     userName: 'john',
  *   },
  *   apiUserName: 'user123',
  *   apiKey: 'key123',
@@ -88,6 +88,16 @@ export async function handleJoinRoom({
    * Joins a local room by emitting to the socket
    */
   const joinLocalRoom = async ({ joinData, link = localLink }: JoinLocalEventRoomOptions) => {
+    // The server at `localLink` was never reached: say so, or the loading screen stays for ever.
+    if (!initSocket) {
+      updateIsLoadingModalVisible(false);
+      showAlert?.({
+        message: `Unable to join room. There is no connection to ${localLink}.`,
+        type: 'danger',
+        duration: 3000,
+      });
+      return;
+    }
     initSocket?.emit('joinEventRoom', joinData, (response: CreateJoinLocalRoomResponse) => {
       if (response.success) {
         updateSocket(initSocket!);
@@ -145,7 +155,7 @@ export async function handleJoinRoom({
     showAlert?.({
       message: `Unable to join room. ${
         response.data ? ('error' in response.data ? response.data.error : '') : ''
-      }`,
+      }`.replace(/^Unable to join room\. (?=Unable to )/, ''),
       type: 'danger',
       duration: 3000,
     });

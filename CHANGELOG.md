@@ -1,3 +1,11 @@
+## 1.9.0 — 2026-12-23
+
+- **Clear hints while you build.** When the API key is missing or still a placeholder, `createRoomOnMediaSFU` and `joinRoomOnMediaSFU` say so in the console, with where to get one. The returned result is unchanged.
+- **No endless loading screen when your own server is not reached.** `handleCreateRoom` and `handleJoinRoom` now say that there is no connection to `localLink`.
+- **Each error says its reason once.** "Unable to create room." no longer appears twice in one message.
+- New for SDK authors: `reportPreJoinError`, `hintOnce`, `hintCredentials`, `hintHeadlessStart` and the types `PreJoinError` and `OnPreJoinErrorType`.
+- **Safe retries.** `createRoomOnMediaSFU` takes an optional `idempotencyKey`: the same key returns the same room for 24 hours.
+
 ## 1.8.0 — 2026-12-11
 
 - **Clearer video from Android phones.** Chrome on Android now sends the camera as VP8 instead of H264. Some phones' H264 hardware encoders sent video that other browsers showed blocky or frozen. Other browsers keep H264, and a `codec` you set in the video parameters still wins.

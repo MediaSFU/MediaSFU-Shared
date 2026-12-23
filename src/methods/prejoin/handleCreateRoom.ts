@@ -76,7 +76,7 @@ export interface HandleCreateRoomOptions {
  *     duration: 30,
  *     capacity: 10,
  *     eventType: 'conference',
- *     userName: 'John Doe',
+ *     userName: 'john',
  *     recordOnly: false,
  *   },
  *   apiUserName: 'user123',
@@ -117,6 +117,16 @@ export async function handleCreateRoom({
     createData,
     link = localLink,
   }: CreateLocalRoomOptions) => {
+    // The server at `localLink` was never reached: say so, or the loading screen stays for ever.
+    if (!initSocket) {
+      updateIsLoadingModalVisible(false);
+      showAlert?.({
+        message: `Unable to create room. There is no connection to ${localLink}.`,
+        type: 'danger',
+        duration: 3000,
+      });
+      return;
+    }
     initSocket?.emit('createRoom', createData, (response: CreateJoinLocalRoomResponse) => {
       if (response.success) {
         updateSocket(initSocket!);
@@ -175,7 +185,7 @@ export async function handleCreateRoom({
       showAlert?.({
         message: `Unable to create room. ${
           response.data ? ('error' in response.data ? response.data.error : '') : ''
-        }`,
+        }`.replace(/^Unable to create room\. (?=Unable to )/, ''),
         type: 'danger',
         duration: 3000,
       });

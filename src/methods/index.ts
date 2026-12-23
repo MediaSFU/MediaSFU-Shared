@@ -28,6 +28,7 @@ export * from './utils/createRoomOnMediaSFU';
 export * from './utils/signAssistOnMediaSFU';
 export * from './utils/personalSignAssistOnMediaSFU';
 export * from './utils/mediaSFURequest';
+export * from './utils/developerHints';
 export * from './utils/meetingTimer/startMeetingProgressTimer';
 export * from './utils/meetingTimeRemaining';
 export * from './utils/producer/aParams';
