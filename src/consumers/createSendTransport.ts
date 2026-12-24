@@ -1,5 +1,5 @@
 import type { Device, Transport, DtlsParameters } from 'mediasoup-client/types';
-import { attachTransportRecovery, clearFailedSendState } from './transportRecovery';
+import { alertThrough, attachTransportRecovery, clearFailedSendState } from './transportRecovery';
 import { attachRelayFallback, showNetworkBlocked, transportOptionsWithRelay } from './relayFallback';
 import { isOpen, pendingSendTransportCreation, trackSendTransportCreation } from './sendTransportGuard';
 import { Socket } from "socket.io-client";
@@ -159,7 +159,7 @@ const createLocalSendTransport = async ({
         attachRelayFallback(createdLocalTransport, localSocket, relayOffer, {
           direction: 'send', onBlocked: () => showNetworkBlocked(parameters, localSocket) });
         attachTransportRecovery(createdLocalTransport, localSocket, () =>
-          clearFailedSendState(parameters, createdLocalTransport, true));
+          clearFailedSendState(parameters, createdLocalTransport, true), alertThrough(parameters));
 
         // Mark local transport as created
         localTransportCreated = true;
@@ -342,7 +342,7 @@ const createSendTransportNow = async ({
           direction: 'send', onBlocked: () => showNetworkBlocked(parameters, socket) });
         // Handle 'connectionstatechange' event
         attachTransportRecovery(createdProducerTransport, socket, () =>
-          clearFailedSendState(parameters, createdProducerTransport));
+          clearFailedSendState(parameters, createdProducerTransport), alertThrough(parameters));
 
         // Update transport creation state
         transportCreated = true;
