@@ -14,7 +14,8 @@ function load(name, globals = {}) {
   const compiled = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   }).outputText;
-  vm.runInNewContext(compiled, { exports, require, console, setTimeout, clearTimeout, ...globals });
+  const near = (id) => (id === './sendOutcome' ? load('sendOutcome', globals) : require(id));
+  vm.runInNewContext(compiled, { exports, require: near, console, setTimeout, clearTimeout, ...globals });
   return exports;
 }
 

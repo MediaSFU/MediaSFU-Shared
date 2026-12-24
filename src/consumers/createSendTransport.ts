@@ -1,3 +1,4 @@
+import { deviceOf, isDemo, live, waitForDevice, wasSent } from './sendOutcome';
 import type { Device, Transport, DtlsParameters } from 'mediasoup-client/types';
 import { alertThrough, attachTransportRecovery, clearFailedSendState } from './transportRecovery';
 import { attachRelayFallback, showNetworkBlocked, transportOptionsWithRelay } from './relayFallback';
@@ -38,32 +39,6 @@ export interface CreateSendTransportOptions {
 // Export the type definition for the function
 export type CreateSendTransportType = (options: CreateSendTransportOptions) => Promise<void>;
 
-const waitForReadyDevice = async (
-  parameters: CreateSendTransportParameters,
-  attempts = 20,
-  delayMs = 100,
-): Promise<Device | null> => {
-  const readDevice = () => parameters.getCurrentParams
-    ? parameters.getCurrentParams().device
-    : parameters.device;
-  let resolvedDevice = readDevice();
-
-  for (let attempt = 0; !resolvedDevice && attempt < attempts; attempt += 1) {
-    await new Promise((resolve) => setTimeout(resolve, delayMs));
-    resolvedDevice = readDevice();
-  }
-
-  return resolvedDevice;
-};
-
-const notifyDeviceNotReady = (parameters: CreateSendTransportParameters): void => {
-  parameters.showAlert?.({
-    message: 'Media device is still initializing. Please try screen sharing again in a moment.',
-    type: 'danger',
-    duration: 3000,
-  });
-};
-
 const createLocalSendTransport = async ({
   option,
   parameters,
@@ -74,7 +49,6 @@ const createLocalSendTransport = async ({
       member,
       socket,
       localSocket,
-      device,
       localTransportCreated,
       updateLocalProducerTransport,
       updateLocalTransportCreated,
@@ -82,8 +56,7 @@ const createLocalSendTransport = async ({
       connectSendTransport,
     } = parameters;
 
-    const updatedParams = parameters.getCurrentParams?.() ?? parameters;
-    device = updatedParams.device;
+    const updatedParams = live(parameters);
     socket = updatedParams.socket ?? socket;
     localSocket = updatedParams.localSocket ?? localSocket;
 
@@ -101,9 +74,7 @@ const createLocalSendTransport = async ({
           return;
         }
 
-        const resolvedDevice: Device | null = parameters.getCurrentParams
-          ? (parameters.getCurrentParams().device as Device | null)
-          : (device ?? null);
+        const resolvedDevice: Device | null = (live(parameters).device as Device | null) ?? null;
         if (!resolvedDevice) {
           // The acknowledgement may arrive after teardown. At that point the
           // current bag deliberately has no device; silently abandon it.
@@ -233,7 +204,7 @@ const createLocalSendTransport = async ({
 const createSendTransportNow = async ({
   option,
   parameters,
-}: CreateSendTransportOptions): Promise<void> => {
+}: CreateSendTransportOptions): Promise<boolean> => {
   try {
     // Destructure parameters
     let {
@@ -248,18 +219,11 @@ const createSendTransportNow = async ({
     } = parameters;
 
     // Get updated device and socket parameters
-    const updatedParams = parameters.getCurrentParams?.() ?? parameters;
+    const updatedParams = live(parameters);
     device = updatedParams.device;
     socket = updatedParams.socket;
 
-    if (!device) {
-      device = await waitForReadyDevice(parameters);
-    }
-
-    if (!device) {
-      notifyDeviceNotReady(parameters);
-      return;
-    }
+    if (!device) return false;
 
     try {
       // Handle local transport creation first
@@ -270,7 +234,7 @@ const createSendTransportNow = async ({
 
     // Wait for the acknowledgement and the first producer before resolving, so a second media action never sees a
     // half-created transport (transportCreated true while producerTransport is still null).
-    await new Promise<void>((resolve, reject) => socket.emit(
+    return await new Promise<boolean>((resolve, reject) => socket.emit(
       "createWebRtcTransport",
       { consumer: false, islevel: islevel },
       async ({ params, ...relayOffer }: { params: any; [key: string]: any }) => {
@@ -282,12 +246,10 @@ const createSendTransportNow = async ({
           return;
         }
 
-        const resolvedDevice: Device | null = parameters.getCurrentParams
-          ? (parameters.getCurrentParams().device as Device | null)
-          : (device ?? null);
+        const resolvedDevice: Device | null = (live(parameters).device as Device | null) ?? null;
         if (!resolvedDevice) {
           // Late acknowledgement after teardown; no transport should survive it.
-          resolve();
+          resolve(false);
           return;
         }
 
@@ -347,16 +309,16 @@ const createSendTransportNow = async ({
         // Update transport creation state
         transportCreated = true;
         parameters = parameters.getCurrentParams?.() ?? parameters;
-        await connectSendTransport({
+        const sent = await wasSent(connectSendTransport({
           targetOption: "remote",
           option,
           parameters: {
             ...parameters,
             producerTransport: createdProducerTransport,
           },
-        });
+        }));
         updateTransportCreated(transportCreated);
-        resolve();
+        resolve(sent);
        } catch (error) {
         reject(error);
        }
@@ -365,6 +327,7 @@ const createSendTransportNow = async ({
 
   } catch (error) {
     console.log("Error creating send transport:", error);
+    return false;
   }
 };
 
@@ -382,37 +345,45 @@ const producerFor = (params: any, option: CreateSendTransportOptions["option"]):
  * and camera started together, a rejoin during a toggle) would replace the first on the server and silence the
  * client's uplink. Later callers wait for the creation in flight and then produce their own media on that transport.
  */
-export const createSendTransport: CreateSendTransportType = async ({
+const send = async ({
   option,
   parameters,
-}: CreateSendTransportOptions): Promise<void> => {
+}: CreateSendTransportOptions): Promise<boolean> => {
   try {
+    // Turned on before the join is finished: it is sent as soon as the room is ready.
+    if (!deviceOf(parameters)) {
+      if (isDemo(parameters)) return true;
+      if (!(await waitForDevice(parameters, option))) return false;
+    }
+
     const current = (parameters.getCurrentParams?.() ?? parameters.getUpdatedAllParams?.() ?? parameters);
     const socket = current.socket;
     const pending = pendingSendTransportCreation(socket);
 
     // Checked and claimed synchronously, so two callers in the same tick cannot both create.
     if (!pending && !(current.transportCreated && isOpen(current.producerTransport))) {
-      await trackSendTransportCreation(socket, () => createSendTransportNow({ option, parameters }));
-      return;
+      return await trackSendTransportCreation(socket, () => createSendTransportNow({ option, parameters }));
     }
 
     if (pending) await pending.catch(() => undefined);
     const latest = (parameters.getCurrentParams?.() ?? parameters.getUpdatedAllParams?.() ?? parameters);
     if (!isOpen(latest.producerTransport)) {
       // The creation this caller waited for failed or the transport has closed: start again (still one at a time).
-      await createSendTransport({ option, parameters });
-      return;
+      return await send({ option, parameters });
     }
-    if (producerFor(latest, option)) return; // that media is already being sent
+    if (producerFor(latest, option)) return true; // that media is already being sent
 
     const connectSendTransport = latest.connectSendTransport ?? parameters.connectSendTransport;
-    await connectSendTransport({
+    return await wasSent(connectSendTransport({
       targetOption: "all",
       option,
       parameters: { ...latest, producerTransport: latest.producerTransport },
-    });
+    }));
   } catch (error) {
     console.log("Error creating send transport:", error);
+    return false;
   }
 };
+
+/** Resolves with `false` when nothing was sent. The declared type stays as it was, for functions that apps bring themselves. */
+export const createSendTransport: CreateSendTransportType = (options) => send(options) as Promise<unknown> as Promise<void>;
