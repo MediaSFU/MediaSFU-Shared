@@ -1,5 +1,6 @@
 import { Socket } from "socket.io-client";
 import { validateAlphanumeric } from "../../methods/utils/validateAlphanumeric"; // Import the validateAlphanumeric function from the validateAlphanumeric file
+import { JOIN_ANSWER_MS } from './joinLimit';
 import type { RtpCapabilities } from "mediasoup-client/types";
 
 export interface JoinConRoomOptions {
@@ -118,10 +119,15 @@ export async function joinConRoom(
       return;
     }
 
+    // Without this, a server that never answers leaves the person on "Joining" forever.
+    const timeout = setTimeout(() => {
+      reject(new Error('Room server did not respond to the join request.'));
+    }, JOIN_ANSWER_MS);
     socket.emit(
       "joinConRoom",
       { roomName, islevel, member, sec, apiUserName },
       async (data: JoinConRoomResponse) => {
+        clearTimeout(timeout);
         try {
           // Check if rtpCapabilities is null
           if (data.rtpCapabilities == null) {

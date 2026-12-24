@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-const joinLocalRoom = require("./joinLocalRoom-n2EP701X.cjs");
-const updateParticipantAudioDecibels = require("./updateParticipantAudioDecibels-DbwsSmQy.cjs");
+const joinLocalRoom = require("./joinLocalRoom-3_E3gdWA.cjs");
+const updateParticipantAudioDecibels = require("./updateParticipantAudioDecibels-QE13zlaV.cjs");
 const joinRoomOnMediaSFU = require("./joinRoomOnMediaSFU-Bden1-mE.cjs");
 const translationConsumerSwitch = require("./translationConsumerSwitch-BAsQUpH6.cjs");
 const audioProcessing = require("./audioProcessing-VCbu70Jt.cjs");
-const getParticipantMedia = require("./getParticipantMedia-EBAV5U1s.cjs");
+const getParticipantMedia = require("./getParticipantMedia-CNcl4z40.cjs");
 const methods_index = require("./methods/index.cjs");
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 var selfie_segmentation = {};

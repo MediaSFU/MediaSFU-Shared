@@ -2,6 +2,7 @@
 
 - **Clear hints while you build.** When the API key is missing or still a placeholder, `createRoomOnMediaSFU` and `joinRoomOnMediaSFU` say so in the console, with where to get one. The returned result is unchanged.
 - **No endless loading screen when your own server is not reached.** `handleCreateRoom` and `handleJoinRoom` now say that there is no connection to `localLink`.
+- **No endless "Joining" either.** When the media server does not answer a join within 30 seconds, `joinRoom` and `joinConRoom` give up with "Room server did not respond to the join request." Before, they waited forever.
 - **Each error says its reason once.** "Unable to create room." no longer appears twice in one message.
 - New for SDK authors: `reportPreJoinError`, `hintOnce`, `hintCredentials`, `hintHeadlessStart` and the types `PreJoinError` and `OnPreJoinErrorType`.
 - **Works on a server with Node 25 and later.** `createRoomOnMediaSFU` failed there with "localStorage.getItem is not a function".

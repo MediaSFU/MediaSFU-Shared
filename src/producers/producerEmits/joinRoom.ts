@@ -2,6 +2,7 @@ import { Socket } from 'socket.io-client';
 import type { RtpCapabilities } from 'mediasoup-client/types';
 import { validateAlphanumeric } from '../../methods/utils/validateAlphanumeric';
 import { SESSION_REPLACED_MESSAGE } from '../../methods/socketReceive/sessionReplaced';
+import { JOIN_ANSWER_MS } from './joinLimit';
 
 export interface JoinRoomOptions {
   socket: Socket;
@@ -103,12 +104,17 @@ export async function joinRoom({
       return;
     }
 
+    // Without this, a server that never answers leaves the person on "Joining" forever.
+    const timeout = setTimeout(() => {
+      reject(new Error('Room server did not respond to the join request.'));
+    }, JOIN_ANSWER_MS);
     socket.emit(
       'joinRoom',
       {
         roomName, islevel, member, sec, apiUserName,
       },
       async (data: JoinRoomResponse) => {
+        clearTimeout(timeout);
         try {
           // participant-rejoin-v1: a newer connection of this participant holds the room (another tab or device).
           if ((data as { sessionReplaced?: boolean } | undefined)?.sessionReplaced) {
