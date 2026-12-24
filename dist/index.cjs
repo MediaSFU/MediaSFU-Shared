@@ -5,7 +5,7 @@ const updateParticipantAudioDecibels = require("./updateParticipantAudioDecibels
 const joinRoomOnMediaSFU = require("./joinRoomOnMediaSFU-Bden1-mE.cjs");
 const translationConsumerSwitch = require("./translationConsumerSwitch-BAsQUpH6.cjs");
 const audioProcessing = require("./audioProcessing-VCbu70Jt.cjs");
-const getParticipantMedia = require("./getParticipantMedia-BNPqpdmK.cjs");
+const getParticipantMedia = require("./getParticipantMedia-D_aS9bcO.cjs");
 const methods_index = require("./methods/index.cjs");
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 var selfie_segmentation = {};
