@@ -95,7 +95,9 @@ test('live muted capture is neither discarded nor enabled', async () => {
 test('spontaneous recovery cancels an obsolete backoff retry; genuine failure stays bounded', async () => {
   for (const recovers of [true, false]) {
     const time = clock();
-    const { attachTransportRecovery } = load('transportRecovery', time);
+    // The waits are spread at random; here each has its shortest length.
+    const math = Object.assign(Object.create(Math), { random: () => 0 });
+    const { attachTransportRecovery } = load('transportRecovery', { ...time, Math: math });
     const transport = Object.assign(new EventEmitter(), {
       id: 't', appData: {}, connectionState: 'failed', closed: false,
       observer: new EventEmitter(),
@@ -112,9 +114,12 @@ test('spontaneous recovery cancels an obsolete backoff retry; genuine failure st
       transport.connectionState = 'connected';
       transport.emit('connectionstatechange', 'connected');
     }
-    time.tick(2100);
-    await flush();
-    assert.equal(requests, recovers ? 1 : 2);
+    for (const [wait, asked] of [[2100, 2], [4000, 3], [6000, 4], [60000, 4]]) {
+      assert.equal(failures, asked === 4 && requests === 4 && !recovers ? 1 : 0);
+      time.tick(wait);
+      await flush();
+      assert.equal(requests, recovers ? 1 : asked);
+    }
     assert.equal(failures, recovers ? 0 : 1);
     assert.equal(transport.closed, !recovers);
     assert.equal(transport.appData.recoveryState, recovers ? 'connected' : 'failed');
