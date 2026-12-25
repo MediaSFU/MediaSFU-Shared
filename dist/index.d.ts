@@ -64,6 +64,7 @@ export * from './consumers/translationConsumerSwitch.js';
 export * from './consumers/trigger.js';
 export * from './consumers/updateMiniCardsGrid.js';
 export * from './consumers/updateParticipantAudioDecibels.js';
+export * from './methods/utils/saveSingleListenChoices.js';
 export * from './methods/background/launchBackground.js';
 export * from './methods/breakoutRooms/breakoutRoomUpdated.js';
 export * from './methods/breakoutRooms/breakoutTimer.js';

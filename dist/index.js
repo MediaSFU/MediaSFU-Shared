@@ -6,6 +6,34 @@ import { C as C3, M as M3, a as a13, c as c5, b as b5, h as h5, f as f5, d as d5
 import { $ as getCurrentParams, X as getLocalVideoStream } from "./getParticipantMedia-D_ViA3Ez.js";
 import { aE, aT, w as w4, x as x3, f as f6, y as y3, aQ, as as as2, aW, aU, ac as ac2, au as au2, aJ, a5 as a52, _ as _3, av as av2, aX, aM, aA, aS, Y as Y3, aH, a8 as a82, N as N3, a9 as a92, b2 as b22, a3 as a33, aN, aR, ar as ar2, aP, ax, aw as aw2, aj as aj2, W as W3, V as V4, U as U3, Z as Z3, a7 as a72, aO, ay, aB, ao as ao2, q as q4, t as t4, h as h6, R as R3, a as a14, S as S3, u as u4, l as l5, b as b6, c as c6, T as T3, g as g6, d as d6, i as i6, j as j5, k as k5, n as n5, v as v5, z as z3, H as H3, J as J3, P as P3, a0 as a03, a6 as a62, a4 as a43, o as o4, m as m5, e as e6, ae as ae2, ab as ab2, p as p6, O as O3, al as al2, a_, b0, a$, aY, aV, aG, A as A3, B as B4, C as C4, D as D3, af as af2, r as r6, b1, ah as ah2, I as I3, Q as Q3, ag as ag2, am as am2, a2 as a24, a1 as a15, s as s5, aD, ai as ai2, aa as aa2, aC, aL, az, E as E3, ak as ak2, ap as ap2, aF, ad as ad2, aZ, F as F3, an as an2, aq as aq2, K as K3, aI, aK, L as L3, M as M4, G as G3, at as at2 } from "./getParticipantMedia-D_ViA3Ez.js";
 import { AUTO_DETECT_LANGUAGES, COMMON_LANGUAGE_CODES, LANGUAGE_CAPABILITIES, LANGUAGE_CAPABILITIES_MEASURED_AT, LANGUAGE_CAPABILITY_PRESET_STACKS, LISTENER_GROUP_LABELS, LISTENER_GROUP_NOTES, MEASURED_LANGUAGE_CODES, MediaStream as MediaStream2, MediaStreamTrack, PROVIDER_CAPABILITIES, RTCView, SIGN_ASSIST_MAX_SIGNERS, SIGN_ASSIST_SIGNER_RE, SUPPORTED_LANGUAGE_CODES, SoundPlayer, TTS_PROVIDERS, addPanelist, addedAsPanelist, allMembers, allMembersRest, allWaitingRoomMembers, banParticipant, bulkUpdateParticipantPermissions, capabilityTtsSupport, clickChat, controlMediaHost, createLiveSubtitle, createResponseJoinRoom, createRoomOnMediaSFU, createSignAvatarFrameParser, disconnect, disconnectUserSelf, fetchLanguagesViaSocket, fetchVoicesViaSocket, filterSpeakerLanguages, focusPanelists, formatMeetingTimeRemaining, formatNumber, generateRandomMessages, generateRandomParticipants, generateRandomPolls, generateRandomRequestList, generateRandomWaitingRoomList, getAvailableVoices, getCommonLanguages, getDomains, getLanguageCapability, getLanguageMetadata, getLanguageName, getLanguageNativeName, getOverlayPosition, getPersonalSignAssistOnMediaSFU, getSignAssistLanguagesOnMediaSFU, getSignAssistOnMediaSFU, getSubtitleForSpeaker, getSupportedLanguages, groupListenerLanguages, handleCreateRoom, handleJoinRoom, handleWelcomeRequest, initialValuesState, isLanguageMeasured, isLanguageSupported, isSubtitleExpired, launchPanelists, launchPermissions, listenerGroup, mediaDevices, medialessWarningMessage, meetingEnded, meetingStillThere, meetingTimeRemaining, normalizeLanguageCode, panelistControlMedia, panelistFocusChanged, panelistsUpdated, participantRequested, permissionConfigUpdated, permissionUpdated, personJoined, pollUpdated, producerMediaClosed, producerMediaPaused, producerMediaResumed, pruneExpiredSubtitles, reInitiateRecording, readPersonalSignAssistAnswer, readSignAvatarView, receiveMessage, recordingNotice, registerGlobals, removePanelist, removedFromPanelists, requestPersonalSignAssistOnMediaSFU, resolvePersonalSignAssistApi, resolveSignAssistApi, resolveSignAssistLanguagesApi, roomRecordParams, screenProducerId, sleep, speakerListing, startMeetingProgressTimer, startRecords, stopSignAssistOnMediaSFU, stoppedRecording, supportsAutoDetect, translationChannelsAvailable, translationConfigUpdated, translationError, translationLanguageSet, translationMemberState, translationProducerClosed, translationProducerReady, translationRoomConfig, translationSpeakerOutputChanged, translationSubscribed, translationTranscript, translationUnsubscribed, unfocusPanelists, updateConsumingDomains, updateLiveSubtitlesFromTranscript, updateMediaSettings, updatePanelists, updateParticipantPermission, updatePermissionConfig, updateSignAssistOutputLanguageOnMediaSFU, updateSignAssistSignersOnMediaSFU, updatedCoHost, userWaiting, validateWelcomeAlphanumeric, validateWelcomeInputs } from "./methods/index.js";
+const saveSingleListenChoices = async ({
+  socket,
+  roomName,
+  everyone,
+  before,
+  wanted,
+  timeoutMs = 1e4
+}) => {
+  if (everyone) {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("No answer from the server. Please try again.")), timeoutMs);
+      socket.emit("translation:setDefaultListenLanguage", { roomName, language: null }, (answer) => {
+        clearTimeout(timer);
+        if (answer?.success) resolve();
+        else reject(new Error(answer?.remainingSeconds ? `Please wait ${answer.remainingSeconds} seconds before changing listen language` : "Failed to save settings"));
+      });
+    });
+  }
+  wanted.forEach((language, speakerId) => {
+    const previous = before.get(speakerId);
+    if (previous === language && !everyone) return;
+    if (previous && previous !== language) socket.emit("translation:unsubscribe", { roomName, speakerId, language: previous });
+    socket.emit("translation:subscribe", { roomName, speakerId, language });
+  });
+  before.forEach((language, speakerId) => {
+    if (!wanted.has(speakerId)) socket.emit("translation:unsubscribe", { roomName, speakerId, language });
+  });
+};
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 var selfie_segmentation = {};
 var hasRequiredSelfie_segmentation;
@@ -3061,6 +3089,7 @@ export {
   a6 as resumeSendTransportAudio,
   roomRecordParams,
   a24 as runMediaControl,
+  saveSingleListenChoices,
   n as scheduleBreakoutWarning,
   O2 as screenFrameRate,
   s3 as screenParams,

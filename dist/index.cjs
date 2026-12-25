@@ -7,6 +7,34 @@ const translationConsumerSwitch = require("./translationConsumerSwitch-BAsQUpH6.
 const audioProcessing = require("./audioProcessing-VCbu70Jt.cjs");
 const getParticipantMedia = require("./getParticipantMedia-BzJTDqRi.cjs");
 const methods_index = require("./methods/index.cjs");
+const saveSingleListenChoices = async ({
+  socket,
+  roomName,
+  everyone,
+  before,
+  wanted,
+  timeoutMs = 1e4
+}) => {
+  if (everyone) {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("No answer from the server. Please try again.")), timeoutMs);
+      socket.emit("translation:setDefaultListenLanguage", { roomName, language: null }, (answer) => {
+        clearTimeout(timer);
+        if (answer?.success) resolve();
+        else reject(new Error(answer?.remainingSeconds ? `Please wait ${answer.remainingSeconds} seconds before changing listen language` : "Failed to save settings"));
+      });
+    });
+  }
+  wanted.forEach((language, speakerId) => {
+    const previous = before.get(speakerId);
+    if (previous === language && !everyone) return;
+    if (previous && previous !== language) socket.emit("translation:unsubscribe", { roomName, speakerId, language: previous });
+    socket.emit("translation:subscribe", { roomName, speakerId, language });
+  });
+  before.forEach((language, speakerId) => {
+    if (!wanted.has(speakerId)) socket.emit("translation:unsubscribe", { roomName, speakerId, language });
+  });
+};
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 var selfie_segmentation = {};
 var hasRequiredSelfie_segmentation;
@@ -3162,6 +3190,7 @@ exports.compositeVirtualBackgroundFrame = compositeVirtualBackgroundFrame;
 exports.getVirtualBackgroundFrameSize = getVirtualBackgroundFrameSize;
 exports.isVirtualBackgroundBlur = isVirtualBackgroundBlur;
 exports.isVirtualBackgroundRunning = isVirtualBackgroundRunning;
+exports.saveSingleListenChoices = saveSingleListenChoices;
 exports.selectSegmentationModel = selectSegmentationModel;
 exports.startVirtualBackgroundFrameLoop = startVirtualBackgroundFrameLoop;
 exports.supportsCanvasFilter = supportsCanvasFilter;
