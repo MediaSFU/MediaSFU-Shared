@@ -10,6 +10,7 @@
 - **A call survives a longer gap in the network.** When the media connection is lost, the SDK now keeps trying to bring it back for up to ten minutes, instead of about 30 seconds. After about a minute the person sees "Connection lost. Others may not hear or see you. Reconnecting...", and "You are connected again." when it is back. Nobody has to join again.
 - **A recording can be paused while the camera or microphone is off.** Resuming still asks for it.
 - **A microphone, camera or screen turned on before the room is ready is no longer lost.** It is sent as soon as you are in, and shows as on only then. When it cannot be sent, you are told.
+- **The microphone and camera a person chose are the ones that open,** also the first time they are turned on. Chrome used to open the usual ones. When the chosen one is gone, the usual one opens, as before.
 - New for SDK authors: `saveSingleListenChoices` turns a translation language that is on for everyone off, waits for the yes, and then sends the choices for single speakers.
 
 ## 1.8.0 — 2026-12-11

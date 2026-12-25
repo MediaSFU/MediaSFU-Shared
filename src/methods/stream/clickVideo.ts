@@ -1,3 +1,4 @@
+import { openChosenDevice } from '../utils/openChosenDevice';
 import { Socket } from "socket.io-client";
 import { CheckPermissionType, DisconnectSendTransportVideoParameters, DisconnectSendTransportVideoType, RequestPermissionCameraType, ShowAlert, StreamSuccessVideoParameters, StreamSuccessVideoType, VidCons } from "../../types/types";
 
@@ -323,8 +324,7 @@ export const clickVideo = async ({ parameters }: ClickVideoOptions): Promise<voi
         }
       }
 
-      await resolvedMediaDevices
-        .getUserMedia(mediaConstraints)
+      await openChosenDevice('video', mediaConstraints, (asked) => resolvedMediaDevices.getUserMedia(asked))
         .then(async (stream) => {
           await streamSuccessVideo({ stream, parameters });
         })

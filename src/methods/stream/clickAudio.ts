@@ -1,3 +1,4 @@
+import { openChosenDevice } from '../utils/openChosenDevice';
 import { Socket } from 'socket.io-client';
 import {
   CheckPermissionType,
@@ -363,7 +364,7 @@ export const clickAudio = async ({ parameters, audioProcessing }: ClickAudioOpti
           };
 
           try {
-            const stream = await mediaDevices.getUserMedia(mediaConstraints);
+            const stream = await openChosenDevice('audio', mediaConstraints, (asked) => mediaDevices.getUserMedia(asked));
             await streamSuccessAudio({ stream, parameters });
           } catch (error) {
             console.error(error);
