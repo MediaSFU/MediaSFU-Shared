@@ -68,6 +68,7 @@ export * from './consumers/trigger';
 export * from './consumers/updateMiniCardsGrid';
 export * from './consumers/updateParticipantAudioDecibels';
 // Export all methods
+export * from './methods/utils/saveSingleListenChoices';
 export * from './methods/background/launchBackground';
 export * from './methods/breakoutRooms/breakoutRoomUpdated';
 export * from './methods/breakoutRooms/breakoutTimer';
