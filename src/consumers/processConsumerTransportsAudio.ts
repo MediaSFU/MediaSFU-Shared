@@ -1,19 +1,8 @@
 import { Stream, Transport, Participant, SleepType } from "../types/types";
+import { hasTranslatedVoice } from "./translationConsumerSwitch";
 
 interface ProducerIdCarrier {
   producerId?: string | null;
-}
-
-interface SpeakerTranslationStateLike {
-  enabled?: boolean;
-  speakerId?: string;
-  speakerName?: string;
-  originalProducerId?: string;
-}
-
-interface ParticipantLike {
-  name?: string | null;
-  audioID?: string | null;
 }
 
 const getProducerId = (value: unknown): string | null | undefined => {
@@ -42,77 +31,11 @@ interface TransportLike {
   serverConsumerTransportId: string;
 }
 
-const getSpeakerNameForProducerId = (
-  producerId: string,
-  parameters: Record<string, any>,
-): string | undefined => {
-  const participants = parameters.participants as ParticipantLike[] | undefined;
-  const participant = participants?.find((candidate) => candidate.audioID === producerId);
-
-  if (participant?.name) {
-    return participant.name;
-  }
-
-  const audStreamName = (parameters.audStreamNames as Array<{ producerId?: string; name?: string }> | undefined)
-    ?.find((stream) => stream.producerId === producerId && typeof stream.name === 'string');
-  if (audStreamName?.name) {
-    return audStreamName.name;
-  }
-
-  return (parameters.allAudioStreams as Array<{ producerId?: string; name?: string }> | undefined)
-    ?.find((stream) => stream.producerId === producerId && typeof stream.name === 'string')
-    ?.name;
-};
-
+// An original is held back only while this listener has a translated voice in its place.
 const isOriginalAudioSuppressedByTranslation = (
   producerId: string | null | undefined,
   parameters: Record<string, any>,
-): boolean => {
-  if (!producerId) {
-    return false;
-  }
-
-  const activeTranslationProducerIds = parameters.activeTranslationProducerIds as Set<string> | undefined;
-  if (activeTranslationProducerIds?.has(producerId)) {
-    return false;
-  }
-
-  const speakerTranslationStates = parameters.speakerTranslationStates as
-    | Map<string, SpeakerTranslationStateLike>
-    | undefined;
-
-  if (!speakerTranslationStates?.size) {
-    return false;
-  }
-
-  const speakerName = getSpeakerNameForProducerId(producerId, parameters);
-
-  if (speakerName) {
-    const speakerState = speakerTranslationStates.get(speakerName);
-    if (speakerState?.enabled) {
-      return true;
-    }
-  }
-
-  return Array.from(speakerTranslationStates.values()).some((speakerState) => {
-    if (!speakerState?.enabled) {
-      return false;
-    }
-
-    if (speakerState.originalProducerId === producerId) {
-      return true;
-    }
-
-    if (!speakerName) {
-      return false;
-    }
-
-    return (
-      speakerState.speakerId === speakerName ||
-      speakerState.speakerName === speakerName
-    );
-  });
-};
+): boolean => hasTranslatedVoice(producerId, parameters.translationProducerMap, parameters.activeTranslationProducerIds);
 
 export interface ProcessConsumerTransportsAudioParameters {
 

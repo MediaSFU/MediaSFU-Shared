@@ -212,6 +212,22 @@ export const resumePauseAudioStreams = async <
       }
     }
 
+    // A translated voice goes where its speaker goes. It has an id of its own, so no participant carries it.
+    const { translationProducerMap = {}, activeTranslationProducerIds, speakerTranslationStates } = parameters;
+    if (activeTranslationProducerIds?.size) {
+      for (const { name } of room) {
+        const originals = new Set([ref_participants.find((obj) => obj.name === name)?.audioID]);
+        speakerTranslationStates?.forEach((state: { speakerId?: string; speakerName?: string; originalProducerId?: string }) => {
+          if (state?.speakerName === name || state?.speakerId === name) originals.add(state.originalProducerId);
+        });
+        originals.forEach((original) => {
+          Object.values((original && translationProducerMap[original]) || {}).forEach((producerId) => {
+            if (activeTranslationProducerIds.has(producerId)) currentStreams.push({ producerId } as TMediaEntry);
+          });
+        });
+      }
+    }
+
     await processConsumerTransportsAudio({
       consumerTransports,
       lStreams: currentStreams,

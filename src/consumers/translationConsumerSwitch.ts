@@ -91,6 +91,19 @@ export const isSpeakerInMyBreakoutRoom = (
   return limitedBreakRoom.some((p) => p.name === speakerName);
 };
 
+/**
+ * Does this listener have a translated voice of this original? A speaker whose translation is on is not enough: with
+ * captions only there is never one, and a voice comes only with the first translated words.
+ */
+export const hasTranslatedVoice = (
+  originalProducerId: string | null | undefined,
+  translationProducerMap?: Record<string, Record<string, string>>,
+  activeTranslationProducerIds?: Set<string>
+): boolean =>
+  Object.values((originalProducerId && translationProducerMap?.[originalProducerId]) || {}).some(
+    (voiceId) => activeTranslationProducerIds?.has(voiceId) === true
+  );
+
 export const pauseOriginalProducer = async ({
   originalProducerId,
   speakerId,

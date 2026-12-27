@@ -1,5 +1,6 @@
 import { Socket } from "socket.io-client";
-import { ConsumerResumeType, ConsumerResumeParameters, Transport as TransportType, Participant } from "../types/types";
+import { ConsumerResumeType, ConsumerResumeParameters, Transport as TransportType } from "../types/types";
+import { hasTranslatedVoice } from "./translationConsumerSwitch";
 import type { Consumer, Device, Transport } from "mediasoup-client/types";
 
 interface SpeakerTranslationState {
@@ -11,72 +12,31 @@ interface SpeakerTranslationState {
   enabled: boolean;
 }
 
-const getSpeakerNameForProducerId = (
+/**
+ * An original whose translated voice is already here is held back at once. When both are still connecting, the
+ * translated voice is only known a moment later, so look again a few times. Without a translated voice it stays on.
+ */
+const holdBackIfTranslated = (
+  consumer: Consumer,
   producerId: string,
-  parameters: Record<string, any>,
-): string | undefined => {
-  const participants = parameters.participants as Participant[] | undefined;
-  const participant = participants?.find((candidate) => candidate.audioID === producerId);
-
-  if (participant?.name) {
-    return participant.name;
+  getParams: () => Record<string, any>,
+  pauseOnServer: () => void,
+  waits: number[] = [400, 1200, 3000, 8000],
+): void => {
+  if (consumer.closed || consumer.paused) return;
+  const { translationProducerMap, activeTranslationProducerIds, speakerTranslationStates } = getParams();
+  if (hasTranslatedVoice(producerId, translationProducerMap, activeTranslationProducerIds)) {
+    consumer.pause();
+    pauseOnServer();
+  } else if (waits.length && (activeTranslationProducerIds?.size || speakerTranslationStates?.size)) {
+    setTimeout(() => {
+      try {
+        holdBackIfTranslated(consumer, producerId, getParams, pauseOnServer, waits.slice(1));
+      } catch {
+        // The room is gone: nothing left to hold back.
+      }
+    }, waits[0]);
   }
-
-  const audStreamName = (parameters.audStreamNames as Array<{ producerId?: string; name?: string }> | undefined)
-    ?.find((stream) => stream.producerId === producerId && typeof stream.name === 'string');
-  if (audStreamName?.name) {
-    return audStreamName.name;
-  }
-
-  return (parameters.allAudioStreams as Array<{ producerId?: string; name?: string }> | undefined)
-    ?.find((stream) => stream.producerId === producerId && typeof stream.name === 'string')
-    ?.name;
-};
-
-const isOriginalAudioSuppressedByTranslation = (
-  producerId: string,
-  parameters: Record<string, any>,
-): boolean => {
-  const activeTranslationProducerIds = parameters.activeTranslationProducerIds as Set<string> | undefined;
-  if (activeTranslationProducerIds?.has(producerId)) {
-    return false;
-  }
-
-  const speakerTranslationStates = parameters.speakerTranslationStates as
-    | Map<string, SpeakerTranslationState>
-    | undefined;
-
-  if (!speakerTranslationStates?.size) {
-    return false;
-  }
-
-  const speakerName = getSpeakerNameForProducerId(producerId, parameters);
-
-  if (speakerName) {
-    const speakerState = speakerTranslationStates.get(speakerName);
-    if (speakerState?.enabled) {
-      return true;
-    }
-  }
-
-  return Array.from(speakerTranslationStates.values()).some((speakerState) => {
-    if (!speakerState?.enabled) {
-      return false;
-    }
-
-    if (speakerState.originalProducerId === producerId) {
-      return true;
-    }
-
-    if (!speakerName) {
-      return false;
-    }
-
-    return (
-      speakerState.speakerId === speakerName ||
-      speakerState.speakerName === speakerName
-    );
-  });
 };
 
 interface Params {
@@ -219,16 +179,9 @@ export const connectRecvTransport = async ({
 
                   if (params.kind === 'audio') {
                     try {
-                      const updatedParams = parameters.getUpdatedAllParams();
-                      if (isOriginalAudioSuppressedByTranslation(remoteProducerId, updatedParams)) {
-                        consumer.pause();
-                        nsock.emit(
-                          'consumer-pause',
-                          { serverConsumerId: params.serverConsumerId },
-                          () => {},
-                        );
-                        return;
-                      }
+                      holdBackIfTranslated(consumer, remoteProducerId, () => (parameters as any).getCurrentParams?.() ?? parameters.getUpdatedAllParams(), () => {
+                        nsock.emit('consumer-pause', { serverConsumerId: params.serverConsumerId }, () => {});
+                      });
                     } catch {
                     }
                   }
