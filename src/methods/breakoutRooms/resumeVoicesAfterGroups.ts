@@ -60,7 +60,7 @@ const playOriginal = (original: Transport | undefined) => (on: boolean) => {
 };
 
 /**
- * voices-after-groups-v1: when separate groups end, everybody is heard again. During the groups the voices of the other
+ * When separate groups end, everybody is heard again. During the groups the voices of the other
  * groups are paused, and nothing else turns them back on: the page's layout resumes pictures only.
  *
  * With a translated voice, that one comes back and its original goes off once it is on; if the server refuses, or hasn't
