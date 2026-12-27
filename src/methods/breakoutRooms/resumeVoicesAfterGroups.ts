@@ -1,0 +1,118 @@
+import type { Participant, Transport } from "../../types/types";
+import { translatedVoiceOf } from "../../consumers/translationConsumerSwitch";
+import { getLocallyPausedProducerIds } from "../utils/headless/sessionExtras";
+
+type Live = Record<string, any>;
+type Source = { getUpdatedAllParams: () => Live };
+
+const soundOf = (live: Live, producerId?: string): Transport | undefined =>
+  ((live.consumerTransports || []) as Transport[]).find(
+    (transport) => transport.producerId === producerId && transport.consumer?.kind === "audio" && !transport.consumer.closed
+  );
+
+/** Everybody present whom this listener has not silenced: each original id with the translated voice in its place. */
+const everybody = (live: Live): Map<string, string | undefined> => {
+  const silenced = new Set(getLocallyPausedProducerIds());
+  const all = new Map<string, string | undefined>();
+  ((live.participants || []) as Participant[]).filter((person) => !person.isBanned).forEach((person) => {
+    [person.audioID, person.ScreenAudioID].forEach((id) => {
+      if (id && !silenced.has(id)) all.set(id, translatedVoiceOf(id, live, (voiceId) => !!soundOf(live, voiceId)));
+    });
+  });
+  return all;
+};
+
+const groupsRun = (live: Live) => !!live.breakOutRoomStarted && !live.breakOutRoomEnded;
+
+const turnOff = (transport?: Transport) => {
+  if (!transport || transport.consumer.paused) return;
+  transport.consumer.pause();
+  transport.socket_.emit("consumer-pause", { serverConsumerId: transport.serverConsumerTransportId }, () => {});
+};
+
+/** The server is asked first. `stillWanted` is asked again when it answers: much can happen in between. */
+const turnOn = (transport: Transport | undefined, stillWanted: () => boolean, done?: (on: boolean) => void) => {
+  if (!transport) return;
+  if (!transport.consumer.paused) {
+    done?.(true);
+    return;
+  }
+  transport.socket_.emit(
+    "consumer-resume",
+    { serverConsumerId: transport.serverConsumerTransportId },
+    (answer?: { resumed?: boolean }) => {
+      if (transport.consumer.closed || !stillWanted()) return;
+      if (answer?.resumed) transport.consumer.resume();
+      done?.(!!answer?.resumed);
+    }
+  );
+};
+
+const playOriginal = (original: Transport | undefined) => (on: boolean) => {
+  if (!on || !original) return;
+  if (original.consumer.track) original.consumer.track.enabled = true;
+  if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
+  document.querySelectorAll<HTMLAudioElement>('audio[data-mini-audio-player="true"]').forEach((player) => {
+    if (!player.muted || player.dataset.producerId !== original.producerId) return;
+    player.muted = false;
+    if (player.srcObject) player.play()?.catch(() => {});
+  });
+};
+
+/**
+ * voices-after-groups-v1: when separate groups end, everybody is heard again. During the groups the voices of the other
+ * groups are paused, and nothing else turns them back on: the page's layout resumes pictures only.
+ *
+ * With a translated voice, that one comes back and its original goes off once it is on; if the server refuses, or hasn't
+ * answered after two seconds, the original stays or comes back. Some of our kits mute the original's player during a
+ * translation, and one that ended during the groups left it muted: it is unmuted as well. Left alone: people who are gone, removed or silenced by this listener. A muted person is
+ * turned on too; the server sends nothing until they speak again. Where the host was does not matter any more.
+ */
+export const resumeVoicesAfterGroups = (
+  parameters: Source,
+  looks: number[] = [150, 1000],
+  unanswered: Set<string> = new Set() // translated voices the server was asked for, kept over all looks
+): void => {
+  const live = parameters.getUpdatedAllParams();
+  if (groupsRun(live)) return; // the next groups have started
+
+  // Asked again at the server's answer. null: this person is not to be heard any more.
+  const voiceNow = (id: string) => {
+    const now = parameters.getUpdatedAllParams();
+    const all = everybody(now);
+    return groupsRun(now) || !all.has(id) ? null : all.get(id);
+  };
+  everybody(live).forEach((voiceId, id) => {
+    if (!voiceId) {
+      turnOn(soundOf(live, id), () => voiceNow(id) === undefined, playOriginal(soundOf(live, id)));
+      return;
+    }
+    const voice = soundOf(live, voiceId);
+    const originalInstead = () => {
+      const wanted = () => voiceNow(id) !== null && voice?.consumer.paused !== false; // the voice may be on by now
+      if (wanted()) turnOn(soundOf(live, id), wanted, playOriginal(soundOf(live, id)));
+    };
+    if (voice?.consumer.paused && !unanswered.has(voiceId)) {
+      unanswered.add(voiceId);
+      setTimeout(() => {
+        if (unanswered.delete(voiceId)) originalInstead();
+      }, 2000);
+    }
+    turnOn(voice, () => voiceNow(id) === voiceId, (on) => {
+      unanswered.delete(voiceId);
+      if (on) turnOff(soundOf(live, id));
+      else originalInstead();
+    });
+  });
+
+  // A change of the page that began before the end pauses people about 100 ms later: look again.
+  if (looks.length) {
+    setTimeout(() => {
+      try {
+        resumeVoicesAfterGroups(parameters, looks.slice(1), unanswered);
+      } catch {
+        // The room is gone.
+      }
+    }, looks[0]);
+  }
+};
