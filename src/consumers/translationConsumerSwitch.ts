@@ -91,18 +91,37 @@ export const isSpeakerInMyBreakoutRoom = (
   return limitedBreakRoom.some((p) => p.name === speakerName);
 };
 
+type ListenerChoice = { speakerId?: string; wantOriginal?: boolean };
+
 /**
- * Does this listener have a translated voice of this original? A speaker whose translation is on is not enough: with
- * captions only there is never one, and a voice comes only with the first translated words.
+ * The translated voices this listener hears instead of an original; none when they chose the original for this speaker.
+ * A speaker whose translation is on is not enough: with captions only there is never a voice, and in a room with voices
+ * it comes only with the first translated words.
  */
-export const hasTranslatedVoice = (
+export const translatedVoicesOf = (
   originalProducerId: string | null | undefined,
-  translationProducerMap?: Record<string, Record<string, string>>,
-  activeTranslationProducerIds?: Set<string>
-): boolean =>
-  Object.values((originalProducerId && translationProducerMap?.[originalProducerId]) || {}).some(
-    (voiceId) => activeTranslationProducerIds?.has(voiceId) === true
-  );
+  parameters: Record<string, any>
+): string[] => {
+  const { translationProducerMap, activeTranslationProducerIds, speakerTranslationStates, participants } = parameters;
+  const voices = Object.values(
+    ((originalProducerId && translationProducerMap?.[originalProducerId]) || {}) as Record<string, string>
+  ).filter((voiceId) => activeTranslationProducerIds?.has(voiceId));
+  if (!voices.length) return [];
+
+  // A choice is kept under the speaker's id or name.
+  const name = participants?.find((p: { audioID?: string | null }) => p.audioID === originalProducerId)?.name;
+  const speaker = new Set<string | undefined>([name]);
+  speakerTranslationStates?.forEach((state: { speakerId?: string; speakerName?: string; originalProducerId?: string }) => {
+    if (state?.originalProducerId === originalProducerId || (name && (state?.speakerName === name || state?.speakerId === name))) {
+      speaker.add(state.speakerId).add(state.speakerName);
+    }
+  });
+  speaker.delete(undefined);
+  const choiceIn = (choices?: Map<string, ListenerChoice>): ListenerChoice | undefined =>
+    Array.from(choices?.entries?.() ?? []).find(([key, choice]) => speaker.has(key) || speaker.has(choice?.speakerId))?.[1];
+  const choice = choiceIn(parameters.listenerTranslationPreferences?.perSpeaker) ?? choiceIn(parameters.listenerTranslationOverrides);
+  return choice?.wantOriginal ? [] : voices;
+};
 
 export const pauseOriginalProducer = async ({
   originalProducerId,

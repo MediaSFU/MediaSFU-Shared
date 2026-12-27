@@ -1,5 +1,5 @@
 import { Stream, Transport, Participant, SleepType } from "../types/types";
-import { hasTranslatedVoice } from "./translationConsumerSwitch";
+import { translatedVoicesOf } from "./translationConsumerSwitch";
 
 interface ProducerIdCarrier {
   producerId?: string | null;
@@ -35,7 +35,7 @@ interface TransportLike {
 const isOriginalAudioSuppressedByTranslation = (
   producerId: string | null | undefined,
   parameters: Record<string, any>,
-): boolean => hasTranslatedVoice(producerId, parameters.translationProducerMap, parameters.activeTranslationProducerIds);
+): boolean => translatedVoicesOf(producerId, parameters).length > 0;
 
 export interface ProcessConsumerTransportsAudioParameters {
 

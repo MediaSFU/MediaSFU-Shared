@@ -12,7 +12,7 @@ const people = [
 ];
 
 // voices: { id: 'on' | 'off' } before the change. Returns what is on after it.
-const change = async ({ voices, groups, inMyGroup = 0, over = {} }) => {
+const change = async ({ voices, groups, inMyGroup = 0, inBreakRoom = true, over = {} }) => {
   const consumerTransports = Object.entries(voices).map(([producerId, state]) => {
     const consumer = { kind: 'audio', paused: state === 'off', pause() { this.paused = true; }, resume() { this.paused = false; } };
     return { producerId, consumer, serverConsumerTransportId: `t-${producerId}`, socket_: { emit: (_name, _data, ack) => { if (ack) ack({ resumed: true }); } } };
@@ -27,7 +27,7 @@ const change = async ({ voices, groups, inMyGroup = 0, over = {} }) => {
     ...over,
   };
   parameters.getUpdatedAllParams = () => parameters;
-  await resumePauseAudioStreams({ inBreakRoom: true, breakRoom: inMyGroup, parameters });
+  await resumePauseAudioStreams({ inBreakRoom, breakRoom: inMyGroup, parameters });
   await new Promise((resolve) => setTimeout(resolve, 5));
   return consumerTransports.filter((one) => !one.consumer.paused).map((one) => one.producerId).sort();
 };
@@ -41,11 +41,11 @@ const inFrench = (...names) => ({
 });
 
 // An original voice arrives. voiceAfter: when its translated voice becomes known, in ms (null = never).
-const arrive = async ({ voiceAfter, wait = 60 }) => {
+const arrive = async ({ voiceAfter, wait = 60, over = {} }) => {
   const sent = [];
   const consumer = { kind: 'audio', id: 'c1', track: {}, paused: false, closed: false, pause() { this.paused = true; } };
   const { translationProducerMap, ...rest } = inFrench('ama');
-  const parameters = { device: { rtpCapabilities: {} }, participants: people, consumerTransports: [], updateConsumerTransports() {}, consumerResume: async () => {}, ...rest, translationProducerMap: {} };
+  const parameters = { device: { rtpCapabilities: {} }, participants: people, consumerTransports: [], updateConsumerTransports() {}, consumerResume: async () => {}, ...rest, ...over, translationProducerMap: {} };
   parameters.getUpdatedAllParams = () => parameters;
   const known = () => { parameters.translationProducerMap = translationProducerMap; };
   if (voiceAfter === 0) known(); else if (voiceAfter) setTimeout(known, voiceAfter);
@@ -73,6 +73,27 @@ const cases = {
   'an original that arrives beside its translated voice is off at once': async () => assert.deepEqual(await arrive({ voiceAfter: 0 }), ['off', 1]),
   'both still connecting (joining a translated room): the original goes off when the voice is there': async () => assert.deepEqual(await arrive({ voiceAfter: 200, wait: 700 }), ['off', 1]),
   'captions only: the original that arrives stays on': async () => assert.deepEqual(await arrive({ voiceAfter: null, wait: 700 }), ['on', 0]),
+  'groups end: the other group\'s translated voice comes back, not the original': async () =>
+    assert.deepEqual(await change({ groups: [], inBreakRoom: false, inMyGroup: -1, voices: { 'ama-own': 'on', 'kofi-own': 'off', 'kofi-fr': 'off' }, over: inFrench('kofi') }), ['ama-own', 'kofi-fr']),
+  'the translated host in my group is heard': async () =>
+    assert.deepEqual(await change({ groups, voices: { 'ama-own': 'on', 'host-own': 'off', 'host-fr': 'on' }, over: { ...inFrench('host'), hostNewRoom: 0 } }), ['ama-own', 'host-fr']),
+  'the translated host in the main room is not heard in my group': async () =>
+    assert.deepEqual(await change({ groups, voices: { 'ama-own': 'on', 'host-own': 'off', 'host-fr': 'on' }, over: inFrench('host') }), ['ama-own']),
+  'webinar: the translated host is heard in every group': async () =>
+    assert.deepEqual(await change({ groups, voices: { 'ama-own': 'on', 'host-own': 'off', 'host-fr': 'on' }, over: { ...inFrench('host'), eventType: 'webinar' } }), ['ama-own', 'host-fr']),
+  'a new microphone while the state still names the old one': async () =>
+    assert.deepEqual(await change({ groups, voices: { 'ama-own': 'off', 'ama-fr': 'off' }, over: { ...inFrench('ama'), speakerTranslationStates: new Map([['socket-ama', { enabled: true, speakerId: 'socket-ama', speakerName: 'ama', originalProducerId: 'ama-old' }]]) } }), ['ama-fr']),
+  ...Object.fromEntries(Object.entries({
+    'kept by id': { listenerTranslationOverrides: new Map([['socket-ama', { speakerId: 'socket-ama', wantOriginal: true }]]) },
+    'kept by name': { listenerTranslationPreferences: { perSpeaker: new Map([['ama', { speakerId: 'ama', language: null, wantOriginal: true }]]) } },
+  }).flatMap(([how, choice]) => [
+    [`I went back to the original (${how}), its voice still open: the original after a change of groups`, async () =>
+      assert.deepEqual(await change({ groups, voices: { 'ama-own': 'on', 'ama-fr': 'on' }, over: { ...inFrench('ama'), ...choice } }), ['ama-own'])],
+    [`I went back to the original (${how}): an original that arrives stays on`, async () =>
+      assert.deepEqual(await arrive({ voiceAfter: 100, wait: 600, over: choice }), ['on', 0])],
+  ])),
+  'back to the translated voice again: the newer choice counts': async () =>
+    assert.deepEqual(await change({ groups, voices: { 'ama-own': 'on', 'ama-fr': 'off' }, over: { ...inFrench('ama'), listenerTranslationPreferences: { perSpeaker: new Map([['ama', { speakerId: 'ama', language: 'fr', wantOriginal: false }]]) }, listenerTranslationOverrides: new Map([['ama', { speakerId: 'ama', wantOriginal: true }]]) } }), ['ama-fr']),
 };
 
 (async () => {
