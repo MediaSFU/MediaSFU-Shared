@@ -1,7 +1,7 @@
 // Separate groups and translation: whoever is in my group is heard, translated when I have the translated voice,
 // in their own voice when I don't. A speaker is never silent for me while they are in my group, and never heard from another one.
 const assert = require('node:assert/strict');
-const { resumePauseAudioStreams, processConsumerTransportsAudio, connectRecvTransport } = require(process.env.SDK_UNDER_TEST || '../dist/index.cjs');
+const { resumePauseAudioStreams, processConsumerTransportsAudio, connectRecvTransport, isSpeakerInMyBreakoutRoom } = require(process.env.SDK_UNDER_TEST || '../dist/index.cjs');
 
 const people = [
   { name: 'me', audioID: 'me-own', islevel: '1' },
@@ -96,6 +96,12 @@ const cases = {
     const participants = people.map((one) => ({ ...one, id: `socket-${one.name}` }));
     const over = { ...inFrench('ama'), speakerTranslationStates: new Map(), participants, ref_participants: participants, listenerTranslationOverrides: new Map([['socket-ama', { speakerId: 'socket-ama', wantOriginal: true }]]) };
     assert.deepEqual(await change({ groups, voices: { 'ama-own': 'on', 'ama-fr': 'on' }, over }), ['ama-own']);
+  },
+  'two languages of one person are open: only the one I chose': async () =>
+    assert.deepEqual(await change({ groups, voices: { 'ama-own': 'off', 'ama-fr': 'on', 'ama-es': 'on' }, over: { ...inFrench('ama'), translationProducerMap: { 'ama-own': { fr: 'ama-fr', es: 'ama-es' } }, activeTranslationProducerIds: new Set(['ama-fr', 'ama-es']), listenerTranslationPreferences: { perSpeaker: new Map([['ama', { speakerId: 'ama', language: 'es', wantOriginal: false }]]) } } }), ['ama-es']),
+  'a speaker is found in my group by id and by name, and not in another one': async () => {
+    const parameters = { breakOutRoomStarted: true, breakOutRoomEnded: false, participants: people.map((one) => ({ ...one, id: `socket-${one.name}` })), limitedBreakRoom: groups[0], breakoutRooms: groups, member: 'me', islevel: '1', eventType: 'conference' };
+    assert.deepEqual(['ama', 'socket-ama', 'kofi', 'socket-kofi'].map((one) => isSpeakerInMyBreakoutRoom(one, parameters)), [true, true, false, false]);
   },
   'back to the translated voice again: the newer choice counts': async () =>
     assert.deepEqual(await change({ groups, voices: { 'ama-own': 'on', 'ama-fr': 'off' }, over: { ...inFrench('ama'), listenerTranslationPreferences: { perSpeaker: new Map([['ama', { speakerId: 'ama', language: 'fr', wantOriginal: false }]]) }, listenerTranslationOverrides: new Map([['ama', { speakerId: 'ama', wantOriginal: true }]]) } }), ['ama-fr']),

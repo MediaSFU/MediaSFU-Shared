@@ -42,7 +42,7 @@ export interface StopConsumingTranslationOptions {
 export type StopConsumingTranslationType = (options: StopConsumingTranslationOptions) => Promise<string | null>;
 
 export const isSpeakerInMyBreakoutRoom = (
-  speakerName: string,
+  speaker: string,
   parameters: TranslationConsumerSwitchParameters
 ): boolean => {
   const {
@@ -60,6 +60,9 @@ export const isSpeakerInMyBreakoutRoom = (
   if (!breakOutRoomStarted || breakOutRoomEnded) {
     return true;
   }
+
+  // The translation messages name the speaker by id, the groups by name.
+  const speakerName = participants.find((p) => (p as { id?: string }).id === speaker)?.name ?? speaker;
 
   const host = participants.find((p) => p.islevel === '2');
   const speakerIsHost = host?.name === speakerName;
@@ -91,37 +94,51 @@ export const isSpeakerInMyBreakoutRoom = (
   return limitedBreakRoom.some((p) => p.name === speakerName);
 };
 
-type ListenerChoice = { speakerId?: string; wantOriginal?: boolean };
+type ListenerChoice = { speakerId?: string; wantOriginal?: boolean; language?: string | null; preferredLanguage?: string | null };
+type SpeakerState = { speakerId?: string; speakerName?: string; originalProducerId?: string; outputLanguage?: string | null };
 
 /**
- * The translated voices this listener hears instead of an original; none when they chose the original for this speaker.
+ * The translated voice this listener hears instead of an original; none when they chose the original for this speaker.
  * A speaker whose translation is on is not enough: with captions only there is never a voice, and in a room with voices
- * it comes only with the first translated words.
+ * it comes only with the first translated words. Never two languages of one person at once: the listener's own choice
+ * comes first, then the speaker's language, then the newest.
+ *
+ * @param isOpen - Leave out voices whose connection is gone.
  */
-export const translatedVoicesOf = (
+export const translatedVoiceOf = (
   originalProducerId: string | null | undefined,
-  parameters: Record<string, any>
-): string[] => {
-  const { translationProducerMap, activeTranslationProducerIds, speakerTranslationStates, participants } = parameters;
-  const voices = Object.values(
+  parameters: Record<string, any>,
+  isOpen: (producerId: string) => boolean = () => true
+): string | undefined => {
+  const { translationProducerMap, activeTranslationProducerIds, speakerTranslationStates, participants, listenerTranslationPreferences } = parameters;
+  const voices = Object.entries(
     ((originalProducerId && translationProducerMap?.[originalProducerId]) || {}) as Record<string, string>
-  ).filter((voiceId) => activeTranslationProducerIds?.has(voiceId));
-  if (!voices.length) return [];
+  ).filter(([, voiceId]) => activeTranslationProducerIds?.has(voiceId) && isOpen(voiceId));
+  if (!voices.length) return undefined;
 
   // A choice is kept under the speaker's id or name.
   const person = participants?.find((p: { audioID?: string | null }) => p.audioID === originalProducerId);
   const name = person?.name;
   const speaker = new Set<string | undefined>([name, person?.id]);
-  speakerTranslationStates?.forEach((state: { speakerId?: string; speakerName?: string; originalProducerId?: string }) => {
+  let spoken: string | null | undefined;
+  speakerTranslationStates?.forEach((state: SpeakerState) => {
     if (state?.originalProducerId === originalProducerId || (name && (state?.speakerName === name || state?.speakerId === name))) {
       speaker.add(state.speakerId).add(state.speakerName);
+      spoken = state.outputLanguage ?? spoken;
     }
   });
   speaker.delete(undefined);
   const choiceIn = (choices?: Map<string, ListenerChoice>): ListenerChoice | undefined =>
     Array.from(choices?.entries?.() ?? []).find(([key, choice]) => speaker.has(key) || speaker.has(choice?.speakerId))?.[1];
-  const choice = choiceIn(parameters.listenerTranslationPreferences?.perSpeaker) ?? choiceIn(parameters.listenerTranslationOverrides);
-  return choice?.wantOriginal ? [] : voices;
+  const choice = choiceIn(listenerTranslationPreferences?.perSpeaker) ?? choiceIn(parameters.listenerTranslationOverrides);
+  if (choice?.wantOriginal) return undefined;
+
+  const inLanguage = (language?: string | null) =>
+    language ? voices.find(([one]) => one.toLowerCase() === language.toLowerCase())?.[1] : undefined;
+  return inLanguage(choice?.language ?? choice?.preferredLanguage)
+    ?? inLanguage(listenerTranslationPreferences?.globalLanguage)
+    ?? inLanguage(spoken)
+    ?? voices[voices.length - 1][1];
 };
 
 export const pauseOriginalProducer = async ({

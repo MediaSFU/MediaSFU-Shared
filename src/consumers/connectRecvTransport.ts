@@ -1,6 +1,6 @@
 import { Socket } from "socket.io-client";
 import { ConsumerResumeType, ConsumerResumeParameters, Transport as TransportType } from "../types/types";
-import { translatedVoicesOf } from "./translationConsumerSwitch";
+import { translatedVoiceOf } from "./translationConsumerSwitch";
 import type { Consumer, Device, Transport } from "mediasoup-client/types";
 
 interface SpeakerTranslationState {
@@ -25,7 +25,7 @@ const holdBackIfTranslated = (
 ): void => {
   if (consumer.closed || consumer.paused) return;
   const params = getParams();
-  if (translatedVoicesOf(producerId, params).length) {
+  if (translatedVoiceOf(producerId, params)) {
     consumer.pause();
     pauseOnServer();
   } else if (waits.length && (params.activeTranslationProducerIds?.size || params.speakerTranslationStates?.size)) {

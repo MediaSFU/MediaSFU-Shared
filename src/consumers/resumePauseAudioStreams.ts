@@ -1,5 +1,5 @@
 import { Participant, Stream, ProcessConsumerTransportsAudioParameters, Transport, EventType } from '../types/types';
-import { translatedVoicesOf } from './translationConsumerSwitch';
+import { translatedVoiceOf } from './translationConsumerSwitch';
 
 interface BreakoutParticipantLike {
   name: string;
@@ -222,7 +222,8 @@ export const resumePauseAudioStreams = async <
           if (state?.speakerName === name || state?.speakerId === name) originals.add(state.originalProducerId);
         });
         originals.forEach((original) => {
-          translatedVoicesOf(original, parameters).forEach((producerId) => currentStreams.push({ producerId } as TMediaEntry));
+          const producerId = translatedVoiceOf(original, parameters);
+          if (producerId) currentStreams.push({ producerId } as TMediaEntry);
         });
       }
     }
