@@ -109,8 +109,9 @@ export const translatedVoicesOf = (
   if (!voices.length) return [];
 
   // A choice is kept under the speaker's id or name.
-  const name = participants?.find((p: { audioID?: string | null }) => p.audioID === originalProducerId)?.name;
-  const speaker = new Set<string | undefined>([name]);
+  const person = participants?.find((p: { audioID?: string | null }) => p.audioID === originalProducerId);
+  const name = person?.name;
+  const speaker = new Set<string | undefined>([name, person?.id]);
   speakerTranslationStates?.forEach((state: { speakerId?: string; speakerName?: string; originalProducerId?: string }) => {
     if (state?.originalProducerId === originalProducerId || (name && (state?.speakerName === name || state?.speakerId === name))) {
       speaker.add(state.speakerId).add(state.speakerName);

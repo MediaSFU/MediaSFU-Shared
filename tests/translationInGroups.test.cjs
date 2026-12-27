@@ -92,6 +92,11 @@ const cases = {
     [`I went back to the original (${how}): an original that arrives stays on`, async () =>
       assert.deepEqual(await arrive({ voiceAfter: 100, wait: 600, over: choice }), ['on', 0])],
   ])),
+  'only listeners asked for the translation (the speaker has no state), I went back to the original, kept by id': async () => {
+    const participants = people.map((one) => ({ ...one, id: `socket-${one.name}` }));
+    const over = { ...inFrench('ama'), speakerTranslationStates: new Map(), participants, ref_participants: participants, listenerTranslationOverrides: new Map([['socket-ama', { speakerId: 'socket-ama', wantOriginal: true }]]) };
+    assert.deepEqual(await change({ groups, voices: { 'ama-own': 'on', 'ama-fr': 'on' }, over }), ['ama-own']);
+  },
   'back to the translated voice again: the newer choice counts': async () =>
     assert.deepEqual(await change({ groups, voices: { 'ama-own': 'on', 'ama-fr': 'off' }, over: { ...inFrench('ama'), listenerTranslationPreferences: { perSpeaker: new Map([['ama', { speakerId: 'ama', language: 'fr', wantOriginal: false }]]) }, listenerTranslationOverrides: new Map([['ama', { speakerId: 'ama', wantOriginal: true }]]) } }), ['ama-fr']),
 };
