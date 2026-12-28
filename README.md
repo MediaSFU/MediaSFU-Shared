@@ -42,7 +42,7 @@ const account = {
 
 const created = await createRoomOnMediaSFU({
   payload: {
-    action: 'create', userName: 'dana', duration: 60, capacity: 10, eventType: 'conference',
+    action: 'create', userName: 'dana', duration: 60, capacity: 10, supportSIP: false, eventType: 'conference',
     signAssist: {
       signers: ['dana'],
       avatar: true,
@@ -62,6 +62,8 @@ const { roomName } = created.data;
 await getSignAssistOnMediaSFU({ roomName, ...account });
 await stopSignAssistOnMediaSFU({ roomName, ...account });
 ```
+
+A room that people can also join by phone has at most 5 places. That is why examples for more people send `supportSIP: false`.
 
 `signers` are the user names whose signing is read. For BSL, use `signLanguage: 'bfi'` with `signers: []`: the avatar signs
 what is said.
@@ -112,6 +114,7 @@ export async function createRoomForAuthenticatedUser(userName: string) {
       userName,
       duration: 60,
       capacity: 10,
+      supportSIP: false,
     },
     apiUserName: process.env.MEDIASFU_API_USERNAME ?? '',
     apiKey: process.env.MEDIASFU_API_KEY ?? '',
@@ -138,6 +141,7 @@ const created = await createRoomOnMediaSFU({
     userName: 'host01',
     duration: 60,
     capacity: 10,
+    supportSIP: false,
     signAssist: { signers: ['host01'], avatar: true, required: false }, // or simply: signAssist: true
   },
   apiUserName,
@@ -189,7 +193,7 @@ does not change the sign language the avatar signs in, or the price. Leave it ou
 import { createRoomOnMediaSFU, updateSignAssistOutputLanguageOnMediaSFU } from 'mediasfu-shared';
 
 await createRoomOnMediaSFU({
-  payload: { action: 'create', userName: 'host01', duration: 60, capacity: 10, signAssist: { signers: ['host01'], outputLanguage: 'fr' } },
+  payload: { action: 'create', userName: 'host01', duration: 60, capacity: 10, supportSIP: false, signAssist: { signers: ['host01'], outputLanguage: 'fr' } },
   apiUserName,
   apiKey,
 });
@@ -216,6 +220,7 @@ const created = await createRoomOnMediaSFU({
     userName: 'host01',
     duration: 60,
     capacity: 10,
+    supportSIP: false,
     signAssist: { signers: ['host01'], avatar: true },
     extra: { someNewField: true }, // sent as is beside the typed fields
   },
