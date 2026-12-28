@@ -2,6 +2,7 @@ import type {
   PrepopulateUserMediaParameters,
   ReorderStreamsParameters,
 } from '../../types/types';
+import { resumeVoiceAfterUnmute } from '../breakoutRooms/resumeVoicesAfterGroups';
 
 export interface ProducerMediaResumedPrepopulateUserMediaOptions<
   TParameters = unknown,
@@ -138,6 +139,8 @@ export const producerMediaResumed = async <
     reorderStreams,
     prepopulateUserMedia,
   } = parameters;
+
+  resumeVoiceAfterUnmute(name, parameters);
 
   const participant = participants.find((item) => item.name === name);
 
