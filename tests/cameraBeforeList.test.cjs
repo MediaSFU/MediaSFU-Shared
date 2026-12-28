@@ -1,7 +1,7 @@
 // A camera or a shared screen can arrive before the list of participants that names its owner. It appears as soon as the
 // list does. Run after `npm run build`: node tests/cameraBeforeList.test.cjs
 const assert = require('node:assert/strict');
-const { connectRecvTransport, allMembers, allMembersRest } = require(process.env.SDK_UNDER_TEST || '../dist/index.cjs');
+const { connectRecvTransport, allMembers, allMembersRest, breakoutRoomUpdated } = require(process.env.SDK_UNDER_TEST || '../dist/index.cjs');
 
 /** What every kit's own consumerResume does with a picture: it has a place only when the list names its sender. */
 const consumerResume = async ({ remoteProducerId: id, parameters }) => {
@@ -46,6 +46,7 @@ function room({ viewer = '1' } = {}) {
       await (rest ? allMembersRest(common) : allMembers({ ...common, requests: [], requestss: [] }));
       await wait(5);
     },
+    groups: async (ids) => { await breakoutRoomUpdated({ data: { status: 'started', breakoutRooms: [[{ name: 'ama' }]], members: people(ids) }, parameters: bag() }); await wait(5); },
     off: (id) => { p.consumerTransports.filter((one) => one.producerId === id).forEach((one) => { one.consumer.closed = true; }); p.consumerTransports = p.consumerTransports.filter((one) => one.producerId !== id); },
     cameras: () => [...p.allVideoStreams, ...p.oldAllStreams].map((one) => one.producerId).sort().join(' '),
     screen: () => p.remoteScreenStream.map((one) => one.producerId).join(' '),
@@ -61,6 +62,7 @@ const cases = {
   'the list comes while the picture is being started': async (viewer) => { const r = room({ viewer }); r.slowly(30); await r.picture('ama-1'); await wait(10); r.slowly(0); await r.list({ ama: 'ama-1' }); await wait(60); assert.equal(r.cameras(), 'ama-1'); },
   'turned off while waiting: not shown': async (viewer) => { const r = room({ viewer }); await r.picture('ama-1'); r.off('ama-1'); await r.list({}); await r.list({ ama: 'ama-1' }); assert.equal(r.cameras(), ''); await r.list({ ama: 'ama-2' }); await r.picture('ama-2'); assert.equal(r.cameras(), 'ama-2'); },
   'the person leaves while waiting: forgotten': async (viewer) => { const r = room({ viewer }); await r.picture('ama-1'); await r.list({}, { gone: ['ama'] }); assert.equal(r.cameras(), ''); r.off('ama-1'); await r.list({ ama: 'ama-1' }); assert.equal(r.cameras(), ''); },
+  "the host's new list comes with the groups": async (viewer) => { if (viewer !== '2') return; const r = room({ viewer }); await r.picture('ama-1'); await r.groups({ ama: 'ama-1' }); assert.equal(r.cameras(), 'ama-1'); },
   'my own camera stays out': async (viewer) => { const r = room({ viewer }); await r.picture('me-1'); await r.list({ me: 'me-1' }); assert.equal(r.cameras(), ''); },
   'a shared screen first, then the list': async (viewer) => { const r = room({ viewer }); await r.picture('ama-s'); assert.equal(r.screen(), ''); await r.list({ 'ama-screen': 'ama-s' }); assert.equal(r.screen(), 'ama-s'); assert.equal(r.cameras(), ''); },
 };

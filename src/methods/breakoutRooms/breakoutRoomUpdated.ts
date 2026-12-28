@@ -2,6 +2,7 @@ import { generatePageContent } from "../../consumers/generatePageContent";
 import type { BreakoutParticipant, BreakoutRoomUpdatedData, OnScreenChangesParameters, OnScreenChangesType, Participant, RePortParameters, RePortType, ShowAlert } from "../../types/types";
 import { clearBreakoutTimer, scheduleBreakoutWarning, setBreakoutTimer } from "./breakoutTimer";
 import { resumeVoicesAfterGroups } from "./resumeVoicesAfterGroups";
+import { showWaitingPictures } from "../../consumers/waitingPictures";
 
 export interface BreakoutRoomUpdatedParameters extends OnScreenChangesParameters, RePortParameters {
   // Page fields read to open the participant's own room page (as in GeneratePageContentParameters).
@@ -199,6 +200,7 @@ export const breakoutRoomUpdated = async ({
 
       participants = data.members.filter((participant) => !participant.isBanned);
       updateParticipants(participants);
+      void showWaitingPictures(parameters as any); // the host gets a new list here, too
     }
 
     breakoutRooms = data.breakoutRooms || [];
