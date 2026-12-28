@@ -1,4 +1,5 @@
 import type { Socket } from 'socket.io-client';
+import { showWaitingPictures } from '../../consumers/waitingPictures';
 import type {
   ConnectIpsParameters,
   ConnectLocalIpsParameters,
@@ -350,6 +351,7 @@ export const allMembers = async <
     (participant) => !participant.isBanned && !participant.isSuspended,
   );
   updateParticipants(participants);
+  void showWaitingPictures(parameters as any); // a camera can arrive before the list that names its owner
 
   if (dispActiveNames.length > 0) {
     const missingDisplayedParticipants = dispActiveNames.filter(

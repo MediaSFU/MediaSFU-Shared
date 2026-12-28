@@ -2,6 +2,7 @@ import { Socket } from "socket.io-client";
 import { ConsumerResumeType, ConsumerResumeParameters, Transport as TransportType } from "../types/types";
 import { translatedVoiceOf } from "./translationConsumerSwitch";
 import { settleNewSound } from "../methods/breakoutRooms/resumeVoicesAfterGroups";
+import { notePicture } from "./waitingPictures";
 import type { Consumer, Device, Transport } from "mediasoup-client/types";
 
 interface SpeakerTranslationState {
@@ -178,6 +179,7 @@ export const connectRecvTransport = async ({
                     consumer,
                   });
 
+                  if (params.kind === 'video') notePicture(remoteProducerId, consumer, { getUpdatedAllParams: () => (parameters as any).getCurrentParams?.() ?? parameters.getUpdatedAllParams() });
                   if (params.kind === 'audio') {
                     try {
                       holdBackIfTranslated(consumer, remoteProducerId, () => (parameters as any).getCurrentParams?.() ?? parameters.getUpdatedAllParams(), () => {
