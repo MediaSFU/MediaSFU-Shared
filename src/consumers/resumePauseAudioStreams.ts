@@ -1,6 +1,6 @@
 import { Participant, Stream, ProcessConsumerTransportsAudioParameters, Transport, EventType } from '../types/types';
 import { translatedVoiceOf } from './translationConsumerSwitch';
-import { ownerOfSound, soundIdsOf } from '../methods/breakoutRooms/soundOwner';
+import { ownersOfSounds } from '../methods/breakoutRooms/soundOwner';
 
 interface BreakoutParticipantLike {
   name: string;
@@ -133,7 +133,9 @@ export const resumePauseAudioStreams = async <
   if (inBreakRoom && breakRoom !== -1) {
     room = breakoutRooms[breakRoom];
   } else {
-    room = ref_participants
+    // Whoever came in since the page was laid out is in the main room as well.
+    const listed = new Set(ref_participants.map((participant) => participant.name));
+    room = [...ref_participants, ...participants.filter((participant) => !listed.has(participant.name))]
     .filter((participant) =>
       !breakoutRooms
         .flat()
@@ -178,31 +180,22 @@ export const resumePauseAudioStreams = async <
       }
     }
 
-    for (let participant of room) {
-      let streams = allAudioStreams.filter((stream) => {
-        if (
-          (Object.prototype.hasOwnProperty.call(stream, "producerId") && stream.producerId) ||
-          (Object.prototype.hasOwnProperty.call(stream, "audioID") && stream.audioID)
-        ) {
-          let producerId = stream.producerId || stream.audioID;
-          // Muted people carry no sound id: they are found by the name kept with their sound.
-          const matchingParticipant = ownerOfSound(producerId, parameters, [...participants, ...ref_participants] as any); // ref_participants is renewed only when the page is laid out
-          return (
-            matchingParticipant && matchingParticipant.name == participant.name
-          );
-        }
-        // Return false if the stream doesn't meet the criteria
-        return false;
-      });
-
-      currentStreams.push(...streams);
-    }
+    // Muted people carry no sound id: they are found by the name kept with their sound. ref_participants is renewed only
+    // when the page is laid out, so participants come first.
+    const people = [...participants, ...ref_participants] as any[];
+    const owners = ownersOfSounds(parameters, people);
+    const ownerName = (stream: TMediaEntry) => {
+      const id = stream.producerId || (stream as { audioID?: string | null }).audioID;
+      return id ? (owners.get(id) ?? people.find((obj) => obj.audioID === id))?.name : undefined;
+    };
+    const inRoom = new Set(room.map((participant) => participant.name));
+    currentStreams.push(...allAudioStreams.filter((stream) => inRoom.has(ownerName(stream) ?? "")));
 
     // If webinar, add the host audio stream if it is not in the currentStreams
     if (islevel !== "2" && (eventType === "webinar" || addHostAudio)) {
       const host = participants.find((obj) => obj.islevel === "2");
       const hostStream = allAudioStreams.find(
-        (obj) => !!obj.producerId && !!host && ownerOfSound(obj.producerId, parameters, participants as any)?.name === host.name
+        (obj) => !!obj.producerId && !!host && ownerName(obj) === host.name
       );
       if (hostStream && !currentStreams.includes(hostStream)) {
         currentStreams.push(hostStream);
@@ -216,9 +209,12 @@ export const resumePauseAudioStreams = async <
     // A translated voice goes where its speaker goes. It has an id of its own, so no participant carries it.
     const { speakerTranslationStates } = parameters;
     if (parameters.activeTranslationProducerIds?.size) {
+      const idsOf = new Map<string, string[]>();
+      const known = (name: string | undefined, id: string) => { if (name) idsOf.set(name, [...(idsOf.get(name) ?? []), id]); };
+      owners.forEach((owner, id) => known(owner.name, id));
+      people.forEach((person) => { if (person.audioID && !owners.has(person.audioID)) known(person.name, person.audioID); });
       for (const { name } of room) {
-        const speaker = [...participants, ...ref_participants].find((obj) => obj.name === name);
-        const originals = new Set<string | undefined>(speaker ? soundIdsOf(speaker as any, parameters, [...participants, ...ref_participants] as any) : []);
+        const originals = new Set<string | undefined>(idsOf.get(name));
         speakerTranslationStates?.forEach((state: { speakerId?: string; speakerName?: string; originalProducerId?: string }) => {
           if (state?.speakerName === name || state?.speakerId === name) originals.add(state.originalProducerId);
         });
