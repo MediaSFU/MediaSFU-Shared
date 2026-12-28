@@ -1,4 +1,5 @@
 import { Stream, Transport, Participant, SleepType } from "../types/types";
+import { sitsElsewhere } from "../methods/breakoutRooms/soundOwner";
 import { translatedVoiceOf } from "./translationConsumerSwitch";
 
 interface ProducerIdCarrier {
@@ -160,7 +161,10 @@ export const processConsumerTransportsAudio = async <
         "consumer-resume",
         { serverConsumerId: transport.serverConsumerTransportId },
         async ({ resumed }: { resumed: boolean } = { resumed: false }) => {
-          if (resumed) {
+          if (!resumed) return;
+          if (sitsElsewhere(transport.producerId, parameters)) {
+            transport.socket_.emit("consumer-pause", { serverConsumerId: transport.serverConsumerTransportId }, () => {});
+          } else {
             transport.consumer?.resume();
           }
         }

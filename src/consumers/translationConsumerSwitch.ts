@@ -1,4 +1,5 @@
 import { BreakoutParticipant, EventType, Participant, Transport } from '../types/types';
+import { ownerOfSound } from '../methods/breakoutRooms/soundOwner';
 
 export interface TranslationConsumerSwitchParameters {
   consumerTransports: Transport[];
@@ -117,7 +118,7 @@ export const translatedVoiceOf = (
   if (!voices.length) return undefined;
 
   // A choice is kept under the speaker's id or name.
-  const person = participants?.find((p: { audioID?: string | null }) => p.audioID === originalProducerId);
+  const person = ownerOfSound(originalProducerId, parameters, participants);
   const name = person?.name;
   const speaker = new Set<string | undefined>([name, person?.id]);
   let spoken: string | null | undefined;

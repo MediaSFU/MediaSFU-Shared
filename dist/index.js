@@ -1,10 +1,10 @@
-import { o, B, V, a, i, b, d, g, c, q, l, h, e, f, j, m, r, p, n, s, k, u, v, t, w } from "./joinLocalRoom-B29RNgwT.js";
-import { C, ad, ac, Z, ak, _, ai, a as a2, $, a0, b as b2, X, d as d2, e as e2, f as f2, g as g2, h as h2, ar, i as i2, j as j2, k as k2, l as l2, ab, m as m2, ap, c as c2, a1, n as n2, o as o2, p as p2, a9, q as q2, aq, r as r2, af, s as s2, a2 as a22, a3, a4, t as t2, as, at, ag, Y, U, ae, v as v2, V as V2, au, w as w2, x, y, W, D, H, z, am, A, a5, al, B as B2, E, F, G, a6, O, aj, an, ah, I, J, ao, K, L, M, N, P, Q, R, S, aa, T, u as u2, a7, a8, av, aw } from "./updateParticipantAudioDecibels-X1zphWiI.js";
-import { M as M2, Q as Q2, D as D2, y as y2, I as I2, V as V3, P as P2, S as S2, ad as ad2, ae as ae2, ac as ac2, af as af2, o as o3, a8 as a82, f as f3, e as e3, a as a10, c as c3, T as T2, b as b3, d as d3, X as X2, w as w3, G as G2, B as B3, L as L2, $ as $2, a4 as a42, ab as ab2, a1 as a12, a0 as a02, a2 as a23, a5 as a52, p as p3, u as u3, F as F2, A as A2, K as K2, l as l3, m as m3, i as i3, h as h3, j as j3, x as x2, H as H2, C as C2, N as N2, g as g3, r as r3, Z as Z2, _ as _2, aa as aa2, Y as Y2, n as n3, k as k3, O as O2, s as s3, q as q3, E as E2, z as z2, J as J2, U as U2, a7 as a72, a6 as a62, W as W2, a3 as a32, a9 as a92, t as t3, v as v3, ag as ag2, R as R2 } from "./joinRoomOnMediaSFU-Bb2pGTz1.js";
+import { o, B, V, a, i, b, d, g, c, q, l, h, e, f, j, m, r, p, n, s, k, u, v, t, w } from "./joinLocalRoom-C_vdQcxi.js";
+import { C, ad, ac, Z, ak, _, ai, a as a2, $, a0, b as b2, X, d as d2, e as e2, f as f2, g as g2, h as h2, ar, i as i2, j as j2, k as k2, l as l2, ab, m as m2, ap, c as c2, a1, n as n2, o as o2, p as p2, a9, q as q2, aq, r as r2, af, s as s2, a2 as a22, a3, a4, t as t2, as, at, ag, Y, U, ae, v as v2, V as V2, au, w as w2, x, y, W, D, H, z, am, A, a5, al, B as B2, E, F, G, a6, O, aj, an, ah, I, J, ao, K, L, M, N, P, Q, R, S, aa, T, u as u2, a7, a8, av, aw } from "./updateParticipantAudioDecibels-Cu2iKcXk.js";
+import { M as M2, Q as Q2, D as D2, y as y2, I as I2, V as V3, P as P2, S as S2, a1 as a12, a2 as a23, a0 as a02, a3 as a32, o as o3, f as f3, e as e3, a as a10, c as c3, T as T2, b as b3, d as d3, X as X2, w as w3, G as G2, B as B3, L as L2, $ as $2, p as p3, u as u3, F as F2, A as A2, K as K2, l as l3, m as m3, i as i3, h as h3, j as j3, x as x2, H as H2, C as C2, N as N2, g as g3, r as r3, Z as Z2, _ as _2, Y as Y2, n as n3, k as k3, O as O2, s as s3, q as q3, E as E2, z as z2, J as J2, U as U2, W as W2, t as t3, v as v3, a4 as a42, R as R2 } from "./joinRoomOnMediaSFU-l0zpT-zh.js";
 import { b as b4, e as e4, d as d4, g as g4, f as f4, c as c4, a as a11, r as r4 } from "./prepopulateUserMedia.engine-BKwnloPz.js";
-import { C as C3, M as M3, j as j4, c as c5, k as k4, u as u4, e as e5, f as f5, l as l4, g as g5, d as d5, m as m4, o as o4, q as q4, i as i4, n as n4, a as a13, p as p4, r as r5, b as b5, s as s4, h as h4, t as t4, v as v4 } from "./openChosenDevice-CM8BNXPe.js";
-import { $ as getCurrentParams, X as getLocalVideoStream } from "./getParticipantMedia-fepCF_hj.js";
-import { aH, w as w4, x as x3, f as f6, y as y3, aE, as as as2, aK, aI, ac as ac3, au as au2, ax, a5 as a53, _ as _3, av as av2, aL, aA, aG, Y as Y3, a8 as a83, N as N3, a9 as a93, aS, a3 as a33, aB, aF, ar as ar2, aD, aj as aj2, W as W3, V as V4, U as U3, Z as Z3, a7 as a73, aC, ao as ao2, q as q5, t as t5, h as h5, R as R3, a as a14, S as S3, u as u5, l as l5, b as b6, c as c6, T as T3, g as g6, d as d6, i as i5, j as j5, k as k5, n as n5, v as v5, z as z3, H as H3, J as J3, P as P3, a0 as a03, a6 as a63, a4 as a43, o as o5, m as m5, e as e6, ae as ae3, ab as ab3, p as p5, O as O3, al as al2, aO, aQ, aP, aM, aJ, A as A3, B as B4, C as C4, D as D3, af as af3, r as r6, aR, ah as ah2, I as I3, Q as Q3, ag as ag3, am as am2, a2 as a24, a1 as a15, s as s5, ai as ai2, aa as aa3, az, E as E3, ak as ak2, ap as ap2, ad as ad3, aN, F as F3, an as an2, aq as aq2, K as K3, aw as aw2, ay, L as L3, M as M4, G as G3, at as at2 } from "./getParticipantMedia-fepCF_hj.js";
+import { C as C3, M as M3, j as j4, F as F3, c as c5, k as k4, u as u4, e as e5, f as f5, l as l4, g as g5, A as A3, I as I3, x as x3, w as w4, y as y3, B as B4, d as d5, m as m4, o as o4, q as q4, i as i4, n as n4, a as a13, p as p4, H as H3, r as r5, b as b5, E as E3, D as D3, z as z3, G as G3, s as s4, h as h4, t as t4, v as v4 } from "./openChosenDevice-DjtWKDtw.js";
+import { $ as getCurrentParams, X as getLocalVideoStream } from "./getParticipantMedia-BlamXxYN.js";
+import { aH, w as w5, x as x4, f as f6, y as y4, aE, as as as2, aK, aI, ac as ac2, au as au2, ax, a5 as a52, _ as _3, av as av2, aL, aA, aG, Y as Y3, a8 as a82, N as N3, a9 as a92, aS, a3 as a33, aB, aF, ar as ar2, aD, aj as aj2, W as W3, V as V4, U as U3, Z as Z3, a7 as a72, aC, ao as ao2, q as q5, t as t5, h as h5, R as R3, a as a14, S as S3, u as u5, l as l5, b as b6, c as c6, T as T3, g as g6, d as d6, i as i5, j as j5, k as k5, n as n5, v as v5, z as z4, H as H4, J as J3, P as P3, a0 as a03, a6 as a62, a4 as a43, o as o5, m as m5, e as e6, ae as ae2, ab as ab2, p as p5, O as O3, al as al2, aO, aQ, aP, aM, aJ, A as A4, B as B5, C as C4, D as D4, af as af2, r as r6, aR, ah as ah2, I as I4, Q as Q3, ag as ag2, am as am2, a2 as a24, a1 as a15, s as s5, ai as ai2, aa as aa2, az, E as E4, ak as ak2, ap as ap2, ad as ad2, aN, F as F4, an as an2, aq as aq2, K as K3, aw as aw2, ay, L as L3, M as M4, G as G4, at as at2 } from "./getParticipantMedia-BlamXxYN.js";
 import { AUTO_DETECT_LANGUAGES, COMMON_LANGUAGE_CODES, LANGUAGE_CAPABILITIES, LANGUAGE_CAPABILITIES_MEASURED_AT, LANGUAGE_CAPABILITY_PRESET_STACKS, LISTENER_GROUP_LABELS, LISTENER_GROUP_NOTES, MEASURED_LANGUAGE_CODES, MediaStream as MediaStream2, MediaStreamTrack, PROVIDER_CAPABILITIES, RTCView, SIGN_ASSIST_MAX_SIGNERS, SIGN_ASSIST_SIGNER_RE, SUPPORTED_LANGUAGE_CODES, SoundPlayer, TTS_PROVIDERS, addPanelist, addedAsPanelist, allMembers, allMembersRest, allWaitingRoomMembers, banParticipant, bulkUpdateParticipantPermissions, capabilityTtsSupport, clickChat, controlMediaHost, createLiveSubtitle, createResponseJoinRoom, createRoomOnMediaSFU, createSignAvatarFrameParser, disconnect, disconnectUserSelf, fetchLanguagesViaSocket, fetchVoicesViaSocket, filterSpeakerLanguages, focusPanelists, formatMeetingTimeRemaining, formatNumber, generateRandomMessages, generateRandomParticipants, generateRandomPolls, generateRandomRequestList, generateRandomWaitingRoomList, getAvailableVoices, getCommonLanguages, getDomains, getLanguageCapability, getLanguageMetadata, getLanguageName, getLanguageNativeName, getOverlayPosition, getPersonalSignAssistOnMediaSFU, getSignAssistLanguagesOnMediaSFU, getSignAssistOnMediaSFU, getSubtitleForSpeaker, getSupportedLanguages, groupListenerLanguages, handleCreateRoom, handleJoinRoom, handleWelcomeRequest, initialValuesState, isLanguageMeasured, isLanguageSupported, isSubtitleExpired, launchPanelists, launchPermissions, listenerGroup, mediaDevices, medialessWarningMessage, meetingEnded, meetingStillThere, meetingTimeRemaining, normalizeLanguageCode, panelistControlMedia, panelistFocusChanged, panelistsUpdated, participantRequested, permissionConfigUpdated, permissionUpdated, personJoined, pollUpdated, producerMediaClosed, producerMediaPaused, producerMediaResumed, pruneExpiredSubtitles, reInitiateRecording, readPersonalSignAssistAnswer, readSignAvatarView, receiveMessage, recordingNotice, registerGlobals, removePanelist, removedFromPanelists, requestPersonalSignAssistOnMediaSFU, resolvePersonalSignAssistApi, resolveSignAssistApi, resolveSignAssistLanguagesApi, roomRecordParams, screenProducerId, sleep, speakerListing, startMeetingProgressTimer, startRecords, stopSignAssistOnMediaSFU, stoppedRecording, supportsAutoDetect, translationChannelsAvailable, translationConfigUpdated, translationError, translationLanguageSet, translationMemberState, translationProducerClosed, translationProducerReady, translationRoomConfig, translationSpeakerOutputChanged, translationSubscribed, translationTranscript, translationUnsubscribed, unfocusPanelists, updateConsumingDomains, updateLiveSubtitlesFromTranscript, updateMediaSettings, updatePanelists, updateParticipantPermission, updatePermissionConfig, updateSignAssistOutputLanguageOnMediaSFU, updateSignAssistSignersOnMediaSFU, updatedCoHost, userWaiting, validateWelcomeAlphanumeric, validateWelcomeInputs } from "./methods/index.js";
 const saveSingleListenChoices = async ({
   socket,
@@ -41,8 +41,8 @@ function requireSelfie_segmentation() {
   if (hasRequiredSelfie_segmentation) return selfie_segmentation;
   hasRequiredSelfie_segmentation = 1;
   (function() {
-    var x4;
-    function aa4(a16) {
+    var x5;
+    function aa3(a16) {
       var b7 = 0;
       return function() {
         return b7 < a16.length ? { done: false, value: a16[b7++] } : { done: true };
@@ -61,10 +61,10 @@ function requireSelfie_segmentation() {
       }
       throw Error("Cannot find global object");
     }
-    var y4 = ca(this);
-    function z4(a16, b7) {
+    var y5 = ca(this);
+    function z5(a16, b7) {
       if (b7) a: {
-        var c7 = y4;
+        var c7 = y5;
         a16 = a16.split(".");
         for (var d7 = 0; d7 < a16.length - 1; d7++) {
           var e7 = a16[d7];
@@ -77,7 +77,7 @@ function requireSelfie_segmentation() {
         b7 != d7 && null != b7 && ba(c7, a16, { configurable: true, writable: true, value: b7 });
       }
     }
-    z4("Symbol", function(a16) {
+    z5("Symbol", function(a16) {
       function b7(g7) {
         if (this instanceof b7) throw new TypeError("Symbol is not a constructor");
         return new c7(d7 + (g7 || "") + "_" + e7++, g7);
@@ -93,13 +93,13 @@ function requireSelfie_segmentation() {
       var d7 = "jscomp_symbol_" + (1e9 * Math.random() >>> 0) + "_", e7 = 0;
       return b7;
     });
-    z4("Symbol.iterator", function(a16) {
+    z5("Symbol.iterator", function(a16) {
       if (a16) return a16;
       a16 = Symbol("Symbol.iterator");
       for (var b7 = "Array Int8Array Uint8Array Uint8ClampedArray Int16Array Uint16Array Int32Array Uint32Array Float32Array Float64Array".split(" "), c7 = 0; c7 < b7.length; c7++) {
-        var d7 = y4[b7[c7]];
+        var d7 = y5[b7[c7]];
         "function" === typeof d7 && "function" != typeof d7.prototype[a16] && ba(d7.prototype, a16, { configurable: true, writable: true, value: function() {
-          return da(aa4(this));
+          return da(aa3(this));
         } });
       }
       return a16;
@@ -111,13 +111,13 @@ function requireSelfie_segmentation() {
       };
       return a16;
     }
-    function A4(a16) {
+    function A5(a16) {
       var b7 = "undefined" != typeof Symbol && Symbol.iterator && a16[Symbol.iterator];
-      return b7 ? b7.call(a16) : { next: aa4(a16) };
+      return b7 ? b7.call(a16) : { next: aa3(a16) };
     }
     function ea(a16) {
       if (!(a16 instanceof Array)) {
-        a16 = A4(a16);
+        a16 = A5(a16);
         for (var b7, c7 = []; !(b7 = a16.next()).done; ) c7.push(b7.value);
         a16 = c7;
       }
@@ -130,7 +130,7 @@ function requireSelfie_segmentation() {
       }
       return a16;
     };
-    z4("Object.assign", function(a16) {
+    z5("Object.assign", function(a16) {
       return a16 || fa;
     });
     var ha = "function" == typeof Object.create ? Object.create : function(a16) {
@@ -192,7 +192,7 @@ function requireSelfie_segmentation() {
       this.l = { return: a16 };
       this.h = this.v;
     };
-    function D4(a16, b7, c7) {
+    function D5(a16, b7, c7) {
       a16.h = c7;
       return { value: b7 };
     }
@@ -270,10 +270,10 @@ function requireSelfie_segmentation() {
         g7(a16.next());
       });
     }
-    function E4(a16) {
+    function E5(a16) {
       return wa(new va(new ra(a16)));
     }
-    z4("Promise", function(a16) {
+    z5("Promise", function(a16) {
       function b7(f7) {
         this.i = 0;
         this.j = void 0;
@@ -305,7 +305,7 @@ function requireSelfie_segmentation() {
         }
         this.h.push(f7);
       };
-      var e7 = y4.setTimeout;
+      var e7 = y5.setTimeout;
       c7.prototype.j = function(f7) {
         e7(f7, 0);
       };
@@ -383,16 +383,16 @@ function requireSelfie_segmentation() {
         var f7 = this;
         e7(function() {
           if (f7.D()) {
-            var h6 = y4.console;
+            var h6 = y5.console;
             "undefined" !== typeof h6 && h6.error(f7.j);
           }
         }, 1);
       };
       b7.prototype.D = function() {
         if (this.u) return false;
-        var f7 = y4.CustomEvent, h6 = y4.Event, k6 = y4.dispatchEvent;
+        var f7 = y5.CustomEvent, h6 = y5.Event, k6 = y5.dispatchEvent;
         if ("undefined" === typeof k6) return true;
-        "function" === typeof f7 ? f7 = new f7("unhandledrejection", { cancelable: true }) : "function" === typeof h6 ? f7 = new h6("unhandledrejection", { cancelable: true }) : (f7 = y4.document.createEvent("CustomEvent"), f7.initCustomEvent("unhandledrejection", false, true, f7));
+        "function" === typeof f7 ? f7 = new f7("unhandledrejection", { cancelable: true }) : "function" === typeof h6 ? f7 = new h6("unhandledrejection", { cancelable: true }) : (f7 = y5.document.createEvent("CustomEvent"), f7.initCustomEvent("unhandledrejection", false, true, f7));
         f7.promise = this;
         f7.reason = this.j;
         return k6(f7);
@@ -461,11 +461,11 @@ function requireSelfie_segmentation() {
       };
       b7.race = function(f7) {
         return new b7(function(h6, k6) {
-          for (var l6 = A4(f7), m6 = l6.next(); !m6.done; m6 = l6.next()) d7(m6.value).T(h6, k6);
+          for (var l6 = A5(f7), m6 = l6.next(); !m6.done; m6 = l6.next()) d7(m6.value).T(h6, k6);
         });
       };
       b7.all = function(f7) {
-        var h6 = A4(f7), k6 = h6.next();
+        var h6 = A5(f7), k6 = h6.next();
         return k6.done ? d7([]) : new b7(function(l6, m6) {
           function r7(q6) {
             return function(t6) {
@@ -497,14 +497,14 @@ function requireSelfie_segmentation() {
       };
       return e7;
     }
-    z4("Array.prototype.keys", function(a16) {
+    z5("Array.prototype.keys", function(a16) {
       return a16 ? a16 : function() {
         return xa(this, function(b7) {
           return b7;
         });
       };
     });
-    z4("Array.prototype.fill", function(a16) {
+    z5("Array.prototype.fill", function(a16) {
       return a16 ? a16 : function(b7, c7, d7) {
         var e7 = this.length || 0;
         0 > c7 && (c7 = Math.max(0, e7 + c7));
@@ -515,24 +515,24 @@ function requireSelfie_segmentation() {
         return this;
       };
     });
-    function F4(a16) {
+    function F5(a16) {
       return a16 ? a16 : Array.prototype.fill;
     }
-    z4("Int8Array.prototype.fill", F4);
-    z4("Uint8Array.prototype.fill", F4);
-    z4("Uint8ClampedArray.prototype.fill", F4);
-    z4("Int16Array.prototype.fill", F4);
-    z4("Uint16Array.prototype.fill", F4);
-    z4("Int32Array.prototype.fill", F4);
-    z4("Uint32Array.prototype.fill", F4);
-    z4("Float32Array.prototype.fill", F4);
-    z4("Float64Array.prototype.fill", F4);
-    z4("Object.is", function(a16) {
+    z5("Int8Array.prototype.fill", F5);
+    z5("Uint8Array.prototype.fill", F5);
+    z5("Uint8ClampedArray.prototype.fill", F5);
+    z5("Int16Array.prototype.fill", F5);
+    z5("Uint16Array.prototype.fill", F5);
+    z5("Int32Array.prototype.fill", F5);
+    z5("Uint32Array.prototype.fill", F5);
+    z5("Float32Array.prototype.fill", F5);
+    z5("Float64Array.prototype.fill", F5);
+    z5("Object.is", function(a16) {
       return a16 ? a16 : function(b7, c7) {
         return b7 === c7 ? 0 !== b7 || 1 / b7 === 1 / c7 : b7 !== b7 && c7 !== c7;
       };
     });
-    z4("Array.prototype.includes", function(a16) {
+    z5("Array.prototype.includes", function(a16) {
       return a16 ? a16 : function(b7, c7) {
         var d7 = this;
         d7 instanceof String && (d7 = String(d7));
@@ -545,7 +545,7 @@ function requireSelfie_segmentation() {
         return false;
       };
     });
-    z4("String.prototype.includes", function(a16) {
+    z5("String.prototype.includes", function(a16) {
       return a16 ? a16 : function(b7, c7) {
         if (null == this) throw new TypeError("The 'this' value for String.prototype.includes must not be null or undefined");
         if (b7 instanceof RegExp) throw new TypeError("First argument to String.prototype.includes must not be a regular expression");
@@ -671,15 +671,15 @@ function requireSelfie_segmentation() {
       return Oa || (Oa = new Uint8Array(0));
     }
     var Qa = {};
-    var Ra = "function" === typeof Uint8Array.prototype.slice, G4 = 0, H4 = 0;
+    var Ra = "function" === typeof Uint8Array.prototype.slice, G5 = 0, H5 = 0;
     function Sa(a16) {
       var b7 = 0 > a16;
       a16 = Math.abs(a16);
       var c7 = a16 >>> 0;
       a16 = Math.floor((a16 - c7) / 4294967296);
-      b7 && (c7 = A4(Ta(c7, a16)), b7 = c7.next().value, a16 = c7.next().value, c7 = b7);
-      G4 = c7 >>> 0;
-      H4 = a16 >>> 0;
+      b7 && (c7 = A5(Ta(c7, a16)), b7 = c7.next().value, a16 = c7.next().value, c7 = b7);
+      G5 = c7 >>> 0;
+      H5 = a16 >>> 0;
     }
     var Ua = "function" === typeof BigInt;
     function Ta(a16, b7) {
@@ -695,14 +695,14 @@ function requireSelfie_segmentation() {
       if (!a16) return Xa || (Xa = new Va(0, 0));
       if (!/^-?\d+$/.test(a16)) return null;
       if (16 > a16.length) Sa(Number(a16));
-      else if (Ua) a16 = BigInt(a16), G4 = Number(a16 & BigInt(4294967295)) >>> 0, H4 = Number(a16 >> BigInt(32) & BigInt(4294967295));
+      else if (Ua) a16 = BigInt(a16), G5 = Number(a16 & BigInt(4294967295)) >>> 0, H5 = Number(a16 >> BigInt(32) & BigInt(4294967295));
       else {
         var b7 = +("-" === a16[0]);
-        H4 = G4 = 0;
-        for (var c7 = a16.length, d7 = b7, e7 = (c7 - b7) % 6 + b7; e7 <= c7; d7 = e7, e7 += 6) d7 = Number(a16.slice(d7, e7)), H4 *= 1e6, G4 = 1e6 * G4 + d7, 4294967296 <= G4 && (H4 += G4 / 4294967296 | 0, G4 %= 4294967296);
-        b7 && (b7 = A4(Ta(G4, H4)), a16 = b7.next().value, b7 = b7.next().value, G4 = a16, H4 = b7);
+        H5 = G5 = 0;
+        for (var c7 = a16.length, d7 = b7, e7 = (c7 - b7) % 6 + b7; e7 <= c7; d7 = e7, e7 += 6) d7 = Number(a16.slice(d7, e7)), H5 *= 1e6, G5 = 1e6 * G5 + d7, 4294967296 <= G5 && (H5 += G5 / 4294967296 | 0, G5 %= 4294967296);
+        b7 && (b7 = A5(Ta(G5, H5)), a16 = b7.next().value, b7 = b7.next().value, G5 = a16, H5 = b7);
       }
-      return new Va(G4, H4);
+      return new Va(G5, H5);
     }
     var Xa;
     function Ya(a16, b7) {
@@ -717,7 +717,7 @@ function requireSelfie_segmentation() {
     function K4() {
       throw Error("Invalid UTF8");
     }
-    function ab4(a16, b7) {
+    function ab3(a16, b7) {
       b7 = String.fromCharCode.apply(null, b7);
       return null == a16 ? b7 : a16 + b7;
     }
@@ -1207,7 +1207,7 @@ function requireSelfie_segmentation() {
         b7 = k6 && !f7 && true;
         e7 = this.i;
         var n6;
-        for (k6 = 0; k6 < c7.length; k6++) f7 = c7[k6], f7 < e7 ? (f7 += this.G, (d7 = a16[f7]) ? ac4(d7, b7) : a16[f7] = Fb) : (n6 || (n6 = Jb(this)), (d7 = n6[f7]) ? ac4(d7, b7) : n6[f7] = Fb);
+        for (k6 = 0; k6 < c7.length; k6++) f7 = c7[k6], f7 < e7 ? (f7 += this.G, (d7 = a16[f7]) ? ac3(d7, b7) : a16[f7] = Fb) : (n6 || (n6 = Jb(this)), (d7 = n6[f7]) ? ac3(d7, b7) : n6[f7] = Fb);
       }
     }
     X3.prototype.toJSON = function() {
@@ -1216,7 +1216,7 @@ function requireSelfie_segmentation() {
     X3.prototype.C = function() {
       return !!(Q4(this.o) & 2);
     };
-    function ac4(a16, b7) {
+    function ac3(a16, b7) {
       if (Array.isArray(a16)) {
         var c7 = Q4(a16), d7 = 1;
         !b7 || c7 & 2 || (d7 |= 16);
@@ -1454,8 +1454,8 @@ function requireSelfie_segmentation() {
         M5(a16.h, 8 * c7 + 5);
         a16 = a16.h;
         var d7 = +b7;
-        0 === d7 ? 0 < 1 / d7 ? G4 = H4 = 0 : (H4 = 0, G4 = 2147483648) : isNaN(d7) ? (H4 = 0, G4 = 2147483647) : (d7 = (c7 = 0 > d7 ? -2147483648 : 0) ? -d7 : d7, 34028234663852886e22 < d7 ? (H4 = 0, G4 = (c7 | 2139095040) >>> 0) : 11754943508222875e-54 > d7 ? (d7 = Math.round(d7 / Math.pow(2, -149)), H4 = 0, G4 = (c7 | d7) >>> 0) : (b7 = Math.floor(Math.log(d7) / Math.LN2), d7 *= Math.pow(2, -b7), d7 = Math.round(8388608 * d7), 16777216 <= d7 && ++b7, H4 = 0, G4 = (c7 | b7 + 127 << 23 | d7 & 8388607) >>> 0));
-        c7 = G4;
+        0 === d7 ? 0 < 1 / d7 ? G5 = H5 = 0 : (H5 = 0, G5 = 2147483648) : isNaN(d7) ? (H5 = 0, G5 = 2147483647) : (d7 = (c7 = 0 > d7 ? -2147483648 : 0) ? -d7 : d7, 34028234663852886e22 < d7 ? (H5 = 0, G5 = (c7 | 2139095040) >>> 0) : 11754943508222875e-54 > d7 ? (d7 = Math.round(d7 / Math.pow(2, -149)), H5 = 0, G5 = (c7 | d7) >>> 0) : (b7 = Math.floor(Math.log(d7) / Math.LN2), d7 *= Math.pow(2, -b7), d7 = Math.round(8388608 * d7), 16777216 <= d7 && ++b7, H5 = 0, G5 = (c7 | b7 + 127 << 23 | d7 & 8388607) >>> 0));
+        c7 = G5;
         a16.h.push(c7 >>> 0 & 255);
         a16.h.push(c7 >>> 8 & 255);
         a16.h.push(c7 >>> 16 & 255);
@@ -1485,7 +1485,7 @@ function requireSelfie_segmentation() {
       return true;
     }, function(a16, b7, c7) {
       b7 = S4(b7, c7);
-      null != b7 && ("string" === typeof b7 && Wa(b7), null != b7 && (M5(a16.h, 8 * c7), "number" === typeof b7 ? (a16 = a16.h, Sa(b7), sb(a16, G4, H4)) : (c7 = Wa(b7), sb(a16.h, c7.i, c7.h))));
+      null != b7 && ("string" === typeof b7 && Wa(b7), null != b7 && (M5(a16.h, 8 * c7), "number" === typeof b7 ? (a16 = a16.h, Sa(b7), sb(a16, G5, H5)) : (c7 = Wa(b7), sb(a16.h, c7.i, c7.h))));
     }), Cc = Ac(function(a16, b7, c7) {
       if (0 !== a16.i) return false;
       U4(b7, c7, ob(a16.h));
@@ -1529,8 +1529,8 @@ function requireSelfie_segmentation() {
         h6 = e7;
         d7 = h6 + d7;
         e7 = [];
-        for (var k6 = null, l6, m6; h6 < d7; ) l6 = a16[h6++], 128 > l6 ? e7.push(l6) : 224 > l6 ? h6 >= d7 ? K4() : (m6 = a16[h6++], 194 > l6 || 128 !== (m6 & 192) ? (h6--, K4()) : e7.push((l6 & 31) << 6 | m6 & 63)) : 240 > l6 ? h6 >= d7 - 1 ? K4() : (m6 = a16[h6++], 128 !== (m6 & 192) || 224 === l6 && 160 > m6 || 237 === l6 && 160 <= m6 || 128 !== ((g7 = a16[h6++]) & 192) ? (h6--, K4()) : e7.push((l6 & 15) << 12 | (m6 & 63) << 6 | g7 & 63)) : 244 >= l6 ? h6 >= d7 - 2 ? K4() : (m6 = a16[h6++], 128 !== (m6 & 192) || 0 !== (l6 << 28) + (m6 - 144) >> 30 || 128 !== ((g7 = a16[h6++]) & 192) || 128 !== ((f7 = a16[h6++]) & 192) ? (h6--, K4()) : (l6 = (l6 & 7) << 18 | (m6 & 63) << 12 | (g7 & 63) << 6 | f7 & 63, l6 -= 65536, e7.push((l6 >> 10 & 1023) + 55296, (l6 & 1023) + 56320))) : K4(), 8192 <= e7.length && (k6 = ab4(k6, e7), e7.length = 0);
-        h6 = ab4(k6, e7);
+        for (var k6 = null, l6, m6; h6 < d7; ) l6 = a16[h6++], 128 > l6 ? e7.push(l6) : 224 > l6 ? h6 >= d7 ? K4() : (m6 = a16[h6++], 194 > l6 || 128 !== (m6 & 192) ? (h6--, K4()) : e7.push((l6 & 31) << 6 | m6 & 63)) : 240 > l6 ? h6 >= d7 - 1 ? K4() : (m6 = a16[h6++], 128 !== (m6 & 192) || 224 === l6 && 160 > m6 || 237 === l6 && 160 <= m6 || 128 !== ((g7 = a16[h6++]) & 192) ? (h6--, K4()) : e7.push((l6 & 15) << 12 | (m6 & 63) << 6 | g7 & 63)) : 244 >= l6 ? h6 >= d7 - 2 ? K4() : (m6 = a16[h6++], 128 !== (m6 & 192) || 0 !== (l6 << 28) + (m6 - 144) >> 30 || 128 !== ((g7 = a16[h6++]) & 192) || 128 !== ((f7 = a16[h6++]) & 192) ? (h6--, K4()) : (l6 = (l6 & 7) << 18 | (m6 & 63) << 12 | (g7 & 63) << 6 | f7 & 63, l6 -= 65536, e7.push((l6 >> 10 & 1023) + 55296, (l6 & 1023) + 56320))) : K4(), 8192 <= e7.length && (k6 = ab3(k6, e7), e7.length = 0);
+        h6 = ab3(k6, e7);
       }
       U4(b7, c7, h6);
       return true;
@@ -1773,7 +1773,7 @@ function requireSelfie_segmentation() {
       this.h = a16;
     }
     var $c = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 9, 1, 7, 0, 65, 0, 253, 15, 26, 11]);
-    function ad4(a16, b7) {
+    function ad3(a16, b7) {
       return b7 + a16;
     }
     function bd(a16, b7) {
@@ -1794,10 +1794,10 @@ function requireSelfie_segmentation() {
       });
     }
     function dd() {
-      return E4(function(a16) {
+      return E5(function(a16) {
         switch (a16.h) {
           case 1:
-            return a16.s = 2, D4(a16, WebAssembly.instantiate($c), 4);
+            return a16.s = 2, D5(a16, WebAssembly.instantiate($c), 4);
           case 4:
             a16.h = 3;
             a16.s = 0;
@@ -1820,13 +1820,13 @@ function requireSelfie_segmentation() {
       this.I = Promise.resolve();
       this.fa = "";
       this.D = {};
-      this.locateFile = a16 && a16.locateFile || ad4;
+      this.locateFile = a16 && a16.locateFile || ad3;
       if ("object" === typeof window) var b7 = window.location.pathname.toString().substring(0, window.location.pathname.toString().lastIndexOf("/")) + "/";
       else if ("undefined" !== typeof location) b7 = location.pathname.toString().substring(0, location.pathname.toString().lastIndexOf("/")) + "/";
       else throw Error("solutions can only be loaded on a web page or in a web worker");
       this.ha = b7;
       if (a16.options) {
-        b7 = A4(Object.keys(a16.options));
+        b7 = A5(Object.keys(a16.options));
         for (var c7 = b7.next(); !c7.done; c7 = b7.next()) {
           c7 = c7.value;
           var d7 = a16.options[c7].default;
@@ -1834,19 +1834,19 @@ function requireSelfie_segmentation() {
         }
       }
     }
-    x4 = ed.prototype;
-    x4.close = function() {
+    x5 = ed.prototype;
+    x5.close = function() {
       this.j && this.j.delete();
       return Promise.resolve();
     };
     function fd(a16) {
       var b7, c7, d7, e7, g7, f7, h6, k6, l6, m6, r7;
-      return E4(function(p6) {
+      return E5(function(p6) {
         switch (p6.h) {
           case 1:
             if (!a16.ga) return p6.return();
             b7 = void 0 === a16.h.files ? [] : "function" === typeof a16.h.files ? a16.h.files(a16.l) : a16.h.files;
-            return D4(p6, dd(), 2);
+            return D5(p6, dd(), 2);
           case 2:
             c7 = p6.i;
             if ("object" === typeof window) return bd("createMediapipeSolutionsWasm", { locateFile: a16.locateFile }), bd("createMediapipeSolutionsPackedAssets", { locateFile: a16.locateFile }), f7 = b7.filter(function(n6) {
@@ -1857,9 +1857,9 @@ function requireSelfie_segmentation() {
               var q6 = gd(a16, n6.url);
               if (void 0 !== n6.path) {
                 var t6 = n6.path;
-                q6 = q6.then(function(w5) {
-                  a16.overrideFile(t6, w5);
-                  return Promise.resolve(w5);
+                q6 = q6.then(function(w6) {
+                  a16.overrideFile(t6, w6);
+                  return Promise.resolve(w6);
                 });
               }
               return q6;
@@ -1867,21 +1867,21 @@ function requireSelfie_segmentation() {
               return void 0 === n6.simd || n6.simd && c7 || !n6.simd && !c7 ? cd(a16.locateFile(n6.url, a16.ha)) : Promise.resolve();
             })).then(function() {
               var n6, q6, t6;
-              return E4(function(w5) {
-                if (1 == w5.h) return n6 = window.createMediapipeSolutionsWasm, q6 = window.createMediapipeSolutionsPackedAssets, t6 = a16, D4(w5, n6(q6), 2);
-                t6.i = w5.i;
-                w5.h = 0;
+              return E5(function(w6) {
+                if (1 == w6.h) return n6 = window.createMediapipeSolutionsWasm, q6 = window.createMediapipeSolutionsPackedAssets, t6 = a16, D5(w6, n6(q6), 2);
+                t6.i = w6.i;
+                w6.h = 0;
               });
             }), m6 = (function() {
-              return E4(function(n6) {
-                a16.h.graph && a16.h.graph.url ? n6 = D4(
+              return E5(function(n6) {
+                a16.h.graph && a16.h.graph.url ? n6 = D5(
                   n6,
                   gd(a16, a16.h.graph.url),
                   0
                 ) : (n6.h = 0, n6 = void 0);
                 return n6;
               });
-            })(), D4(p6, Promise.all([l6, k6, m6]), 7);
+            })(), D5(p6, Promise.all([l6, k6, m6]), 7);
             if ("function" !== typeof importScripts) throw Error("solutions can only be loaded on a web page or in a web worker");
             d7 = b7.filter(function(n6) {
               return void 0 === n6.simd || n6.simd && c7 || !n6.simd && !c7;
@@ -1890,7 +1890,7 @@ function requireSelfie_segmentation() {
             });
             importScripts.apply(null, ea(d7));
             e7 = a16;
-            return D4(p6, createMediapipeSolutionsWasm(Module), 6);
+            return D5(p6, createMediapipeSolutionsWasm(Module), 6);
           case 6:
             e7.i = p6.i;
             a16.m = new OffscreenCanvas(1, 1);
@@ -1917,7 +1917,7 @@ function requireSelfie_segmentation() {
     }
     function hd(a16) {
       var b7, c7, d7, e7, g7, f7, h6, k6;
-      return E4(function(l6) {
+      return E5(function(l6) {
         if (1 == l6.h) {
           if (a16.h.graph && a16.h.graph.url && a16.fa === a16.h.graph.url) return l6.return();
           a16.u = true;
@@ -1926,37 +1926,37 @@ function requireSelfie_segmentation() {
             return;
           }
           a16.fa = a16.h.graph.url;
-          return D4(l6, gd(a16, a16.h.graph.url), 3);
+          return D5(l6, gd(a16, a16.h.graph.url), 3);
         }
         2 != l6.h && (b7 = l6.i, a16.j.loadGraph(b7));
-        c7 = A4(Object.keys(a16.D));
+        c7 = A5(Object.keys(a16.D));
         for (d7 = c7.next(); !d7.done; d7 = c7.next()) e7 = d7.value, a16.j.overrideFile(e7, a16.D[e7]);
         a16.D = {};
-        if (a16.h.listeners) for (g7 = A4(a16.h.listeners), f7 = g7.next(); !f7.done; f7 = g7.next()) h6 = f7.value, id(a16, h6);
+        if (a16.h.listeners) for (g7 = A5(a16.h.listeners), f7 = g7.next(); !f7.done; f7 = g7.next()) h6 = f7.value, id(a16, h6);
         k6 = a16.l;
         a16.l = {};
         a16.setOptions(k6);
         l6.h = 0;
       });
     }
-    x4.reset = function() {
+    x5.reset = function() {
       var a16 = this;
-      return E4(function(b7) {
+      return E5(function(b7) {
         a16.j && (a16.j.reset(), a16.s = {}, a16.v = {});
         b7.h = 0;
       });
     };
-    x4.setOptions = function(a16, b7) {
+    x5.setOptions = function(a16, b7) {
       var c7 = this;
       if (b7 = b7 || this.h.options) {
-        for (var d7 = [], e7 = [], g7 = {}, f7 = A4(Object.keys(a16)), h6 = f7.next(); !h6.done; g7 = { X: g7.X, Y: g7.Y }, h6 = f7.next()) if (h6 = h6.value, !(h6 in this.l && this.l[h6] === a16[h6])) {
+        for (var d7 = [], e7 = [], g7 = {}, f7 = A5(Object.keys(a16)), h6 = f7.next(); !h6.done; g7 = { X: g7.X, Y: g7.Y }, h6 = f7.next()) if (h6 = h6.value, !(h6 in this.l && this.l[h6] === a16[h6])) {
           this.l[h6] = a16[h6];
           var k6 = b7[h6];
           void 0 !== k6 && (k6.onChange && (g7.X = k6.onChange, g7.Y = a16[h6], d7.push(/* @__PURE__ */ (function(l6) {
             return function() {
               var m6;
-              return E4(function(r7) {
-                if (1 == r7.h) return D4(r7, l6.X(l6.Y), 2);
+              return E5(function(r7) {
+                if (1 == r7.h) return D5(r7, l6.X(l6.Y), 2);
                 m6 = r7.i;
                 true === m6 && (c7.u = true);
                 r7.h = 0;
@@ -1974,7 +1974,7 @@ function requireSelfie_segmentation() {
     };
     function jd(a16) {
       var b7, c7, d7, e7, g7, f7, h6;
-      return E4(function(k6) {
+      return E5(function(k6) {
         switch (k6.h) {
           case 1:
             if (!a16.u) return k6.return();
@@ -1982,7 +1982,7 @@ function requireSelfie_segmentation() {
               k6.h = 2;
               break;
             }
-            b7 = A4(a16.F);
+            b7 = A5(a16.F);
             c7 = b7.next();
           case 3:
             if (c7.done) {
@@ -1990,7 +1990,7 @@ function requireSelfie_segmentation() {
               break;
             }
             d7 = c7.value;
-            return D4(k6, d7(), 4);
+            return D5(k6, d7(), 4);
           case 4:
             c7 = b7.next();
             k6.h = 3;
@@ -2000,7 +2000,7 @@ function requireSelfie_segmentation() {
           case 2:
             if (a16.H) {
               e7 = new a16.i.GraphOptionChangeRequestList();
-              g7 = A4(a16.H);
+              g7 = A5(a16.H);
               for (f7 = g7.next(); !f7.done; f7 = g7.next()) h6 = f7.value, e7.push_back(h6);
               a16.j.changeOptions(e7);
               e7.delete();
@@ -2011,15 +2011,15 @@ function requireSelfie_segmentation() {
         }
       });
     }
-    x4.initialize = function() {
+    x5.initialize = function() {
       var a16 = this;
-      return E4(function(b7) {
-        return 1 == b7.h ? D4(b7, fd(a16), 2) : 3 != b7.h ? D4(b7, hd(a16), 3) : D4(b7, jd(a16), 0);
+      return E5(function(b7) {
+        return 1 == b7.h ? D5(b7, fd(a16), 2) : 3 != b7.h ? D5(b7, hd(a16), 3) : D5(b7, jd(a16), 0);
       });
     };
     function gd(a16, b7) {
       var c7, d7;
-      return E4(function(e7) {
+      return E5(function(e7) {
         if (b7 in a16.L) return e7.return(a16.L[b7]);
         c7 = a16.locateFile(b7, "");
         d7 = fetch(c7).then(function(g7) {
@@ -2029,26 +2029,26 @@ function requireSelfie_segmentation() {
         return e7.return(d7);
       });
     }
-    x4.overrideFile = function(a16, b7) {
+    x5.overrideFile = function(a16, b7) {
       this.j ? this.j.overrideFile(a16, b7) : this.D[a16] = b7;
     };
-    x4.clearOverriddenFiles = function() {
+    x5.clearOverriddenFiles = function() {
       this.D = {};
       this.j && this.j.clearOverriddenFiles();
     };
-    x4.send = function(a16, b7) {
+    x5.send = function(a16, b7) {
       var c7 = this, d7, e7, g7, f7, h6, k6, l6, m6, r7;
-      return E4(function(p6) {
+      return E5(function(p6) {
         switch (p6.h) {
           case 1:
             if (!c7.h.inputs) return p6.return();
             d7 = 1e3 * (void 0 === b7 || null === b7 ? performance.now() : b7);
-            return D4(p6, c7.I, 2);
+            return D5(p6, c7.I, 2);
           case 2:
-            return D4(p6, c7.initialize(), 3);
+            return D5(p6, c7.initialize(), 3);
           case 3:
             e7 = new c7.i.PacketDataList();
-            g7 = A4(Object.keys(a16));
+            g7 = A5(Object.keys(a16));
             for (f7 = g7.next(); !f7.done; f7 = g7.next()) if (h6 = f7.value, k6 = c7.h.inputs[h6]) {
               a: {
                 var n6 = a16[h6];
@@ -2059,41 +2059,41 @@ function requireSelfie_segmentation() {
                     0 === q6.m && (q6.m = q6.i.createTexture());
                     if ("undefined" !== typeof HTMLVideoElement && n6 instanceof HTMLVideoElement) {
                       var t6 = n6.videoWidth;
-                      var w5 = n6.videoHeight;
-                    } else "undefined" !== typeof HTMLImageElement && n6 instanceof HTMLImageElement ? (t6 = n6.naturalWidth, w5 = n6.naturalHeight) : (t6 = n6.width, w5 = n6.height);
-                    w5 = { glName: q6.m, width: t6, height: w5 };
+                      var w6 = n6.videoHeight;
+                    } else "undefined" !== typeof HTMLImageElement && n6 instanceof HTMLImageElement ? (t6 = n6.naturalWidth, w6 = n6.naturalHeight) : (t6 = n6.width, w6 = n6.height);
+                    w6 = { glName: q6.m, width: t6, height: w6 };
                     t6 = q6.h;
-                    t6.canvas.width = w5.width;
-                    t6.canvas.height = w5.height;
+                    t6.canvas.width = w6.width;
+                    t6.canvas.height = w6.height;
                     t6.activeTexture(t6.TEXTURE0);
                     q6.i.bindTexture2d(q6.m);
                     t6.texImage2D(t6.TEXTURE_2D, 0, t6.RGBA, t6.RGBA, t6.UNSIGNED_BYTE, n6);
                     q6.i.bindTexture2d(0);
-                    q6 = w5;
+                    q6 = w6;
                     break a;
                   case "detections":
                     q6 = c7.s[k6.stream];
                     q6 || (q6 = new Zc(c7.i), c7.s[k6.stream] = q6);
                     q6.data || (q6.data = new q6.h.DetectionListData());
                     q6.data.reset(n6.length);
-                    for (w5 = 0; w5 < n6.length; ++w5) {
-                      t6 = n6[w5];
-                      var v6 = q6.data, B5 = v6.setBoundingBox, J4 = w5;
-                      var I4 = t6.la;
+                    for (w6 = 0; w6 < n6.length; ++w6) {
+                      t6 = n6[w6];
+                      var v6 = q6.data, B6 = v6.setBoundingBox, J4 = w6;
+                      var I5 = t6.la;
                       var u6 = new Qc();
-                      V5(u6, 1, I4.sa);
-                      V5(u6, 2, I4.ta);
-                      V5(u6, 3, I4.height);
-                      V5(u6, 4, I4.width);
-                      V5(u6, 5, I4.rotation);
-                      U4(u6, 6, I4.pa);
-                      I4 = u6.l();
-                      B5.call(v6, J4, I4);
+                      V5(u6, 1, I5.sa);
+                      V5(u6, 2, I5.ta);
+                      V5(u6, 3, I5.height);
+                      V5(u6, 4, I5.width);
+                      V5(u6, 5, I5.rotation);
+                      U4(u6, 6, I5.pa);
+                      I5 = u6.l();
+                      B6.call(v6, J4, I5);
                       if (t6.ea) for (v6 = 0; v6 < t6.ea.length; ++v6) {
                         u6 = t6.ea[v6];
-                        B5 = q6.data;
-                        J4 = B5.addNormalizedLandmark;
-                        I4 = w5;
+                        B6 = q6.data;
+                        J4 = B6.addNormalizedLandmark;
+                        I5 = w6;
                         u6 = Object.assign({}, u6, { visibility: u6.visibility ? u6.visibility : 0 });
                         var C5 = new Lc();
                         V5(C5, 1, u6.x);
@@ -2102,12 +2102,12 @@ function requireSelfie_segmentation() {
                         u6.visibility && V5(C5, 4, u6.visibility);
                         u6 = C5.l();
                         J4.call(
-                          B5,
-                          I4,
+                          B6,
+                          I5,
                           u6
                         );
                       }
-                      if (t6.ba) for (v6 = 0; v6 < t6.ba.length; ++v6) B5 = q6.data, J4 = B5.addClassification, I4 = w5, u6 = t6.ba[v6], C5 = new Z4(), V5(C5, 2, u6.qa), u6.index && U4(C5, 1, u6.index), u6.label && U4(C5, 3, u6.label), u6.displayName && U4(C5, 4, u6.displayName), u6 = C5.l(), J4.call(B5, I4, u6);
+                      if (t6.ba) for (v6 = 0; v6 < t6.ba.length; ++v6) B6 = q6.data, J4 = B6.addClassification, I5 = w6, u6 = t6.ba[v6], C5 = new Z4(), V5(C5, 2, u6.qa), u6.index && U4(C5, 1, u6.index), u6.label && U4(C5, 3, u6.label), u6.displayName && U4(C5, 4, u6.displayName), u6 = C5.l(), J4.call(B6, I5, u6);
                     }
                     q6 = q6.data;
                     break a;
@@ -2132,24 +2132,24 @@ function requireSelfie_segmentation() {
               }
             }
             c7.j.send(e7);
-            return D4(p6, c7.I, 4);
+            return D5(p6, c7.I, 4);
           case 4:
             e7.delete(), p6.h = 0;
         }
       });
     };
     function kd(a16, b7, c7) {
-      var d7, e7, g7, f7, h6, k6, l6, m6, r7, p6, n6, q6, t6, w5;
-      return E4(function(v6) {
+      var d7, e7, g7, f7, h6, k6, l6, m6, r7, p6, n6, q6, t6, w6;
+      return E5(function(v6) {
         switch (v6.h) {
           case 1:
             if (!c7) return v6.return(b7);
             d7 = {};
             e7 = 0;
-            g7 = A4(Object.keys(c7));
+            g7 = A5(Object.keys(c7));
             for (f7 = g7.next(); !f7.done; f7 = g7.next()) h6 = f7.value, k6 = c7[h6], "string" !== typeof k6 && "texture" === k6.type && void 0 !== b7[k6.stream] && ++e7;
             1 < e7 && (a16.M = false);
-            l6 = A4(Object.keys(c7));
+            l6 = A5(Object.keys(c7));
             f7 = l6.next();
           case 2:
             if (f7.done) {
@@ -2158,30 +2158,30 @@ function requireSelfie_segmentation() {
             }
             m6 = f7.value;
             r7 = c7[m6];
-            if ("string" === typeof r7) return t6 = d7, w5 = m6, D4(v6, ld(a16, m6, b7[r7]), 14);
+            if ("string" === typeof r7) return t6 = d7, w6 = m6, D5(v6, ld(a16, m6, b7[r7]), 14);
             p6 = b7[r7.stream];
             if ("detection_list" === r7.type) {
               if (p6) {
-                var B5 = p6.getRectList();
-                for (var J4 = p6.getLandmarksList(), I4 = p6.getClassificationsList(), u6 = [], C5 = 0; C5 < B5.size(); ++C5) {
-                  var T4 = Sc(B5.get(C5)), od = W4(T4, 1), pd = W4(T4, 2), qd = W4(T4, 3), rd = W4(T4, 4), sd = W4(T4, 5, 0), za = void 0;
+                var B6 = p6.getRectList();
+                for (var J4 = p6.getLandmarksList(), I5 = p6.getClassificationsList(), u6 = [], C5 = 0; C5 < B6.size(); ++C5) {
+                  var T4 = Sc(B6.get(C5)), od = W4(T4, 1), pd = W4(T4, 2), qd = W4(T4, 3), rd = W4(T4, 4), sd = W4(T4, 5, 0), za = void 0;
                   za = void 0 === za ? 0 : za;
-                  T4 = { la: { sa: od, ta: pd, height: qd, width: rd, rotation: sd, pa: Rb(S4(T4, 6), za) }, ea: Ob(Pc(J4.get(C5)), Lc, 1).map(Vc), ba: Uc(Kc(I4.get(C5))) };
+                  T4 = { la: { sa: od, ta: pd, height: qd, width: rd, rotation: sd, pa: Rb(S4(T4, 6), za) }, ea: Ob(Pc(J4.get(C5)), Lc, 1).map(Vc), ba: Uc(Kc(I5.get(C5))) };
                   u6.push(T4);
                 }
-                B5 = u6;
-              } else B5 = [];
-              d7[m6] = B5;
+                B6 = u6;
+              } else B6 = [];
+              d7[m6] = B6;
               v6.h = 7;
               break;
             }
             if ("proto_list" === r7.type) {
               if (p6) {
-                B5 = Array(p6.size());
-                for (J4 = 0; J4 < p6.size(); J4++) B5[J4] = p6.get(J4);
+                B6 = Array(p6.size());
+                for (J4 = 0; J4 < p6.size(); J4++) B6[J4] = p6.get(J4);
                 p6.delete();
-              } else B5 = [];
-              d7[m6] = B5;
+              } else B6 = [];
+              d7[m6] = B6;
               v6.h = 7;
               break;
             }
@@ -2202,7 +2202,7 @@ function requireSelfie_segmentation() {
             if ("texture" !== r7.type) throw Error("Unknown output config type: '" + r7.type + "'");
             n6 = a16.v[m6];
             n6 || (n6 = new Wc(a16.i, a16.K), a16.v[m6] = n6);
-            return D4(v6, Xc(n6, p6, a16.M), 13);
+            return D5(v6, Xc(n6, p6, a16.M), 13);
           case 13:
             q6 = v6.i, d7[m6] = q6;
           case 7:
@@ -2210,7 +2210,7 @@ function requireSelfie_segmentation() {
             v6.h = 3;
             break;
           case 14:
-            t6[w5] = v6.i;
+            t6[w6] = v6.i;
           case 3:
             f7 = l6.next();
             v6.h = 2;
@@ -2222,12 +2222,12 @@ function requireSelfie_segmentation() {
     }
     function ld(a16, b7, c7) {
       var d7;
-      return E4(function(e7) {
+      return E5(function(e7) {
         return "number" === typeof c7 || c7 instanceof Uint8Array || c7 instanceof a16.i.Uint8BlobList ? e7.return(c7) : c7 instanceof a16.i.Texture2dDataOut ? (d7 = a16.v[b7], d7 || (d7 = new Wc(a16.i, a16.K), a16.v[b7] = d7), e7.return(Xc(d7, c7, a16.M))) : e7.return(void 0);
       });
     }
     function id(a16, b7) {
-      for (var c7 = b7.name || "$", d7 = [].concat(ea(b7.wants)), e7 = new a16.i.StringList(), g7 = A4(b7.wants), f7 = g7.next(); !f7.done; f7 = g7.next()) e7.push_back(f7.value);
+      for (var c7 = b7.name || "$", d7 = [].concat(ea(b7.wants)), e7 = new a16.i.StringList(), g7 = A5(b7.wants), f7 = g7.next(); !f7.done; f7 = g7.next()) e7.push_back(f7.value);
       g7 = a16.i.PacketListener.implement({ onResults: function(h6) {
         for (var k6 = {}, l6 = 0; l6 < b7.wants.length; ++l6) k6[d7[l6]] = h6.get(l6);
         var m6 = a16.listeners[c7];
@@ -2243,7 +2243,7 @@ function requireSelfie_segmentation() {
       a16.j.attachMultiListener(e7, g7);
       e7.delete();
     }
-    x4.onResults = function(a16, b7) {
+    x5.onResults = function(a16, b7) {
       this.listeners[b7 || "$"] = a16;
     };
     Aa("Solution", ed);
@@ -2270,8 +2270,8 @@ function requireSelfie_segmentation() {
         graphOptionXref: { calculatorType: "ConstantSidePacketCalculator", calculatorName: "ConstantSidePacketCalculatorModelSelection", fieldName: "int_value" },
         onChange: function(c7) {
           var d7, e7, g7;
-          return E4(function(f7) {
-            if (1 == f7.h) return d7 = md(c7), e7 = "third_party/mediapipe/modules/selfie_segmentation/" + d7, D4(f7, gd(b7.h, d7), 2);
+          return E5(function(f7) {
+            if (1 == f7.h) return d7 = md(c7), e7 = "third_party/mediapipe/modules/selfie_segmentation/" + d7, D5(f7, gd(b7.h, d7), 2);
             g7 = f7.i;
             b7.h.overrideFile(e7, g7);
             return f7.return(true);
@@ -2279,30 +2279,30 @@ function requireSelfie_segmentation() {
         }
       } } });
     }
-    x4 = nd.prototype;
-    x4.close = function() {
+    x5 = nd.prototype;
+    x5.close = function() {
       this.h.close();
       return Promise.resolve();
     };
-    x4.onResults = function(a16) {
+    x5.onResults = function(a16) {
       this.h.onResults(a16);
     };
-    x4.initialize = function() {
+    x5.initialize = function() {
       var a16 = this;
-      return E4(function(b7) {
-        return D4(b7, a16.h.initialize(), 0);
+      return E5(function(b7) {
+        return D5(b7, a16.h.initialize(), 0);
       });
     };
-    x4.reset = function() {
+    x5.reset = function() {
       this.h.reset();
     };
-    x4.send = function(a16) {
+    x5.send = function(a16) {
       var b7 = this;
-      return E4(function(c7) {
-        return D4(c7, b7.h.send(a16), 0);
+      return E5(function(c7) {
+        return D5(c7, b7.h.send(a16), 0);
       });
     };
-    x4.setOptions = function(a16) {
+    x5.setOptions = function(a16) {
       this.h.setOptions(a16);
     };
     Aa("SelfieSegmentation", nd);
@@ -2377,23 +2377,23 @@ function drawDownscaledBlur(ctx, sourceImage, width, height, blurPixels) {
   const scratchCtx = scratch?.getContext("2d");
   if (!scratch || !scratchCtx) return false;
   const steps = Math.max(1, Math.min(6, Math.round(Math.log2(Math.max(2, blurPixels * 2)))));
-  let w5 = Math.max(1, Math.round(width / 2));
+  let w6 = Math.max(1, Math.round(width / 2));
   let h6 = Math.max(1, Math.round(height / 2));
-  if (scratch.width !== w5 || scratch.height !== h6) {
-    scratch.width = w5;
+  if (scratch.width !== w6 || scratch.height !== h6) {
+    scratch.width = w6;
     scratch.height = h6;
   }
   scratchCtx.imageSmoothingEnabled = true;
   scratchCtx.imageSmoothingQuality = "high";
-  scratchCtx.drawImage(sourceImage, 0, 0, w5, h6);
+  scratchCtx.drawImage(sourceImage, 0, 0, w6, h6);
   for (let i6 = 1; i6 < steps; i6 += 1) {
-    const nextW = Math.max(1, Math.round(w5 / 2));
+    const nextW = Math.max(1, Math.round(w6 / 2));
     const nextH = Math.max(1, Math.round(h6 / 2));
-    scratchCtx.drawImage(scratch, 0, 0, w5, h6, 0, 0, nextW, nextH);
-    w5 = nextW;
+    scratchCtx.drawImage(scratch, 0, 0, w6, h6, 0, 0, nextW, nextH);
+    w6 = nextW;
     h6 = nextH;
   }
-  ctx.drawImage(scratch, 0, 0, w5, h6, 0, 0, width, height);
+  ctx.drawImage(scratch, 0, 0, w6, h6, 0, 0, width, height);
   return true;
 }
 function compositeVirtualBackgroundFrame({
@@ -2762,10 +2762,10 @@ export {
   TTS_PROVIDERS,
   V as VIDEO_QUALITY_ORDER,
   VIRTUAL_BACKGROUND_BLUR,
-  ad2 as WAITING_ROOM_DECLINED_MESSAGE,
-  ae2 as WAITING_ROOM_ENDED_MESSAGE,
-  ac2 as WAITING_ROOM_MESSAGE,
-  af2 as WAITING_ROOM_UNSUPPORTED_MESSAGE,
+  a12 as WAITING_ROOM_DECLINED_MESSAGE,
+  a23 as WAITING_ROOM_ENDED_MESSAGE,
+  a02 as WAITING_ROOM_MESSAGE,
+  a32 as WAITING_ROOM_UNSUPPORTED_MESSAGE,
   o3 as aParams,
   addPanelist,
   a as addVideosGrid,
@@ -2775,7 +2775,7 @@ export {
   allWaitingRoomMembers,
   applyBackgroundBlur,
   applyVirtualBackground,
-  a82 as assignParticipantToBreakoutRoom,
+  F3 as assignParticipantToBreakoutRoom,
   aH as attachPlayback,
   Z as autoAdjust,
   banParticipant,
@@ -2798,9 +2798,9 @@ export {
   a10 as checkLimitsAndMakeRequest,
   c3 as checkLimitsAndMakeRequestWithStorage,
   d as checkMediasfuURL,
-  w4 as checkPauseState,
+  w5 as checkPauseState,
   a0 as checkPermission,
-  x3 as checkResumeState,
+  x4 as checkResumeState,
   b2 as checkScreenShare,
   g as clearBreakoutTimer,
   T2 as clearSessionReplaced,
@@ -2814,7 +2814,7 @@ export {
   f2 as compareScreenStates,
   compositeVirtualBackgroundFrame,
   f6 as confirmExit,
-  y3 as confirmRecording,
+  y4 as confirmRecording,
   aE as confirmStillHere,
   g2 as connectIps,
   h2 as connectLocalIps,
@@ -2842,7 +2842,7 @@ export {
   k4 as currentOnlineState,
   u4 as describeMediaSocketError,
   aI as detachPlayback,
-  ac3 as disableParticipantVideo,
+  ac2 as disableParticipantVideo,
   disconnect,
   o2 as disconnectSendTransportAudio,
   p2 as disconnectSendTransportScreen,
@@ -2876,7 +2876,7 @@ export {
   generateRandomPolls,
   generateRandomRequestList,
   generateRandomWaitingRoomList,
-  a53 as getActiveSpeaker,
+  a52 as getActiveSpeaker,
   g5 as getActiveTranslationConsumers,
   _3 as getAudioGridComponents,
   getAvailableVoices,
@@ -2888,7 +2888,7 @@ export {
   getCurrentParams,
   getDomains,
   a22 as getEstimate,
-  a42 as getFocusModeState,
+  A3 as getFocusModeState,
   aG as getHlsPlaybackCandidates,
   getLanguageCapability,
   getLanguageMetadata,
@@ -2896,10 +2896,10 @@ export {
   getLanguageNativeName,
   Y3 as getLocalAudioStream,
   getLocalVideoStream,
-  ab2 as getLocallyPausedProducerIds,
-  a83 as getMediaPermissions,
+  I3 as getLocallyPausedProducerIds,
+  a82 as getMediaPermissions,
   N3 as getModalPosition,
-  a93 as getModerationPermissions,
+  a92 as getModerationPermissions,
   getOverlayPosition,
   aS as getParticipantMedia,
   a33 as getParticipantMediaState,
@@ -2910,23 +2910,23 @@ export {
   ar2 as getPollState,
   aD as getPresenceCheck,
   a4 as getProducersPiped,
-  a12 as getRecordingCapabilities,
-  a02 as getRecordingNotice,
+  x3 as getRecordingCapabilities,
+  w4 as getRecordingNotice,
   aj2 as getRecordingState,
   W3 as getRemoteAudioStreams,
   V4 as getRemoteVideoStreams,
   U3 as getRoomReadiness,
   Z3 as getScreenShareStream,
-  a73 as getSelectedDevices,
+  a72 as getSelectedDevices,
   aC as getSessionTimer,
   getSignAssistLanguagesOnMediaSFU,
   getSignAssistOnMediaSFU,
   getSubtitleForSpeaker,
   getSupportedLanguages,
-  a23 as getTranslationState,
+  y3 as getTranslationState,
   t2 as getVideos,
   getVirtualBackgroundFrameSize,
-  a52 as getVirtualBackgroundState,
+  B4 as getVirtualBackgroundState,
   ao2 as getWhiteboardState,
   groupListenerLanguages,
   p3 as hParams,
@@ -2981,12 +2981,12 @@ export {
   n5 as launchParticipants,
   launchPermissions,
   v5 as launchPoll,
-  z3 as launchRecording,
-  H3 as launchRequests,
+  z4 as launchRecording,
+  H4 as launchRequests,
   J3 as launchSettings,
   P3 as launchWaiting,
   a03 as leaveRoom,
-  a63 as listMediaDevices,
+  a62 as listMediaDevices,
   a43 as listParticipantMediaStates,
   listenerGroup,
   ae as markScreenAudioProducer,
@@ -3000,8 +3000,8 @@ export {
   m5 as modifyCoHostSettings,
   e6 as modifyDisplaySettings,
   m as modifySettings,
-  ae3 as muteEveryone,
-  ab3 as muteParticipant,
+  ae2 as muteEveryone,
+  ab2 as muteParticipant,
   p5 as muteParticipants,
   V2 as newPipeProducer,
   normalizeLanguageCode,
@@ -3048,22 +3048,22 @@ export {
   _2 as readRejoinCredentialAsync,
   readSignAvatarView,
   z as readjust,
-  aa2 as reapplyLocalPlayback,
+  H3 as reapplyLocalPlayback,
   am as recallScreenAudioProducer,
   A as receiveAllPipedTransports,
   receiveMessage,
   a5 as receiveRoomMessages,
-  A3 as recordPauseTimer,
-  B4 as recordResumeTimer,
+  A4 as recordPauseTimer,
+  B5 as recordResumeTimer,
   C4 as recordStartTimer,
-  D3 as recordUpdateTimer,
+  D4 as recordUpdateTimer,
   recordingNotice,
   registerGlobals,
   r5 as rememberConsumerBackups,
   Y2 as rememberRejoinCredential,
   al as rememberScreenAudioProducer,
   removePanelist,
-  af3 as removeParticipant,
+  af2 as removeParticipant,
   r6 as removeParticipants,
   removedFromPanelists,
   B2 as reorderStreams,
@@ -3079,9 +3079,9 @@ export {
   resolveSignAssistApi,
   resolveSignAssistLanguagesApi,
   ah2 as respondToParticipantRequest,
-  I3 as respondToRequests,
+  I4 as respondToRequests,
   Q3 as respondToWaiting,
-  ag3 as respondToWaitingParticipant,
+  ag2 as respondToWaitingParticipant,
   b5 as resumeOriginalProducer,
   F as resumePauseAudioStreams,
   G as resumePauseStreams,
@@ -3103,33 +3103,33 @@ export {
   a15 as sendChatMessage,
   s5 as sendMessage,
   U2 as sessionReplaced,
-  a72 as setBreakoutRooms,
+  E3 as setBreakoutRooms,
   s as setBreakoutTimer,
   ai2 as setCoHost,
-  aa3 as setParticipantMedia,
-  a62 as setParticipantPlayback,
+  aa2 as setParticipantMedia,
+  D3 as setParticipantPlayback,
   W2 as setRejoinCredentialStorage,
   az as setRoomMediaPolicy,
   aj as setScreenAudioPaused,
   an as setScreenAudioVolume,
-  a32 as setTranslationPreference,
+  z3 as setTranslationPreference,
   ah as shouldShareScreenAudio,
   I as signalNewConsumerTransport,
   sleep,
   speakerListing,
   startMeetingProgressTimer,
-  E3 as startRecording,
+  E4 as startRecording,
   startRecords,
   ak2 as startRoomRecording,
   J as startShareScreen,
   startVirtualBackgroundFrameLoop,
   ap2 as startWhiteboard,
-  a92 as stopBreakoutRooms,
+  G3 as stopBreakoutRooms,
   s4 as stopConsumingTranslation,
-  ad3 as stopParticipantScreenShare,
+  ad2 as stopParticipantScreenShare,
   aN as stopProducing,
   ao as stopReconnectingWhenRefused,
-  F3 as stopRecording,
+  F4 as stopRecording,
   an2 as stopRoomRecording,
   K as stopShareScreen,
   stopSignAssistOnMediaSFU,
@@ -3178,7 +3178,7 @@ export {
   a8 as updateParticipantAudioDecibels,
   updateParticipantPermission,
   updatePermissionConfig,
-  G3 as updateRecording,
+  G4 as updateRecording,
   u as updateRoomParametersClient,
   updateSegmentationModelForFrame,
   updateSignAssistOutputLanguageOnMediaSFU,
@@ -3193,7 +3193,7 @@ export {
   t as videoQualityRank,
   at2 as voteInRoomPoll,
   av as waitForDevice,
-  ag2 as waitForRoomAdmission,
+  a42 as waitForRoomAdmission,
   aw as wasSent,
   R2 as wasSessionReplaced,
   w as withServerVideoQualities

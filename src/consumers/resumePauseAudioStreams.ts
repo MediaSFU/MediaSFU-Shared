@@ -1,5 +1,6 @@
 import { Participant, Stream, ProcessConsumerTransportsAudioParameters, Transport, EventType } from '../types/types';
 import { translatedVoiceOf } from './translationConsumerSwitch';
+import { ownerOfSound, soundIdsOf } from '../methods/breakoutRooms/soundOwner';
 
 interface BreakoutParticipantLike {
   name: string;
@@ -184,9 +185,8 @@ export const resumePauseAudioStreams = async <
           (Object.prototype.hasOwnProperty.call(stream, "audioID") && stream.audioID)
         ) {
           let producerId = stream.producerId || stream.audioID;
-          let matchingParticipant = ref_participants.find(
-            (obj) => obj.audioID == producerId
-        );
+          // Muted people carry no sound id: they are found by the name kept with their sound.
+          const matchingParticipant = ownerOfSound(producerId, parameters, ref_participants as any);
           return (
             matchingParticipant && matchingParticipant.name == participant.name
           );
@@ -202,7 +202,7 @@ export const resumePauseAudioStreams = async <
     if (islevel !== "2" && (eventType === "webinar" || addHostAudio)) {
       const host = participants.find((obj) => obj.islevel === "2");
       const hostStream = allAudioStreams.find(
-        (obj) => obj.producerId === host?.audioID
+        (obj) => !!obj.producerId && !!host && ownerOfSound(obj.producerId, parameters, participants as any)?.name === host.name
       );
       if (hostStream && !currentStreams.includes(hostStream)) {
         currentStreams.push(hostStream);
@@ -217,7 +217,8 @@ export const resumePauseAudioStreams = async <
     const { speakerTranslationStates } = parameters;
     if (parameters.activeTranslationProducerIds?.size) {
       for (const { name } of room) {
-        const originals = new Set([ref_participants.find((obj) => obj.name === name)?.audioID]);
+        const speaker = ref_participants.find((obj) => obj.name === name);
+        const originals = new Set<string | undefined>(speaker ? soundIdsOf(speaker as any, parameters, ref_participants as any) : []);
         speakerTranslationStates?.forEach((state: { speakerId?: string; speakerName?: string; originalProducerId?: string }) => {
           if (state?.speakerName === name || state?.speakerId === name) originals.add(state.originalProducerId);
         });

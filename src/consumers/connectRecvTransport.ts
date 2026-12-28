@@ -1,6 +1,7 @@
 import { Socket } from "socket.io-client";
 import { ConsumerResumeType, ConsumerResumeParameters, Transport as TransportType } from "../types/types";
 import { translatedVoiceOf } from "./translationConsumerSwitch";
+import { settleNewSound } from "../methods/breakoutRooms/resumeVoicesAfterGroups";
 import type { Consumer, Device, Transport } from "mediasoup-client/types";
 
 interface SpeakerTranslationState {
@@ -184,6 +185,7 @@ export const connectRecvTransport = async ({
                       });
                     } catch {
                     }
+                    settleNewSound(remoteProducerId, { getUpdatedAllParams: () => (parameters as any).getCurrentParams?.() ?? parameters.getUpdatedAllParams() });
                   }
                 } catch (error) {
                   // Handle error
