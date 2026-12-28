@@ -186,7 +186,7 @@ export const resumePauseAudioStreams = async <
         ) {
           let producerId = stream.producerId || stream.audioID;
           // Muted people carry no sound id: they are found by the name kept with their sound.
-          const matchingParticipant = ownerOfSound(producerId, parameters, ref_participants as any);
+          const matchingParticipant = ownerOfSound(producerId, parameters, [...participants, ...ref_participants] as any); // ref_participants is renewed only when the page is laid out
           return (
             matchingParticipant && matchingParticipant.name == participant.name
           );
@@ -217,8 +217,8 @@ export const resumePauseAudioStreams = async <
     const { speakerTranslationStates } = parameters;
     if (parameters.activeTranslationProducerIds?.size) {
       for (const { name } of room) {
-        const speaker = ref_participants.find((obj) => obj.name === name);
-        const originals = new Set<string | undefined>(speaker ? soundIdsOf(speaker as any, parameters, ref_participants as any) : []);
+        const speaker = [...participants, ...ref_participants].find((obj) => obj.name === name);
+        const originals = new Set<string | undefined>(speaker ? soundIdsOf(speaker as any, parameters, [...participants, ...ref_participants] as any) : []);
         speakerTranslationStates?.forEach((state: { speakerId?: string; speakerName?: string; originalProducerId?: string }) => {
           if (state?.speakerName === name || state?.speakerId === name) originals.add(state.originalProducerId);
         });
