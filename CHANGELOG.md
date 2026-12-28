@@ -8,6 +8,7 @@ Repairs for rooms with separate groups (breakout rooms) and for live translation
 - **Whoever goes back to a speaker's own voice keeps it,** also when groups change or end. With two translated languages of one speaker open, one plays.
 - **The host is heard in the main room** when groups are started a second time after the host had visited one.
 - **With captions only, a translated speaker is heard in their own voice.**
+- **`getRemoteAudioStreams` now returns people who send sound without a camera.** It lists what this listener hears.
 - For SDK authors: `translatedVoiceOf` tells which translated voice a listener hears instead of a speaker's own voice.
 
 ## 1.9.0 — 2026-12-23
