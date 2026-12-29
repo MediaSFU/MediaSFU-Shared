@@ -1,13 +1,15 @@
 // Screen sharing depends on what the browser can do: a clear message where it has no picker, one more try where the browser's own
 // picker refuses our wishes for the picture, and VP9 only where it can be sent. Run after the build: node tests/screenByAbility.test.cjs
 const assert = require('node:assert/strict');
-const { startShareScreen, connectSendTransportScreen } = require(process.env.SDK_UNDER_TEST || '../dist/index.cjs');
+const file = process.env.SDK_UNDER_TEST || '../dist/index.cjs';
+const { connectSendTransportScreen } = require(file);
+const fresh = () => { for (const key of Object.keys(require.cache)) if (!/node_modules/.test(key) && key !== __filename) delete require.cache[key]; return require(file); }; // a new page each time
 const refuse = (name) => Object.assign(new Error(name), { name });
 const share = async ({ answers = [], own = true, given = true, ...more } = {}) => {
   const seen = { asked: [], alerts: [], streams: [], shared: [] };
   const devices = answers === null ? {} : { getDisplayMedia: async (options) => { seen.asked.push(options); const answer = answers[seen.asked.length - 1]; if (answer instanceof Error) throw answer; return answer ?? 'stream'; } };
   Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { userAgent: 'test', mediaDevices: own ? devices : { other: true } } });
-  await startShareScreen({ parameters: { shared: false, onWeb: true, targetWidth: 1920, targetHeight: 1080, ...(given ? { mediaDevices: devices } : {}), screenAudioMode: 'off',
+  await fresh().startShareScreen({ parameters: { shared: false, onWeb: true, targetWidth: 1920, targetHeight: 1080, ...(given ? { mediaDevices: devices } : {}), screenAudioMode: 'off',
     showAlert: ({ message }) => seen.alerts.push(message), updateShared: (value) => seen.shared.push(value), streamSuccessScreen: async ({ stream }) => { seen.streams.push(stream); }, ...more } });
   return seen;
 };
