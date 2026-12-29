@@ -60,6 +60,9 @@ export type ProcessConsumerTransportsAudioType = <
   TMediaEntry = Stream | Participant,
 >(options: ProcessConsumerTransportsAudioOptions<TTransport, TMediaEntry>) => Promise<void>;
 
+/** What the newest look decided about a sound: play it or not. */
+const wanted = new WeakMap<object, boolean>();
+
 /**
  * Processes consumer transports for audio streams by pausing and resuming them based on their current state and the provided streams.
  *
@@ -137,10 +140,21 @@ export const processConsumerTransportsAudio = async <
         transport.consumer.kind === "audio"
     );
 
+    // Each look waits a moment before it acts, and then for the server's answer. If another look begins meanwhile (groups
+    // start: first the main page, then the listener's own group), the newer decision counts.
+    for (const transport of consumerTransports) {
+      if (transport.consumer) {
+        wanted.set(
+          transport.consumer as object,
+          isValidProducerId(transport.producerId, lStreams) && !isOriginalAudioSuppressedByTranslation(transport.producerId, parameters)
+        );
+      }
+    }
+
     await sleep({ms:100});
 
     // Emit consumer.pause() for each transport to pause
-    for (const transport of consumerTransportsToPause) {
+    for (const transport of consumerTransportsToPause.filter((one) => !wanted.get(one.consumer as object))) {
       transport.consumer?.pause();
       transport.socket_.emit(
         "consumer-pause",
@@ -152,7 +166,7 @@ export const processConsumerTransportsAudio = async <
     }
 
     // Emit consumer.resume() for each transport to resume
-    for (const transport of consumerTransportsToResume) {
+    for (const transport of consumerTransportsToResume.filter((one) => wanted.get(one.consumer as object))) {
       if (isOriginalAudioSuppressedByTranslation(transport.producerId, parameters)) {
         continue;
       }
@@ -162,7 +176,7 @@ export const processConsumerTransportsAudio = async <
         { serverConsumerId: transport.serverConsumerTransportId },
         async ({ resumed }: { resumed: boolean } = { resumed: false }) => {
           if (!resumed) return;
-          if (sitsElsewhere(transport.producerId, parameters)) {
+          if (sitsElsewhere(transport.producerId, parameters) || !wanted.get(transport.consumer as object)) {
             transport.socket_.emit("consumer-pause", { serverConsumerId: transport.serverConsumerTransportId }, () => {});
           } else {
             transport.consumer?.resume();
