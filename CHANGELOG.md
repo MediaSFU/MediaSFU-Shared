@@ -6,7 +6,7 @@ Repairs for rooms with separate groups (breakout rooms) and for live translation
 - **When separate groups end, everybody hears everybody again.**
 - **Whoever is muted when groups begin or end is heard as soon as they unmute.**
 - **While groups run, you go on hearing a translated speaker of your group.**
-- **Whoever goes back to a speaker's own voice keeps it,** also when groups change or end. With two translated languages of one speaker open, one plays.
+- **Whoever hears a speaker's own voice goes on hearing it** when groups change or end.
 - **The host is heard in the main room** when groups are started a second time after the host had visited one.
 - **With captions only, a translated speaker is heard in their own voice.**
 - **`getRemoteAudioStreams` now returns people who send sound without a camera.** It lists what this listener hears.
