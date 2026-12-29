@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-const joinLocalRoom = require("./joinLocalRoom-OxF-xmU-.cjs");
-const updateParticipantAudioDecibels = require("./updateParticipantAudioDecibels-CLMoi17L.cjs");
+const joinLocalRoom = require("./joinLocalRoom-CYhRG-Sf.cjs");
+const updateParticipantAudioDecibels = require("./updateParticipantAudioDecibels-BGNktQ8s.cjs");
 const joinRoomOnMediaSFU = require("./joinRoomOnMediaSFU-dtEex7SX.cjs");
 const prepopulateUserMedia_engine = require("./prepopulateUserMedia.engine-C0IUI35G.cjs");
 const openChosenDevice = require("./openChosenDevice-Cm2zYH8H.cjs");
-const getParticipantMedia = require("./getParticipantMedia-BwYG9Dnu.cjs");
+const getParticipantMedia = require("./getParticipantMedia-BSwgmA2H.cjs");
 const methods_index = require("./methods/index.cjs");
 const saveSingleListenChoices = async ({
   socket,
@@ -2793,6 +2793,7 @@ exports.getProducersPiped = updateParticipantAudioDecibels.getProducersPiped;
 exports.getVideos = updateParticipantAudioDecibels.getVideos;
 exports.isDemo = updateParticipantAudioDecibels.isDemo;
 exports.isGivenUp = updateParticipantAudioDecibels.isGivenUp;
+exports.isPickerBoundToTap = updateParticipantAudioDecibels.isPickerBoundToTap;
 exports.isScreenAudioProducer = updateParticipantAudioDecibels.isScreenAudioProducer;
 exports.joinConRoom = updateParticipantAudioDecibels.joinConRoom;
 exports.joinConsumeRoom = updateParticipantAudioDecibels.joinConsumeRoom;
