@@ -3,6 +3,15 @@ import { ShowAlert, StartShareScreenType, StartShareScreenParameters } from "../
 
 import { isPickerBoundToTap, startShareScreen as ownStartShareScreen } from "./startShareScreen";
 
+/**
+ * Does this start function wait for the room's yes before it sends? Ours does. A kit's function that wraps ours and hands
+ * `fromTap` on says so with `asksLater`; any other start function is called only after the yes.
+ */
+const asksLater = (parameters: RequestScreenShareParameters): boolean => {
+  const start = parameters.startShareScreen as unknown as { asksLater?: (parameters: RequestScreenShareParameters) => boolean };
+  return parameters.startShareScreen === ownStartShareScreen || start?.asksLater?.(parameters) === true;
+};
+
 /** The connections on which somebody is choosing a picture right now. */
 const choosing = new WeakSet<object>();
 
@@ -128,7 +137,7 @@ export async function requestScreenShare({ parameters }: RequestScreenShareOptio
 
     // Where the picker opens only in a tap, it opens now, and the room is asked once a picture is chosen. The SDK's own start
     // waits for that; an app's own start function doesn't know it, so it is called after the yes.
-    if (startShareScreen === ownStartShareScreen && isPickerBoundToTap()) {
+    if (asksLater(parameters) && isPickerBoundToTap()) {
       if (choosing.has(socket)) return; // the picker of the last tap is still open, or the room hasn't answered yet
       choosing.add(socket);
       const { ask, hasLeft } = rememberTap(parameters);
