@@ -55,7 +55,7 @@ export * from './consumers/socketReceiveMethods/newPipeProducer';
 export * from './consumers/socketReceiveMethods/producerClosed';
 export * from './consumers/startShareScreen';
 export * from './consumers/stopShareScreen';
-export { isDemo, isGivenUp, notSent, waitForDevice, wasSent } from './consumers/sendOutcome';
+export { isDemo, isGivenUp, notSent, waitForDevice, wasSent, watchCamera } from './consumers/sendOutcome';
 export * from './consumers/streamSuccessAudio';
 export * from './consumers/streamSuccessAudioSwitch';
 export * from './consumers/streamSuccessScreen';

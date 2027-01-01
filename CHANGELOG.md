@@ -2,6 +2,7 @@
 
 No change is needed in your app.
 
+- **A camera that stops by itself goes off for everybody,** for example when it is unplugged. Its owner is told and can turn it on again.
 - **A camera or shared screen now also appears when it arrives very early.**
 - **In separate groups you hear your own group from the first moment,** also when groups begin or change quickly.
 - **Changing the microphone often costs nothing:** the level of the one before is no longer measured.
