@@ -1,3 +1,11 @@
+## 1.9.3 — 2027-01-02
+
+No change is needed in your app.
+
+- **A camera or shared screen now also appears when it arrives very early.**
+- **In separate groups you hear your own group from the first moment,** also when groups begin or change quickly.
+- **Changing the microphone often costs nothing:** the level of the one before is no longer measured.
+
 ## 1.9.2 — 2026-12-30
 
 No change is needed in your app.
