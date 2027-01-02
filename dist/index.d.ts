@@ -52,7 +52,7 @@ export * from './consumers/socketReceiveMethods/newPipeProducer.js';
 export * from './consumers/socketReceiveMethods/producerClosed.js';
 export * from './consumers/startShareScreen.js';
 export * from './consumers/stopShareScreen.js';
-export { isDemo, isGivenUp, notSent, waitForDevice, wasSent } from './consumers/sendOutcome.js';
+export { isDemo, isGivenUp, notSent, waitForDevice, wasSent, watchCamera } from './consumers/sendOutcome.js';
 export * from './consumers/streamSuccessAudio.js';
 export * from './consumers/streamSuccessAudioSwitch.js';
 export * from './consumers/streamSuccessScreen.js';

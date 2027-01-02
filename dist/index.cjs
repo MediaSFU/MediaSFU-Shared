@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-const joinLocalRoom = require("./joinLocalRoom-Ds0ctZ_C.cjs");
-const updateParticipantAudioDecibels = require("./updateParticipantAudioDecibels-BhCtIQ3s.cjs");
-const joinRoomOnMediaSFU = require("./joinRoomOnMediaSFU-dtEex7SX.cjs");
+const joinLocalRoom = require("./joinLocalRoom-1AOqH0eP.cjs");
+const updateParticipantAudioDecibels = require("./updateParticipantAudioDecibels-CEdPwKRx.cjs");
+const joinRoomOnMediaSFU = require("./joinRoomOnMediaSFU-PaQqqOIj.cjs");
 const prepopulateUserMedia_engine = require("./prepopulateUserMedia.engine-C0IUI35G.cjs");
-const openChosenDevice = require("./openChosenDevice-Cm2zYH8H.cjs");
-const getParticipantMedia = require("./getParticipantMedia-kO7WGZc_.cjs");
+const openChosenDevice = require("./openChosenDevice-tjjWjMUO.cjs");
+const getParticipantMedia = require("./getParticipantMedia-B9RqeKx2.cjs");
 const methods_index = require("./methods/index.cjs");
 const saveSingleListenChoices = async ({
   socket,
@@ -2839,6 +2839,7 @@ exports.updateMiniCardsGrid = updateParticipantAudioDecibels.updateMiniCardsGrid
 exports.updateParticipantAudioDecibels = updateParticipantAudioDecibels.updateParticipantAudioDecibels;
 exports.waitForDevice = updateParticipantAudioDecibels.waitForDevice;
 exports.wasSent = updateParticipantAudioDecibels.wasSent;
+exports.watchCamera = updateParticipantAudioDecibels.watchCamera;
 exports.MEDIASFU_PROTECTED_REQUEST_KEYS = joinRoomOnMediaSFU.MEDIASFU_PROTECTED_REQUEST_KEYS;
 exports.QnHDCons = joinRoomOnMediaSFU.QnHDCons;
 exports.QnHDConsNeu = joinRoomOnMediaSFU.QnHDConsNeu;
