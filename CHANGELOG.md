@@ -1,3 +1,9 @@
+## 1.9.4 — 2027-01-02
+
+No change is needed in your app.
+
+- **Muted stays muted** when somebody chooses another microphone.
+
 ## 1.9.3 — 2027-01-02
 
 No change is needed in your app.
