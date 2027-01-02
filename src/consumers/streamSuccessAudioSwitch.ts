@@ -1,5 +1,6 @@
 
 
+import { live } from './sendOutcome';
 import type { Producer, ProducerCodecOptions, ProducerOptions } from 'mediasoup-client/types';
 import { Socket } from "socket.io-client";
 import { PrepopulateUserMediaParameters, PrepopulateUserMediaType, CreateSendTransportParameters, CreateSendTransportType, ConnectSendTransportAudioParameters, ConnectSendTransportAudioType, SleepType } from "../types/types";
@@ -153,7 +154,6 @@ export const streamSuccessAudioSwitch = async ({
     localStream,
     localStreamAudio,
     audioParams,
-    audioPaused,
     audioAlreadyOn,
     transportCreated,
     audioParamse,
@@ -168,6 +168,7 @@ export const streamSuccessAudioSwitch = async ({
 
     updateAudioProducer,
     updateLocalAudioProducer,
+    updateAudioPaused,
     updateLocalStream,
     updateAudioParams,
     updateDefAudioID,
@@ -245,6 +246,10 @@ export const streamSuccessAudioSwitch = async ({
     userDefaultAudioInputDevice = defAudioID;
     updateUserDefaultAudioInputDevice(userDefaultAudioInputDevice);
 
+    // Muted stays muted, by their own hand or by the host's (that one doesn't set audioPaused): a switched-off track gives nothing but
+    // silence, from the first moment on, and its producer starts paused.
+    if (!audioAlreadyOn) audioTracked.enabled = false;
+
     // Update audioParams with the new audio track
     audioParams = {
       track: localStream.getAudioTracks()[0],
@@ -275,10 +280,14 @@ export const streamSuccessAudioSwitch = async ({
       });
     }
 
-    // If audio is paused and not already on, pause the audioProducer and emit a pauseProducerMedia event
-    if (audioPaused === true && !audioAlreadyOn) {
-      audioProducer!.pause();
+    // The NEW producers are told so, too, and the server. The ones from the beginning of this function are closed by now, and the person
+    // may have pressed the button meanwhile.
+    const now = live(parameters);
+    if (!now.audioAlreadyOn) {
+      ({ audioProducer, localAudioProducer } = now);
+      audioProducer?.pause();
       updateAudioProducer(audioProducer);
+      updateAudioPaused?.(true); // so the next press on the button resumes this one, and tells the server
       socket.emit("pauseProducerMedia", {
         mediaTag: "audio",
         roomName: roomName,
